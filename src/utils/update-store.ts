@@ -34,6 +34,8 @@ export interface UpdateSourceRefs {
   okrId?: string; // uid("okr") of an objective present at compose time
   checkinId?: string; // uid("chk")
   cadenceId?: string; // uid("cad")
+  backlogId?: string; // uid("bklg")
+  testScenarioIds?: string[]; // uid("test") of scenarios counted at compose time
   ost?: { ostRecordId: string; outcomeSnapshot: string };
 }
 

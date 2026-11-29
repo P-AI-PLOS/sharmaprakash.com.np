@@ -21,21 +21,25 @@
  * Contract D8: this tool MUST NOT mutate other tools' records — nothing here
  * exposes a write path.
  *
- * ⚠ Reconciliation note (for the integration orchestrator): the Check-In and
- * Cadence field names below (`entries[].ref/actual/confidence`, and the
- * cadence status-line candidate keys) track the *proposed* sibling shapes. When
- * those lanes merge, reconcile these local interfaces against the real
- * `checkin-store.ts` / `cadence-store.ts` — the contract only fixes `quarter`,
- * `OkrKeyResultRef`, and "actuals/confidence exist per entry".
+ * Backlog Prioritizer (`pm-backlog-v1`, quarter-scoped) and Test Register
+ * (`pm-testreg-v1`, product-scoped — scenarios carry no quarter) follow the
+ * same key-read pattern. Check-In, Cadence, Backlog and Test Register record
+ * shapes are `import type`d from their stores (erased at build, so no runtime
+ * coupling); only the storage keys are duplicated here.
  */
 
 import {
   quarterKey,
-  type OkrKeyResultRef,
   type ProductRecord,
   type QuarterRef,
   type ToolRecordBase,
 } from "./pipeline-store";
+// Runtime import is limited to backlog-store's pure ranking helpers (it only
+// depends on pipeline-store) so the priority order is never re-implemented here.
+import { isRankable, rankItems, type BacklogRecord } from "./backlog-store";
+import type { CadenceRecord } from "./cadence-store";
+import type { CheckInRecord, KeyResultCheckIn } from "./checkin-store";
+import type { TestScenarioRecord } from "./test-register-store";
 import {
   getActiveId as ostGetActiveId,
   getTree,
@@ -53,29 +57,12 @@ export interface OkrSourceRecord extends ToolRecordBase {
   keyResults: Array<{ id: string; who: string; doesWhat: string; byHowMuch: string }>;
 }
 
-/** One OKR Check-In entry — the contract fixes only that these three exist. */
-export interface CheckinEntry {
-  ref: OkrKeyResultRef;
-  actual: string;
-  confidence: number;
-}
-
-/** OKR Check-In record — only the D8-guaranteed fields. */
-export interface CheckinSourceRecord extends ToolRecordBase {
-  quarter: QuarterRef;
-  entries: CheckinEntry[];
-}
-
-/**
- * Cadence & Reflection Kit record. The contract fixes only `quarter`;
- * everything else is Cadence-Kit-internal, so we read a status line from
- * whatever human-readable field is present and tolerate the absence of any of
- * them (see `cadenceStatusLine`).
- */
-export interface CadenceSourceRecord extends ToolRecordBase {
-  quarter: QuarterRef;
-  [field: string]: unknown;
-}
+/** Real sibling record shapes (type-only imports, reconciled with the stores). */
+export type CheckinEntry = KeyResultCheckIn;
+export type CheckinSourceRecord = CheckInRecord;
+export type CadenceSourceRecord = CadenceRecord;
+export type BacklogSourceRecord = BacklogRecord;
+export type TestScenarioSourceRecord = TestScenarioRecord;
 
 // ------------------------------------------------------------------ storage keys
 
@@ -83,6 +70,8 @@ export interface CadenceSourceRecord extends ToolRecordBase {
 export const OKR_SOURCE_KEY = "pm-okr-v1";
 export const CHECKIN_SOURCE_KEY = "pm-checkin-v1";
 export const CADENCE_SOURCE_KEY = "pm-cadence-v1";
+export const BACKLOG_SOURCE_KEY = "pm-backlog-v1";
+export const TESTREG_SOURCE_KEY = "pm-testreg-v1";
 
 // ------------------------------------------------------------------ read helpers
 
@@ -130,6 +119,17 @@ export const readCheckins = (productId: string, quarter: QuarterRef): CheckinSou
 
 export const readCadences = (productId: string, quarter: QuarterRef): CadenceSourceRecord[] =>
   forProductQuarter(readStore<CadenceSourceRecord>(CADENCE_SOURCE_KEY), productId, quarter);
+
+export const readBacklogs = (productId: string, quarter: QuarterRef): BacklogSourceRecord[] =>
+  forProductQuarter(readStore<BacklogSourceRecord>(BACKLOG_SOURCE_KEY), productId, quarter).filter(
+    (record) => Array.isArray(record.items),
+  );
+
+/** Test Register scenarios are product-scoped (no quarter). */
+export const readTestScenarios = (productId: string): TestScenarioSourceRecord[] =>
+  readStore<TestScenarioSourceRecord>(TESTREG_SOURCE_KEY).filter(
+    (record) => record.productId === productId,
+  );
 
 // ------------------------------------------------------------------ OST resolver
 
@@ -189,17 +189,58 @@ export const listOstChoices = (): OstChoice[] =>
 // ------------------------------------------------------------------ cadence line
 
 /**
- * A status line from a Cadence record. The Kit's shape is not yet contract
- * code, so we surface the first recognisable human-readable field, else a
- * generic "tracked" line. Reconcile the candidate keys when the lane merges.
+ * A status line from a Cadence record, built from its real fields (`mode`,
+ * `periods`, `retros`, `demos`); a generic line for an empty record.
  */
 export const cadenceStatusLine = (record: CadenceSourceRecord): string => {
-  for (const key of ["status", "health", "summary", "note", "state", "headline"]) {
-    const value = record[key];
-    if (typeof value === "string" && value.trim()) return value.trim();
-  }
-  return "Cadence tracked for this quarter.";
+  const parts: string[] = [];
+  if (record.mode) parts.push(`Running ${record.mode}`);
+  const periods = record.periods?.length ?? 0;
+  if (periods) parts.push(`${periods} period${periods === 1 ? "" : "s"} tracked`);
+  const demos = record.demos ?? [];
+  if (demos.length) parts.push(`${demos.filter((d) => d.done).length} of ${demos.length} demos done`);
+  const openActions = (record.retros ?? []).filter((r) => r.actionStatus === "open").length;
+  if (openActions) parts.push(`${openActions} open retro action${openActions === 1 ? "" : "s"}`);
+  return parts.length ? `${parts.join(" · ")}.` : "Cadence tracked for this quarter.";
 };
+
+// ------------------------------------------------------------------ backlog / tests
+
+export interface BacklogHighlights {
+  backlogId: string;
+  /** Ranked (Simple/Complicated) story titles, in priority order. */
+  ranked: string[];
+  /** Complex/Chaotic items still awaiting a probe/kill/defer call. */
+  undecided: number;
+  probing: number;
+  deferred: number;
+  killed: number;
+}
+
+export const backlogHighlights = (record: BacklogSourceRecord): BacklogHighlights => {
+  const items = record.items;
+  return {
+    backlogId: record.id,
+    ranked: rankItems(items).map((item) => item.storyTitle?.trim() || "Untitled story"),
+    undecided: items.filter((i) => !isRankable(i) && !i.disposition).length,
+    probing: items.filter((i) => i.disposition === "probe").length,
+    deferred: items.filter((i) => i.disposition === "defer").length,
+    killed: items.filter((i) => i.disposition === "kill").length,
+  };
+};
+
+export interface TestHighlights {
+  total: number;
+  /** ai-drafted + human-reviewed (stored status; staleness is derived live in the Register). */
+  automated: number;
+  humanReviewed: number;
+}
+
+export const testHighlights = (records: TestScenarioSourceRecord[]): TestHighlights => ({
+  total: records.length,
+  automated: records.filter((r) => r.status !== "not-automated").length,
+  humanReviewed: records.filter((r) => r.status === "human-reviewed").length,
+});
 
 // ------------------------------------------------------------------ assembly
 
@@ -208,6 +249,9 @@ export interface AssembledSources {
   checkin?: CheckinSourceRecord;
   cadence?: CadenceSourceRecord;
   discovery?: DiscoveryHighlights;
+  backlog?: BacklogHighlights;
+  /** Product-scoped scenarios from the Test Register (empty = absent). */
+  tests: TestScenarioSourceRecord[];
   /** The resolved OST record, kept for the live drift re-check. */
   ostRecord?: OstRecord;
 }
@@ -223,11 +267,14 @@ export const assembleSources = (
   preferredOstId?: string,
 ): AssembledSources => {
   const ostRecord = resolveOstRecord(preferredOstId);
+  const backlog = readBacklogs(productId, quarter).find((record) => record.items.length > 0);
   return {
     okrs: readOkrs(productId, quarter),
     checkin: readCheckins(productId, quarter)[0],
     cadence: readCadences(productId, quarter)[0],
     discovery: ostRecord ? highlightsFor(ostRecord) : undefined,
+    backlog: backlog ? backlogHighlights(backlog) : undefined,
+    tests: readTestScenarios(productId),
     ostRecord,
   };
 };
@@ -237,7 +284,7 @@ export const assembleSources = (
 export type SourceStatus = "found" | "missing";
 
 export interface CoverageRow {
-  key: "okr" | "discovery" | "cadence" | "adoption";
+  key: "okr" | "discovery" | "cadence" | "adoption" | "backlog" | "tests";
   label: string;
   status: SourceStatus;
   /** The tool to visit to fill a missing source. */
@@ -248,7 +295,7 @@ export interface CoverageRow {
 }
 
 /**
- * The four-source coverage panel, recomputed live. `storedOst` is the draft's
+ * The six-source coverage panel, recomputed live. `storedOst` is the draft's
  * saved OST snapshot; when the referenced tree is gone or its outcome text has
  * drifted, the discovery row carries a badge (the composed `body` is already
  * plain text, so drift never corrupts it).
@@ -268,9 +315,7 @@ export const coverageRows = (
     assembled.discovery &&
       (assembled.discovery.outcome || assembled.discovery.opportunityCount > 0),
   );
-  const adoptionFound = Boolean(
-    assembled.checkin?.entries.some((entry) => entry.actual?.trim()),
-  );
+  const adoptionFound = Boolean(assembled.checkin?.entries.some(hasActual));
 
   return [
     {
@@ -302,12 +347,28 @@ export const coverageRows = (
       hint: "OKR Check-In",
       href: "/tools/",
     },
+    {
+      key: "backlog",
+      label: "Backlog priorities",
+      status: assembled.backlog ? "found" : "missing",
+      hint: "Backlog Prioritizer",
+      href: "/tools/",
+    },
+    {
+      key: "tests",
+      label: "Test coverage",
+      status: assembled.tests.length ? "found" : "missing",
+      hint: "Test Register",
+      href: "/tools/",
+    },
   ];
 };
 
 // ------------------------------------------------------------------ composition
 
-const krLine = (kr: OkrSourceRecord["keyResults"][number]): string =>
+const hasActual = (entry: CheckinEntry): boolean => typeof entry.actual === "number";
+
+const krLine = (kr: { who: string; doesWhat: string; byHowMuch: string }): string =>
   [kr.who, kr.doesWhat, kr.byHowMuch]
     .map((part) => part?.trim())
     .filter(Boolean)
@@ -325,7 +386,7 @@ const confidenceFor = (
 /**
  * Pure markdown assembly in a fixed section order: headline, Objectives & key
  * results (KR line + confidence where a check-in entry matches its
- * `keyResultId`), Discovery, Delivery cadence, Adoption signal, and an
+ * `keyResultId`), Discovery, Delivery cadence, Adoption signal, Backlog priorities, Test coverage, and an
  * always-present Asks & next steps prompt. Any section whose source is absent
  * is skipped. Deterministic — no dates, no randomness — so it is safe to
  * recompute and safe for a future unit test.
@@ -347,7 +408,7 @@ export const composeBody = (
       }
       for (const kr of okr.keyResults) {
         const entry = confidenceFor(sources.checkin, okr.id, kr.id);
-        const confidence = entry ? ` _(confidence ${entry.confidence})_` : "";
+        const confidence = entry?.confidence ? ` _(confidence ${entry.confidence})_` : "";
         lines.push(`- ${krLine(kr) || "—"}${confidence}`);
       }
     }
@@ -374,12 +435,40 @@ export const composeBody = (
     lines.push("", "## Delivery cadence", cadenceStatusLine(sources.cadence));
   }
 
-  const adoption = sources.checkin?.entries.filter((entry) => entry.actual?.trim()) ?? [];
+  const adoption = sources.checkin?.entries.filter(hasActual) ?? [];
   if (adoption.length) {
     lines.push("", "## Adoption signal");
     for (const entry of adoption) {
-      lines.push(`- ${entry.actual.trim()} _(confidence ${entry.confidence})_`);
+      const kr = krLine(entry.krSnapshot);
+      const confidence = entry.confidence ? ` _(confidence ${entry.confidence})_` : "";
+      lines.push(`- ${kr ? `${kr}: ` : ""}actual ${entry.actual}${confidence}`);
     }
+  }
+
+  const backlog = sources.backlog;
+  if (backlog) {
+    lines.push("", "## Backlog priorities");
+    if (backlog.ranked.length) {
+      backlog.ranked.forEach((title, i) => lines.push(`${i + 1}. ${title}`));
+    } else {
+      lines.push("Nothing ranked yet.");
+    }
+    const calls = [
+      backlog.undecided && `${backlog.undecided} awaiting a probe/kill/defer call`,
+      backlog.probing && `${backlog.probing} probing`,
+      backlog.deferred && `${backlog.deferred} deferred`,
+      backlog.killed && `${backlog.killed} killed`,
+    ].filter(Boolean);
+    if (calls.length) lines.push("", `${calls.join(" · ")}.`);
+  }
+
+  if (sources.tests.length) {
+    const t = testHighlights(sources.tests);
+    lines.push(
+      "",
+      "## Test coverage",
+      `${t.total} scenario${t.total === 1 ? "" : "s"} registered · ${t.automated} automated · ${t.humanReviewed} human-reviewed.`,
+    );
   }
 
   lines.push(

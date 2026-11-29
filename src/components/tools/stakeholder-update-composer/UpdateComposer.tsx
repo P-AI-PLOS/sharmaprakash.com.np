@@ -42,6 +42,8 @@ const refsFrom = (assembled: AssembledSources): UpdateSourceRefs => ({
   okrId: assembled.okrs[0]?.id,
   checkinId: assembled.checkin?.id,
   cadenceId: assembled.cadence?.id,
+  backlogId: assembled.backlog?.backlogId,
+  testScenarioIds: assembled.tests.length ? assembled.tests.map((t) => t.id) : undefined,
   ost: assembled.discovery
     ? { ostRecordId: assembled.discovery.ostRecordId, outcomeSnapshot: assembled.discovery.outcome }
     : undefined,
@@ -78,7 +80,7 @@ export default function UpdateComposer() {
   // Live source assembly — reads localStorage fresh so sibling edits made on
   // their own pages are always reflected on the next render.
   const assembled = useMemo<AssembledSources>(() => {
-    if (!product) return { okrs: [] };
+    if (!product) return { okrs: [], tests: [] };
     const preferred = ostChoice || draft?.sources.ost?.ostRecordId || undefined;
     return assembleSources(product.id, quarter, preferred);
     // eslint-disable-next-line react-hooks/exhaustive-deps

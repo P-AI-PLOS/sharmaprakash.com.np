@@ -8,10 +8,13 @@ The system SHALL compose a structured markdown draft for the active product
 (via `resolveActiveProduct()`) and a selected quarter, with one section per
 available source in fixed order: objective & key results with per-KR
 confidence, discovery highlights, delivery cadence status, adoption signal,
-and an always-present asks/next-steps prompt. Sources are read for the
+backlog priorities, test coverage, and an always-present asks/next-steps
+prompt. Sources are read for the
 matching `productId` (and, for quarter-scoped records, the matching quarter):
 OKR records from `pm-okr-v1`, check-in records from `pm-checkin-v1`, cadence
-records from `pm-cadence-v1`, and an OST tree from `ost-trees-v1`. KR
+records from `pm-cadence-v1`, backlog records from `pm-backlog-v1`
+(quarter-scoped), test-scenario records from `pm-testreg-v1` (product-scoped;
+scenarios carry no quarter), and an OST tree from `ost-trees-v1`. KR
 confidence SHALL be joined by matching the check-in entry's
 `OkrKeyResultRef.keyResultId` to the OKR record's key-result ids.
 
@@ -27,6 +30,27 @@ confidence SHALL be joined by matching the check-in entry's
   `OkrKeyResultRef.keyResultId` matches it
 - **THEN** that key-result line renders without a confidence value instead of
   showing wrong or placeholder data
+
+### Requirement: Backlog and test-register sources
+The system SHALL compose a "Backlog priorities" section from the active
+product's `pm-backlog-v1` record for the selected quarter (ranked Simple and
+Complicated stories in the Backlog Prioritizer's own order, plus counts of
+undecided, probing, deferred, and killed items) and a "Test coverage" section
+from the product's `pm-testreg-v1` scenarios (registered, automated, and
+human-reviewed counts), placed after the adoption section and before the
+asks/next-steps prompt. A backlog with no items, or a product with no
+scenarios, SHALL be treated as an absent source.
+
+#### Scenario: Backlog and tests present
+- **WHEN** a backlog record with ranked items and Test Register scenarios exist
+  for the active product and quarter
+- **THEN** the draft contains a numbered priority list and a test-coverage
+  count line, and the coverage panel shows both sources as found
+
+#### Scenario: Neither source exists
+- **WHEN** no backlog items and no scenarios exist for the product
+- **THEN** the draft contains neither section and the coverage panel marks both
+  missing, naming the Backlog Prioritizer and the Test Register
 
 ### Requirement: Partial pipelines compose without error
 The system SHALL treat missing sources as the normal case: any source with no
@@ -44,11 +68,11 @@ and composition SHALL succeed whenever at least the product exists.
 - **WHEN** no sibling-tool records exist for the active product and the
   visitor composes a draft
 - **THEN** a draft is still created with the headline and asks/next-steps
-  prompt, and the coverage panel shows all four sources as missing
+  prompt, and the coverage panel shows all six sources as missing
 
 ### Requirement: Source coverage is visible without blocking
-The system SHALL display a coverage panel listing the four sources (OKR,
-discovery, cadence, adoption) with found/missing state for the selected
+The system SHALL display a coverage panel listing the six sources (OKR,
+discovery, cadence, adoption, backlog, tests) with found/missing state for the selected
 product and quarter, and each missing source SHALL name the tool that
 produces it. The panel SHALL never prevent composing, editing, or copying.
 
@@ -116,7 +140,8 @@ the contract module's own functions.
 #### Scenario: Composing mutates no sibling store
 - **WHEN** a visitor composes, edits, and copies a draft
 - **THEN** the stored contents of `pm-okr-v1`, `pm-checkin-v1`,
-  `pm-cadence-v1`, and `ost-trees-v1` are byte-identical to their state
+  `pm-cadence-v1`, `pm-backlog-v1`, `pm-testreg-v1`, and `ost-trees-v1` are
+  byte-identical to their state
   before the actions
 
 ### Requirement: OST source is picked with a drift-safe snapshot
