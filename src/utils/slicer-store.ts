@@ -8,11 +8,6 @@
  * they are only ever edited in the context of their session. Downstream tools
  * (Backlog Prioritizer, Test Register) join on a StorySlice's stable
  * `uid("story")` id via `storyRefsFor` / `resolveStory`.
- *
- * The spec link reads the raw `pm-spec-v1` localStorage key defensively (see
- * `listSpecsForProduct`) and NEVER imports Spec Builder's module — that module
- * is a sibling lane's deliverable and the contract only fixes the key + that
- * specs carry an id, a productId, and a human-readable title-ish field (D2).
  */
 import {
   createToolStore,
@@ -21,6 +16,7 @@ import {
   type SpecRef,
   type ToolRecordBase,
 } from "./pipeline-store";
+import { listSpecsForProduct as listSpecRecordsForProduct, titleForSpec } from "./spec-store";
 
 // ------------------------------------------------------------------ patterns
 
@@ -99,53 +95,9 @@ export const resolveStory = (
 
 // ------------------------------------------------------------- spec link (D2)
 
-/** Minimal shape we read from `pm-spec-v1`; deliberately loose (see D2). */
-interface RawSpecRecord {
-  id?: unknown;
-  productId?: unknown;
-  title?: unknown;
-  name?: unknown;
-  updatedAt?: unknown;
-}
-
-/**
- * Defensive reader over the raw `pm-spec-v1` localStorage key. Returns the
- * specs for a product as `{ id, title }[]`, most recently updated first, using
- * `title ?? name ?? "Untitled spec"`. Returns `[]` on missing/unparsable data
- * or when storage is unavailable. Never imports the Spec Builder module.
- */
-export const listSpecsForProduct = (productId: string): { id: string; title: string }[] => {
-  let raw: string | null = null;
-  try {
-    raw = localStorage.getItem("pm-spec-v1");
-  } catch {
-    return [];
-  }
-  if (!raw) return [];
-
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(raw);
-  } catch {
-    return [];
-  }
-  if (!parsed || typeof parsed !== "object") return [];
-
-  const records = Object.values(parsed as Record<string, RawSpecRecord>).filter(
-    (r): r is RawSpecRecord => !!r && typeof r === "object",
-  );
-
-  return records
-    .filter((r) => typeof r.id === "string" && r.productId === productId)
-    .sort((a, b) => (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0))
-    .map((r) => ({
-      id: r.id as string,
-      title:
-        (typeof r.title === "string" && r.title.trim()) ||
-        (typeof r.name === "string" && r.name.trim()) ||
-        "Untitled spec",
-    }));
-};
+/** Specs for a product as `{ id, title }[]`, most recently updated first. */
+export const listSpecsForProduct = (productId: string): { id: string; title: string }[] =>
+  listSpecRecordsForProduct(productId).map((r) => ({ id: r.id, title: titleForSpec(r) }));
 
 /**
  * Re-resolves a saved `SpecRef` against live spec data for the D5 badge rule:
