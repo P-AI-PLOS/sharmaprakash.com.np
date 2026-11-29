@@ -9,7 +9,7 @@ const kinds = Object.entries(daydreamKinds);
 
 <SiteShell
   title="Daydreams — Prakash Poudel Sharma"
-  description="How I think the next few decades might go: robots at home, software factories, cars, rockets and where it all gets built. Speculation for fun, revised as I change my mind."
+  description="How I think the next few decades might go: glasses and memory, robots at home, care and school, work, the road, Nepal and the wider world. Speculation for fun, revised as I change my mind."
 >
   <section class="bg-surface-base pt-40 pb-16 lg:pb-20">
     <div class="mx-auto max-w-6xl px-6 lg:px-12">
@@ -17,8 +17,7 @@ const kinds = Object.entries(daydreamKinds);
         <p class="eyebrow mb-3">Daydreams · speculation, not advice</p>
         <h1 class="text-display-lg text-strong mb-4">How I think the future goes</h1>
         <p class="text-body-lg text-default max-w-2xl">
-          The rest of this site is things I have built or checked. This page is the opposite:
-          guesses about the next few decades, written down so I can see later how wrong I was.
+          Most of this site is things I have built or tested. This page is where I let myself imagine: what daily life might look like over the next few decades, starting from the body and moving outwards. I write it down so I can come back and compare.
         </p>
         <p class="text-body-sm text-muted mt-4">Last revised: {lastRevised}</p>
         <dl class="daydream-legend mt-8">
@@ -121,9 +120,11 @@ const kinds = Object.entries(daydreamKinds);
     border-radius: var(--radius-full);
     background: var(--accent-600);
   }
+  .daydream-kind-wish { color: var(--wish-700); }
   .daydream-kind-wish::before {
-    background: transparent;
-    box-shadow: inset 0 0 0 2px var(--accent-600);
+    background: var(--wish-500);
+    transform: rotate(45deg);
+    border-radius: 0;
   }
   .daydream-kind-worry::before {
     border-radius: 0;

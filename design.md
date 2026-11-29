@@ -474,7 +474,9 @@ Future (`/future/`, "Daydreams") — the same small page hero, then one sunken b
 of themed rows (theme title in a 3-column rail, entries in a two-up grid with
 hairline tops), then a base band with the change log. Content lives in
 `src/data/daydreams.ts`. Each entry carries a kind label (hunch / wish / worry)
-whose word, not its mark, carries the meaning.
+whose word, not its mark, carries the meaning. "Wish" is the one place the site
+uses a second hue: `--wish-500` (mark) and `--wish-700` (label), a teal defined in
+`tokens.css` and used nowhere else.
 
 ---
 

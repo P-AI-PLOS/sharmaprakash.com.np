@@ -30,6 +30,10 @@
   --accent-900: #78350F;
   --accent-950: #451A03;
 
+  /* --- Color: daydream "wish" (teal) — used only on /future/ ---------- */
+  --wish-500: #14B8A6;
+  --wish-700: #0F766E;
+
   /* --- Semantic surfaces ---------------------------------------------- */
   --surface-base:    var(--ink-50);
   --surface-raised:  #FFFFFF;
