@@ -12,10 +12,13 @@ certainty), in both curated and freeform mode.
 
 #### Scenario: Zones occupy the correct quadrant
 - **WHEN** the matrix component renders
-- **THEN** Simple and Complicated share the high-certainty row, Complex and
-  Chaotic share the low-certainty row, and Simple/Complex share the
-  high/low-agreement column consistent with Complicated/Chaotic on the
-  other column
+- **THEN** rows are the agreement axis: Simple and Complicated share the
+  top (high-agreement) row, and Complex and Chaotic share the bottom
+  (low-agreement) row. Certainty splits the top row only (Simple on the left
+  is high-certainty, Complicated on the right is low-certainty); both
+  bottom-row zones are low-certainty, so no strict certainty column claim
+  holds for the bottom row. Each zone cell SHALL print its own agreement and
+  certainty reading
 
 > **Implementation note (lane-matrix, gen 2).** This scenario's wording is
 > internally inconsistent with the zone definitions it depends on. Per the
