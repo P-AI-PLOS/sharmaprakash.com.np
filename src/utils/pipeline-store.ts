@@ -161,6 +161,12 @@ export const nextQuarter = (q: QuarterRef): QuarterRef =>
     ? { year: q.year + 1, quarter: 1 }
     : { year: q.year, quarter: (q.quarter + 1) as QuarterRef["quarter"] };
 
+/** Inverse of `nextQuarter`. Q1 rolls back into the previous year's Q4. */
+export const prevQuarter = (q: QuarterRef): QuarterRef =>
+  q.quarter === 1
+    ? { year: q.year - 1, quarter: 4 }
+    : { year: q.year, quarter: (q.quarter - 1) as QuarterRef["quarter"] };
+
 /** Chronological comparator for sorting quarter-scoped records. */
 export const compareQuarters = (a: QuarterRef, b: QuarterRef): number =>
   a.year !== b.year ? a.year - b.year : a.quarter - b.quarter;

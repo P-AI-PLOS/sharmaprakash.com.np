@@ -14,6 +14,7 @@ import { ExerciseShell } from "~/components/course/exercises/exercise-ui";
 import {
   currentQuarter,
   nextQuarter,
+  prevQuarter,
   quarterKey,
   resolveActiveProduct,
   type ProductRecord,
@@ -36,12 +37,6 @@ import {
 import CoverageChecklist from "./CoverageChecklist";
 import DraftEditor from "./DraftEditor";
 import UpdateSwitcher from "./UpdateSwitcher";
-
-/** Inverse of the contract's `nextQuarter` — kept local to avoid coupling to a sibling store. */
-const prevQuarter = (quarter: QuarterRef): QuarterRef =>
-  quarter.quarter === 1
-    ? { year: quarter.year - 1, quarter: 4 }
-    : { year: quarter.year, quarter: (quarter.quarter - 1) as QuarterRef["quarter"] };
 
 const refsFrom = (assembled: AssembledSources): UpdateSourceRefs => ({
   okrId: assembled.okrs[0]?.id,

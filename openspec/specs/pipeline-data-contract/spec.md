@@ -43,7 +43,7 @@ product, or on first visit create, activate, and return a product named
 ### Requirement: Shared quarter representation
 The system SHALL represent quarters as `QuarterRef` (`{ year, quarter: 1|2|3|4 }`)
 and SHALL provide `quarterKey`, `parseQuarterKey`, `currentQuarter`,
-`nextQuarter`, and `compareQuarters`. Quarter-scoped tools (OKR Organizer,
+`nextQuarter`, `prevQuarter` (its inverse), and `compareQuarters`. Quarter-scoped tools (OKR Organizer,
 Cadence & Reflection Kit, OKR Check-In) MUST use this shape and no other
 quarter encoding.
 

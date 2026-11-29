@@ -18,7 +18,6 @@ import {
   entriesByQuarter,
   isIntroDismissed,
   listForQuarter,
-  prevQuarter,
   setIntroDismissed,
   titleFor,
   type OkrRecord,
@@ -26,6 +25,7 @@ import {
 import {
   currentQuarter,
   nextQuarter,
+  prevQuarter,
   quarterKey,
   resolveActiveProduct,
   type ProductRecord,

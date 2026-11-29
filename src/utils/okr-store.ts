@@ -188,12 +188,6 @@ export const isDraft = (record: OkrRecord): boolean => record.draft === true;
  */
 export const acceptDraft = (id: string): void => okrStore.update(id, { draft: undefined });
 
-/** Inverse of the contract's `nextQuarter`. Q1 rolls back into the previous year's Q4. */
-export const prevQuarter = (q: QuarterRef): QuarterRef =>
-  q.quarter === 1
-    ? { year: q.year - 1, quarter: 4 }
-    : { year: q.year, quarter: (q.quarter - 1) as QuarterRef["quarter"] };
-
 export interface OkrQuarterGroup {
   /** `quarterKey(quarter)`, e.g. "2026-Q3". */
   key: string;

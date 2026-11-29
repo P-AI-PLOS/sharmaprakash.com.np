@@ -10,6 +10,7 @@ import { ExerciseShell } from "~/components/course/exercises/exercise-ui";
 import {
   currentQuarter,
   nextQuarter,
+  prevQuarter,
   quarterKey,
   resolveActiveProduct,
   uid,
@@ -33,11 +34,6 @@ import StoryPicker from "./StoryPicker";
 import DecisionQueue from "./DecisionQueue";
 import PriorityList from "./PriorityList";
 import MatrixHelpModal from "./MatrixHelpModal";
-
-const prevQuarter = (q: QuarterRef): QuarterRef =>
-  q.quarter === 1
-    ? { year: q.year - 1, quarter: 4 }
-    : { year: q.year, quarter: (q.quarter - 1) as QuarterRef["quarter"] };
 
 export default function BacklogPrioritizer() {
   const [product, setProduct] = useState<ProductRecord | null>(null);
