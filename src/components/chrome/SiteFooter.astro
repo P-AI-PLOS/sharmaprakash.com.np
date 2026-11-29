@@ -19,7 +19,7 @@ const courses = Object.entries(courseRegistry).map(([slug, meta]) => ({ slug, me
     <div class="site-footer-cta">
       <p class="eyebrow text-accent-500">Want to compare notes?</p>
       <h2 class="site-footer-headline">
-        On product, engineering, or the awkward space
+        On product, engineering, or the awkward space{" "}
         <span class="shape">between</span>.
       </h2>
       <p class="site-footer-lede">
@@ -71,97 +71,82 @@ const courses = Object.entries(courseRegistry).map(([slug, meta]) => ({ slug, me
         </div>
       )}
 
-      <div class="site-footer-explore-col">
-        <p class="eyebrow text-on-inverse-muted mb-3">Tools</p>
-        <ul class="site-footer-courses">
+      <div class="site-footer-explore-col site-footer-explore-col--wide">
+        <p class="eyebrow text-on-inverse-muted mb-3">Tools · all free</p>
+        <ul class="site-footer-courses site-footer-courses--cols">
           <li>
             <a href="/tools/opportunity-solution-tree/" class="link-underline">
               Opportunity Solution Tree Builder
-              <span class="chip-count">(free)</span>
             </a>
           </li>
           <li>
             <a href="/tools/decision-door-classifier/" class="link-underline">
               Decision Door Classifier
-              <span class="chip-count">(free)</span>
             </a>
           </li>
           <li>
             <a href="/tools/pr-faq-builder/" class="link-underline">
               PR/FAQ Builder
-              <span class="chip-count">(free)</span>
             </a>
           </li>
           <li>
             <a href="/tools/backlog-triage/" class="link-underline">
               Backlog Triage Board
-              <span class="chip-count">(free)</span>
             </a>
           </li>
           <li>
             <a href="/tools/agreement-certainty-matrix/" class="link-underline">
               Agreement-Certainty Matrix
-              <span class="chip-count">(free)</span>
             </a>
           </li>
           <li>
             <a href="/tools/story-map/" class="link-underline">
               Story Map Builder
-              <span class="chip-count">(free)</span>
             </a>
           </li>
           <li>
             <a href="/tools/north-star-metric-tree/" class="link-underline">
               North Star Metric Tree
-              <span class="chip-count">(free)</span>
             </a>
           </li>
           <li>
             <a href="/tools/okr-organizer/" class="link-underline">
               OKR Organizer
-              <span class="chip-count">(free)</span>
             </a>
           </li>
           <li>
             <a href="/tools/spec-builder/" class="link-underline">
               Spec Builder
-              <span class="chip-count">(free)</span>
             </a>
           </li>
           <li>
             <a href="/tools/vertical-slicer/" class="link-underline">
               Vertical Slicer
-              <span class="chip-count">(free)</span>
             </a>
           </li>
           <li>
             <a href="/tools/backlog-prioritizer/" class="link-underline">
               Backlog Prioritizer
-              <span class="chip-count">(free)</span>
             </a>
           </li>
           <li>
             <a href="/tools/cadence-reflection-kit/" class="link-underline">
               Cadence &amp; Reflection Kit
-              <span class="chip-count">(free)</span>
             </a>
           </li>
           <li>
             <a href="/tools/okr-check-in/" class="link-underline">
               OKR Check-In
-              <span class="chip-count">(free)</span>
             </a>
           </li>
           <li>
             <a href="/tools/test-register/" class="link-underline">
               Test Register
-              <span class="chip-count">(free)</span>
             </a>
           </li>
           <li>
             <a href="/tools/stakeholder-update-composer/" class="link-underline">
               Stakeholder Update Composer
-              <span class="chip-count">(free)</span>
             </a>
           </li>
           <li><a href="/tools/claude-hook-builder/" class="link-underline">Claude Code Hook Builder <span class="chip-count">(free)</span></a></li>
@@ -262,28 +247,23 @@ const courses = Object.entries(courseRegistry).map(([slug, meta]) => ({ slug, me
   .cta-glow {
     position: absolute;
     left: 50%;
-    top: 35%;
-    width: 70%;
-    height: 70%;
-    transform: translate(-50%, -50%);
+    top: var(--space-32);
+    width: min(720px, 80%);
+    height: 420px;
+    transform: translateX(-50%);
     background: radial-gradient(closest-side, var(--accent-600), transparent 70%);
-    opacity: 0.55;
+    opacity: 0.4;
     filter: blur(60px);
     z-index: 0;
     pointer-events: none;
-    border-radius: 9999px;
-    animation: cta-glow-pulse 6s var(--ease-in-out-cubic) infinite;
-  }
-  @keyframes cta-glow-pulse {
-    0%, 100% { opacity: 0.45; transform: translate(-50%, -50%) scale(1); }
-    50%      { opacity: 0.7;  transform: translate(-50%, -50%) scale(1.08); }
+    border-radius: var(--radius-pill);
   }
 
   .site-footer-inner {
     position: relative;
     z-index: 1;
     margin-inline: auto;
-    max-width: 56rem;
+    max-width: 68rem;
     display: flex;
     flex-direction: column;
     gap: var(--space-16);
@@ -355,10 +335,12 @@ const courses = Object.entries(courseRegistry).map(([slug, meta]) => ({ slug, me
       transform var(--dur-fast) var(--ease-out-quad),
       box-shadow var(--dur-normal) var(--ease-out-quad);
   }
-  .cta-btn:hover {
-    transform: translateY(-2px);
-    box-shadow:
-      0 10px 24px -10px color-mix(in oklab, var(--accent-600), transparent 50%);
+  @media (hover: hover) {
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 10px 24px -10px color-mix(in oklab, var(--accent-600), transparent 50%);
+    }
   }
 
   .site-footer-explore {
@@ -377,8 +359,21 @@ const courses = Object.entries(courseRegistry).map(([slug, meta]) => ({ slug, me
   }
   @media (min-width: 900px) {
     .site-footer-explore {
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: 1fr 1fr 2fr;
     }
+  }
+  /* The tools list is long: two balanced columns instead of one tall one. */
+  @media (min-width: 640px) {
+    .site-footer-explore-col--wide { grid-column: 1 / -1; }
+    .site-footer-courses.site-footer-courses--cols {
+      display: block;
+      columns: 2;
+      column-gap: var(--space-10);
+    }
+    .site-footer-courses.site-footer-courses--cols > li { break-inside: avoid; margin-bottom: var(--space-2); }
+  }
+  @media (min-width: 900px) {
+    .site-footer-explore-col--wide { grid-column: auto; }
   }
 
   .site-footer-chips {
@@ -487,7 +482,9 @@ const courses = Object.entries(courseRegistry).map(([slug, meta]) => ({ slug, me
   }
   @media (hover: hover) {
     .daydream-strip:hover { border-color: var(--accent-600); }
-    .daydream-strip:hover .daydream-strip-arrow { transform: translateX(var(--space-1)); }
+    @media (hover: hover) {
+      .daydream-strip:hover .daydream-strip-arrow { transform: translateX(var(--space-1)); }
+    }
     .daydream-strip:hover .daydream-strip-star { fill: var(--accent-300); }
   }
   @media (max-width: 480px) {
@@ -534,10 +531,12 @@ const courses = Object.entries(courseRegistry).map(([slug, meta]) => ({ slug, me
       color var(--dur-fast) var(--ease-out-quad),
       transform var(--dur-normal) var(--ease-out-quad);
   }
-  .iconwrap:hover {
-    background: var(--accent-600);
-    color: #fff;
-    transform: translateY(-2px);
+  @media (hover: hover) {
+    .iconwrap:hover {
+      background: var(--accent-600);
+      color: #fff;
+      transform: translateY(-2px);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

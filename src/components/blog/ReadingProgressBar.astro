@@ -21,17 +21,14 @@
   .reading-progress-bar {
     display: block;
     height: 100%;
-    width: 0%;
+    width: 100%;
     background: var(--accent-600);
     transform-origin: left;
-    will-change: width;
-    transition: width 80ms linear;
+    transform: scaleX(0);
   }
 
   @supports (animation-timeline: scroll()) {
     .reading-progress-bar {
-      width: 100%;
-      transform: scaleX(0);
       animation: progress linear forwards;
       animation-timeline: scroll(root block);
     }
@@ -50,7 +47,7 @@
       if (!bar) return;
       const h = document.documentElement;
       const pct = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
-      bar.style.width = `${Math.min(100, pct * 100)}%`;
+      bar.style.transform = `scaleX(${Math.min(1, pct)})`;
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });

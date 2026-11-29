@@ -96,7 +96,7 @@ const codeFilename = (kicker: string) => {
           </div>
           <div class="ws-bar h-1.5 w-full overflow-hidden rounded-full" aria-hidden="true">
             <div
-              class="h-full bg-accent-500 transition-[width] duration-300"
+              class="h-full bg-accent-500 transition-[width] duration-normal"
               data-course-progress-fill
               style="width: 0%"
             ></div>
@@ -149,7 +149,7 @@ const codeFilename = (kicker: string) => {
           </p>
         </ScrollReveal>
 
-        <div class="mt-14 grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-6">
           {meta.build.map((item, i) => (
             <ScrollReveal delay={Math.min(i, 4) * 80}>
               <article class="ws-build-card h-full flex flex-col bg-surface-base rounded-xl border border-default overflow-hidden">
@@ -385,9 +385,11 @@ const codeFilename = (kicker: string) => {
     transition: transform var(--dur-slow) var(--ease-out-expo),
                 box-shadow var(--dur-slow) var(--ease-out-expo);
   }
-  .ws-build-card:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md, 0 8px 24px rgba(15, 23, 42, 0.08));
+  @media (hover: hover) {
+    .ws-build-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md, 0 8px 24px rgba(15, 23, 42, 0.08));
+    }
   }
 
   .ws-code {
@@ -451,7 +453,7 @@ const codeFilename = (kicker: string) => {
     color: var(--accent-600);
     font-size: 22px;
     line-height: 1;
-    transition: transform 200ms var(--ease-out-expo);
+    transition: transform var(--dur-fast) var(--ease-out-expo);
   }
   .ws-faq-item[open] .ws-faq-icon {
     transform: rotate(45deg);

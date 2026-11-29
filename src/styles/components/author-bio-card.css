@@ -47,12 +47,14 @@
     transform var(--dur-fast) var(--ease-out-quad),
     box-shadow var(--dur-fast) var(--ease-out-quad);
 }
-.author-bio-avatar:hover {
-  transform: scale(1.02);
-  box-shadow:
-    0 0 0 3px var(--surface-raised),
-    0 0 0 4px var(--accent-500),
-    var(--shadow-md);
+@media (hover: hover) {
+  .author-bio-avatar:hover {
+    transform: scale(1.02);
+    box-shadow:
+      0 0 0 3px var(--surface-raised),
+      0 0 0 4px var(--accent-500),
+      var(--shadow-md);
+  }
 }
 .author-bio-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
@@ -119,6 +121,8 @@
   display: inline-block;
   transition: transform var(--dur-fast) var(--ease-out-quad);
 }
-.author-bio-more:hover .author-bio-more-arrow {
-  transform: translateX(2px);
+@media (hover: hover) {
+  .author-bio-more:hover .author-bio-more-arrow {
+    transform: translateX(2px);
+  }
 }

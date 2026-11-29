@@ -134,7 +134,9 @@ const stills = [
     border: 1px solid var(--ink-800);
     transition: transform var(--dur-normal) var(--ease-out-quad), border-color var(--dur-normal) var(--ease-out-quad);
   }
-  .still:hover { transform: translateY(-2px); border-color: var(--accent-600); }
+  @media (hover: hover) {
+    .still:hover { transform: translateY(-2px); border-color: var(--accent-600); }
+  }
   @media (prefers-reduced-motion: reduce) { .still, .still:hover { transition: none; transform: none; } }
 </style>
 

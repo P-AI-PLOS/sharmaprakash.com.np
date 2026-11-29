@@ -40,7 +40,7 @@
     height: 620px;
     bottom: -200px;
     right: -160px;
-    background: radial-gradient(closest-side, #6366F1, transparent 70%);
+    background: radial-gradient(closest-side, var(--aurora-cool), transparent 70%);
     animation-delay: -7s;
     opacity: 0.4;
   }
@@ -52,5 +52,11 @@
       linear-gradient(to bottom, color-mix(in oklab, white, transparent 96%) 1px, transparent 1px);
     background-size: 64px 64px;
     mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+
+  /* Phones and touch devices get a still backdrop: a large blurred layer that
+     never stops moving is the most expensive thing on the page for a mobile GPU. */
+  @media (max-width: 1023px), (pointer: coarse) {
+    .aurora-blob { animation: none; will-change: auto; filter: blur(56px); }
   }
 </style>

@@ -43,7 +43,7 @@ const {
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="icon" href="/favicon.ico" type="image/x-icon" />
     <link rel="apple-touch-icon" href="/favicon.ico" />
     <link rel="manifest" href="/manifest.json" />
@@ -57,6 +57,20 @@ const {
       lastModified={lastModified}
       showCanonical={showCanonical}
     />
+    {/* Scroll reveals only hide content once this has run; if the reveal
+        module never arms, the class is removed so nothing stays hidden. */}
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var arm = function () {
+          root.classList.add("sr-on");
+          setTimeout(function () { if (!window.__srArmed) root.classList.remove("sr-on"); }, 2500);
+        };
+        arm();
+        document.addEventListener("astro:after-swap", function () { root.classList.add("sr-on"); });
+      })();
+    </script>
+    <noscript><style>.sr-reveal,.hero-enter{opacity:1!important;transform:none!important;animation:none!important}</style></noscript>
     <ClientRouter />
     <AnalyticsScript />
   </head>
@@ -67,5 +81,16 @@ const {
     </main>
     <SiteFooter />
     <PodcastDock />
+    <script>
+      // Carousels do not advance on their own when the visitor prefers reduced motion.
+      const calmCarousels = () => {
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        document.querySelectorAll<HTMLElement & { swiper?: { autoplay?: { stop(): void } } }>("swiper-container").forEach((el) => {
+          el.swiper?.autoplay?.stop();
+          el.addEventListener("swiperinit", () => el.swiper?.autoplay?.stop(), { once: true });
+        });
+      };
+      document.addEventListener("astro:page-load", () => { calmCarousels(); window.setTimeout(calmCarousels, 1200); });
+    </script>
   </body>
 </html>

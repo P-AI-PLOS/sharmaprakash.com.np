@@ -199,7 +199,7 @@
     view-transition-name: podcast-dock;
     position: fixed;
     left: 50%;
-    bottom: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
     transform: translateX(-50%);
     z-index: 60;
     display: none;
@@ -270,7 +270,7 @@
   }
   @media (prefers-reduced-motion: no-preference) {
     .podcast-dock[data-state="active"] {
-      animation: podcast-dock-in 240ms ease-out;
+      animation: podcast-dock-in var(--dur-normal) var(--ease-out-expo);
     }
   }
   @keyframes podcast-dock-in {

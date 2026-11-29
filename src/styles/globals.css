@@ -3,24 +3,27 @@
  * resets. All colors/spacing/motion come from tokens.css.
  * --------------------------------------------------------------------------- */
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap");
 @import "tailwindcss";
 @import "./tokens.css";
-@import "./interactions.css";
+/* Shared primitives and component styles live in the `components` cascade
+ * layer, so a Tailwind utility on the same element always wins
+ * (`btn px-3`, `eyebrow text-accent-500`) without `!important`. */
+@import "./interactions.css" layer(components);
 
 /* Component layer — one file per component. See design.md "Where to put
  * styles" for the rule on Tailwind vs custom CSS vs vendor overrides. */
-@import "./components/tables.css";
-@import "./components/series.css";
-@import "./components/table-of-contents.css";
-@import "./components/author-byline.css";
-@import "./components/share-row.css";
-@import "./components/author-bio-card.css";
-@import "./components/comments.css";
-@import "./components/prev-next.css";
-@import "./components/search.css";
-@import "./components/image-zoom.css";
-@import "./components/callouts.css";
+@import "./components/tables.css" layer(components);
+@import "./components/series.css" layer(components);
+@import "./components/table-of-contents.css" layer(components);
+@import "./components/author-byline.css" layer(components);
+@import "./components/share-row.css" layer(components);
+@import "./components/author-bio-card.css" layer(components);
+@import "./components/comments.css" layer(components);
+@import "./components/prev-next.css" layer(components);
+@import "./components/search.css" layer(components);
+@import "./components/image-zoom.css" layer(components);
+@import "./components/callouts.css" layer(components);
 
 /* Vendor overrides — third-party widget styling. */
 @import "./vendor/rehype-pretty-code.css";
@@ -53,6 +56,22 @@
   --color-accent-800: var(--accent-800);
   --color-accent-900: var(--accent-900);
   --color-accent-950: var(--accent-950);
+
+  /* --- Color: status + daydream wish --- */
+  --color-positive-50: var(--positive-50);
+  --color-positive-600: var(--positive-600);
+  --color-positive-700: var(--positive-700);
+  --color-warning-50: var(--warning-50);
+  --color-warning-600: var(--warning-600);
+  --color-warning-700: var(--warning-700);
+  --color-danger-50: var(--danger-50);
+  --color-danger-600: var(--danger-600);
+  --color-danger-700: var(--danger-700);
+  --color-info-50: var(--info-50);
+  --color-info-600: var(--info-600);
+  --color-info-700: var(--info-700);
+  --color-wish-500: var(--wish-500);
+  --color-wish-700: var(--wish-700);
 
   /* --- Color: semantic surfaces --- */
   --color-surface-base: var(--surface-base);
@@ -98,10 +117,19 @@
   --text-h3--letter-spacing: -0.01em;
   --text-h3--font-weight: 600;
 
+  --text-display-md: 40px;
+  --text-display-md--line-height: 1.1;
+  --text-display-md--letter-spacing: -0.02em;
+  --text-display-md--font-weight: 700;
+
   --text-h4: 18px;
   --text-h4--line-height: 1.4;
   --text-h4--letter-spacing: -0.005em;
   --text-h4--font-weight: 600;
+
+  --text-h5: 16px;
+  --text-h5--line-height: 1.4;
+  --text-h5--font-weight: 600;
 
   --text-body-lg: 18px;
   --text-body-lg--line-height: 1.65;
@@ -129,10 +157,15 @@
   --radius-full: 50%;
 
   /* --- Shadows (values match tokens.css) --- */
-  --shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.04);
-  --shadow-md: 0 4px 12px -2px rgb(15 23 42 / 0.06);
-  --shadow-lg: 0 12px 32px -8px rgb(15 23 42 / 0.10);
+  --shadow-sm: 0 1px 1px 0 rgb(15 23 42 / 0.03), 0 1px 2px 0 rgb(15 23 42 / 0.04);
+  --shadow-md: 0 1px 2px 0 rgb(15 23 42 / 0.04), 0 4px 12px -2px rgb(15 23 42 / 0.07);
+  --shadow-lg: 0 2px 4px -1px rgb(15 23 42 / 0.05), 0 12px 32px -8px rgb(15 23 42 / 0.12);
   --shadow-glow: 0 0 32px -4px rgb(217 119 6 / 0.25);
+
+  /* --- Easing (values match tokens.css) → `ease-out-quad`, `ease-out-expo`, … --- */
+  --ease-out-quad: cubic-bezier(0.5, 1, 0.89, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
 
   /* --- Max widths --- */
   --container-prose: 65ch;
@@ -168,6 +201,12 @@
 @utility text-on-inverse     { color: var(--text-on-inverse); }
 @utility text-on-inverse-muted { color: var(--text-on-inverse-muted); }
 
+/* Duration tokens as utilities: `duration-fast`, `duration-normal`, `duration-slow`. */
+@utility duration-instant { transition-duration: var(--dur-instant); }
+@utility duration-fast    { transition-duration: var(--dur-fast); }
+@utility duration-normal  { transition-duration: var(--dur-normal); }
+@utility duration-slow    { transition-duration: var(--dur-slow); }
+
 @utility border-default { border-color: var(--border-default); }
 @utility border-strong  { border-color: var(--border-strong); }
 @utility border-accent  { border-color: var(--border-accent); }
@@ -195,8 +234,18 @@
   }
 
   html {
-    @apply overflow-x-hidden;
+    /* clip, not hidden: hidden turns <html> into a scroll container, which
+       breaks position: sticky and anchor scrolling on phones. */
+    overflow-x: clip;
     font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  /* No 300ms double-tap delay, no grey flash on tap. */
+  a, button, summary, label, input, select, textarea, [role="button"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
@@ -213,6 +262,13 @@
     font-family: var(--font-ui);
     text-wrap: balance;
   }
+  p, li, figcaption, blockquote { text-wrap: pretty; }
+
+  /* Anchored targets clear the sticky header. */
+  :target, [id] { scroll-margin-top: var(--space-20, 80px); }
+
+  /* Numbers that change or line up in columns keep a fixed width. */
+  table, time, [data-numeric] { font-variant-numeric: tabular-nums; }
 
   a {
     color: inherit;

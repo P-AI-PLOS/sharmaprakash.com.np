@@ -1,7 +1,6 @@
 ---
 import HeroAuroraBackground from "./HeroAuroraBackground.astro";
 import PrimaryNavigation from "~/components/chrome/PrimaryNavigation.astro";
-import ScrollReveal from "~/components/motion/ScrollReveal.astro";
 import { Icon } from "@iconify/react";
 import { information, siteConfig } from "~/data/site";
 ---
@@ -22,20 +21,20 @@ import { information, siteConfig } from "~/data/site";
 
     <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center lg:flex-1 mt-10 lg:mt-12">
       <div class="lg:col-span-7 max-w-2xl">
-        <ScrollReveal>
+        <div class="hero-enter" style="--i:0">
           <span class="eyebrow text-accent-500 hidden 2xl:inline-block">{siteConfig.fullName}</span>
-        </ScrollReveal>
-        <ScrollReveal delay={120}>
+        </div>
+        <div class="hero-enter" style="--i:1">
           <h1 class="text-display-xl lg:text-display-2xl text-on-inverse mt-4">
             Product manager, founder, <span class="text-accent-500">builder</span>.
           </h1>
-        </ScrollReveal>
-        <ScrollReveal delay={260}>
+        </div>
+        <div class="hero-enter" style="--i:2">
           <p class="mt-6 text-body-lg text-on-inverse-muted max-w-xl">
             {information.bio}
           </p>
-        </ScrollReveal>
-        <ScrollReveal delay={400} class="mt-10 flex flex-wrap gap-4">
+        </div>
+        <div class="hero-enter mt-10 flex flex-wrap gap-4" style="--i:3">
           <a href="/contact/" class="btn btn-primary">
             <span>Say Hi 👋</span>
             <Icon icon="ri:arrow-right-line" client:load />
@@ -43,33 +42,33 @@ import { information, siteConfig } from "~/data/site";
           <a href="/blog/page/1/" class="btn btn-secondary-inverse">
             <span>Read the essays</span>
           </a>
-        </ScrollReveal>
+        </div>
 
-        <ScrollReveal delay={540} class="mt-16 flex items-center gap-5 text-on-inverse-muted">
+        <div class="hero-enter mt-16 flex items-center gap-5 text-on-inverse-muted" style="--i:4">
           <span class="text-caption">Find me at</span>
-          <a href={information.socialAddress.github} aria-label="GitHub" class="icon-morph hover:text-accent-600">
+          <a href={information.socialAddress.github} aria-label="GitHub" class="icon-morph hover:text-accent-500">
             <Icon icon="ri:github-fill" width="22" height="22" client:load />
           </a>
-          <a href={information.socialAddress.linkedin} aria-label="LinkedIn" class="icon-morph hover:text-accent-600">
+          <a href={information.socialAddress.linkedin} aria-label="LinkedIn" class="icon-morph hover:text-accent-500">
             <Icon icon="ri:linkedin-fill" width="22" height="22" client:load />
           </a>
-          <a href={information.socialAddress.twitter} aria-label="Twitter" class="icon-morph hover:text-accent-600">
+          <a href={information.socialAddress.twitter} aria-label="Twitter" class="icon-morph hover:text-accent-500">
             <Icon icon="ri:twitter-x-fill" width="22" height="22" client:load />
           </a>
-        </ScrollReveal>
+        </div>
       </div>
 
-      <ScrollReveal delay={180} class="lg:col-span-5 relative">
-        <div class="hp-portrait" data-hp-parallax>
+      <div class="lg:col-span-5 relative">
+        <div class="hp-portrait hero-enter hero-enter--scale" style="--i:1">
           <img
             src="/images/asset/prakash.jpg"
             alt={information.fullName}
             class="w-full h-full object-cover"
           />
         </div>
-        <span class="hp-badge hp-badge--a">Over a decade building</span>
-        <span class="hp-badge hp-badge--b">Independent PM &amp; consultant</span>
-      </ScrollReveal>
+        <span class="hp-badge hp-badge--a hero-enter hero-enter--pop" style="--i:6">Over a decade building</span>
+        <span class="hp-badge hp-badge--b hero-enter hero-enter--pop" style="--i:7">Independent PM &amp; consultant</span>
+      </div>
     </div>
   </div>
 </section>
@@ -95,27 +94,29 @@ import { information, siteConfig } from "~/data/site";
     box-shadow: var(--shadow-md);
     backdrop-filter: blur(8px);
   }
-  .hp-badge--a {
-    top: 8%; left: -16px;
-    animation: badge-float-a 6s var(--ease-in-out-cubic) infinite alternate;
-  }
+  .hp-badge--a { top: 8%; left: -16px; }
   .hp-badge--b {
     bottom: 8%; right: -16px;
     background: var(--accent-700); color: white;
-    animation: badge-float-b 7s var(--ease-in-out-cubic) infinite alternate;
-  }
-  .hp-portrait {
-    transition: transform 120ms linear;
-    will-change: transform;
   }
 
-  @keyframes badge-float-a {
-    from { transform: translateY(-4px) rotate(-1deg); }
-    to   { transform: translateY(4px)  rotate(1deg);  }
+  /* One staged entrance on load, then the hero is still. Only the aurora
+     keeps drifting. CSS-only, so nothing here depends on a script. */
+  .hero-enter {
+    animation: hero-rise var(--dur-pageturn) var(--ease-out-expo) both;
+    animation-delay: calc(var(--i, 0) * var(--stagger-step) + 80ms);
   }
-  @keyframes badge-float-b {
-    from { transform: translateY(4px)  rotate(1deg);  }
-    to   { transform: translateY(-4px) rotate(-1deg); }
+  .hero-enter--scale { animation-name: hero-settle; animation-duration: 900ms; }
+  .hero-enter--pop   { animation-name: hero-pop; animation-duration: var(--dur-slow); }
+
+  @keyframes hero-rise {
+    from { opacity: 0; transform: translateY(var(--reveal-shift)); }
+  }
+  @keyframes hero-settle {
+    from { opacity: 0; transform: scale(0.97) translateY(var(--reveal-shift)); }
+  }
+  @keyframes hero-pop {
+    from { opacity: 0; transform: scale(0.92); }
   }
 
   @media (max-width: 1024px) {
@@ -124,36 +125,6 @@ import { information, siteConfig } from "~/data/site";
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hp-badge--a,
-    .hp-badge--b,
-    .hp-portrait {
-      animation: none !important;
-      transform: none !important;
-    }
+    .hero-enter { animation: none; }
   }
 </style>
-
-<script>
-  const armParallax = () => {
-    const portrait = document.querySelector<HTMLElement>("[data-hp-parallax]");
-    if (!portrait) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    let ticking = false;
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(() => {
-        const y = window.scrollY;
-        // Cap displacement so it stays subtle.
-        const offset = Math.max(-24, Math.min(24, y * 0.06));
-        portrait.style.transform = `translateY(${offset}px)`;
-        ticking = false;
-      });
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-  };
-  armParallax();
-  document.addEventListener("astro:page-load", armParallax);
-</script>

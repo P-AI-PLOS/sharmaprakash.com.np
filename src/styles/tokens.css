@@ -34,6 +34,23 @@
   --wish-500: #14B8A6;
   --wish-700: #0F766E;
 
+  /* --- Color: status (never the only signal; pair with an icon or label) -- */
+  --positive-50:  #F0FDF4;
+  --positive-600: #16A34A;
+  --positive-700: #15803D;
+  --warning-50:   #FEFCE8;
+  --warning-600:  #CA8A04;
+  --warning-700:  #A16207;
+  --danger-50:    #FEF2F2;
+  --danger-600:   #DC2626;
+  --danger-700:   #B91C1C;
+  --info-50:      #EFF6FF;
+  --info-600:     #2563EB;
+  --info-700:     #1D4ED8;
+
+  /* --- Color: aurora counterweight — decorative blobs on dark heroes only -- */
+  --aurora-cool: #6366F1;
+
   /* --- Semantic surfaces ---------------------------------------------- */
   --surface-base:    var(--ink-50);
   --surface-raised:  #FFFFFF;
@@ -88,16 +105,20 @@
   --radius-full: 50%;
 
   /* --- Shadow --------------------------------------------------------- */
-  --shadow-sm:   0 1px 2px 0 rgb(15 23 42 / 0.04);
-  --shadow-md:   0 4px 12px -2px rgb(15 23 42 / 0.06);
-  --shadow-lg:   0 12px 32px -8px rgb(15 23 42 / 0.10);
+  /* Layered: a tight contact shadow plus a soft ambient one reads as real depth. */
+  --shadow-sm:   0 1px 1px 0 rgb(15 23 42 / 0.03), 0 1px 2px 0 rgb(15 23 42 / 0.04);
+  --shadow-md:   0 1px 2px 0 rgb(15 23 42 / 0.04), 0 4px 12px -2px rgb(15 23 42 / 0.07);
+  --shadow-lg:   0 2px 4px -1px rgb(15 23 42 / 0.05), 0 12px 32px -8px rgb(15 23 42 / 0.12);
   --shadow-glow: 0 0 32px -4px rgb(217 119 6 / 0.25);
 
   /* --- Motion --------------------------------------------------------- */
   --ease-out-quad:     cubic-bezier(0.5, 1, 0.89, 1);
   --ease-out-expo:     cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
+  --stagger-step: 60ms;   /* delay between items in a staged entrance */
+  --reveal-shift: 12px;   /* travel distance of an entrance */
 
+  --dur-instant:  100ms;  /* press feedback */
   --dur-fast:     150ms;
   --dur-normal:   250ms;
   --dur-slow:     400ms;
@@ -131,16 +152,23 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
 }
 
 /* Astro view-transition defaults — tuned with our motion tokens. */
-::view-transition-old(root),
+/* Navigation is the most frequent interaction on the site, so the cross-fade
+   is short: old page leaves fast, new page settles a touch slower. */
+::view-transition-old(root) {
+  animation-duration: var(--dur-fast);
+  animation-timing-function: var(--ease-out-quad);
+}
 ::view-transition-new(root) {
-  animation-duration: var(--dur-pageturn);
+  animation-duration: var(--dur-normal);
   animation-timing-function: var(--ease-out-expo);
 }
 

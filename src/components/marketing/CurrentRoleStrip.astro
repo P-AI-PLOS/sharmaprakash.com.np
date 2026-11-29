@@ -172,8 +172,10 @@ const milestones = [
   .journey-content {
     grid-column: 2;
   }
-  .journey-item:hover .journey-dot {
-    transform: scale(1.15);
+  @media (hover: hover) {
+    .journey-item:hover .journey-dot {
+      transform: scale(1.15);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

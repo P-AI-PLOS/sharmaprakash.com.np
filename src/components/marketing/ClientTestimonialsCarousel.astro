@@ -206,11 +206,12 @@ import { clientReview } from "~/data/reviews";
       transform var(--dur-normal) var(--ease-out-quad),
       border-color var(--dur-normal) var(--ease-out-quad);
   }
-
+@media (hover: hover) {
   .ct-panel:hover .ct-avatar {
-    transform: scale(1.06);
-    border-color: var(--accent-500);
-  }
+      transform: scale(1.06);
+      border-color: var(--accent-500);
+    }
+}
 
   .ct-nav {
     display: none;
@@ -238,13 +239,14 @@ import { clientReview } from "~/data/reviews";
       color var(--dur-fast) var(--ease-out-quad),
       transform var(--dur-fast) var(--ease-out-quad);
   }
-
+@media (hover: hover) {
   .ct-nav-button:hover {
-    border-color: var(--accent-700);
-    background: var(--accent-700);
-    color: var(--ink-50);
-    transform: translateY(-1px);
-  }
+      border-color: var(--accent-700);
+      background: var(--accent-700);
+      color: var(--ink-50);
+      transform: translateY(-1px);
+    }
+}
 
   /* Per-slide entrance: elements lift in once the slide becomes active. */
   .ct-swiper swiper-slide .ct-mark,

@@ -18,7 +18,10 @@
   letter-spacing: 0.04em;
   text-decoration: none;
   cursor: pointer;
-  transition: all var(--dur-fast) var(--ease-out-quad);
+  transition:
+    background-color var(--dur-fast) var(--ease-out-quad),
+    border-color var(--dur-fast) var(--ease-out-quad),
+    color var(--dur-fast) var(--ease-out-quad);
 }
 .share-chip:hover {
   border-color: var(--accent-600);
