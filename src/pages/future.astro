@@ -1,0 +1,132 @@
+---
+import SiteShell from "~/layouts/SiteShell.astro";
+import ScrollReveal from "~/components/motion/ScrollReveal.astro";
+import { daydreamThemes, daydreamKinds, daydreamRevisions } from "~/data/daydreams";
+
+const lastRevised = daydreamRevisions[0]?.date ?? "";
+const kinds = Object.entries(daydreamKinds);
+---
+
+<SiteShell
+  title="Daydreams — Prakash Poudel Sharma"
+  description="How I think the next few decades might go: robots at home, software factories, cars, rockets and where it all gets built. Speculation for fun, revised as I change my mind."
+>
+  <section class="bg-surface-base pt-40 pb-16 lg:pb-20">
+    <div class="mx-auto max-w-6xl px-6 lg:px-12">
+      <ScrollReveal>
+        <p class="eyebrow mb-3">Daydreams · speculation, not advice</p>
+        <h1 class="text-display-lg text-strong mb-4">How I think the future goes</h1>
+        <p class="text-body-lg text-default max-w-2xl">
+          The rest of this site is things I have built or checked. This page is the opposite:
+          guesses about the next few decades, written down so I can see later how wrong I was.
+        </p>
+        <p class="text-body-sm text-muted mt-4">Last revised: {lastRevised}</p>
+        <dl class="daydream-legend mt-8">
+          {kinds.map(([kind, meta]) => (
+            <div class="daydream-legend-item">
+              <dt><span class={`daydream-kind daydream-kind-${kind}`}>{meta.label}</span></dt>
+              <dd class="text-body-sm text-muted">{meta.meaning}</dd>
+            </div>
+          ))}
+        </dl>
+      </ScrollReveal>
+    </div>
+  </section>
+
+  <section class="bg-surface-sunken py-16 lg:py-24">
+    <div class="mx-auto max-w-6xl px-6 lg:px-12 flex flex-col gap-16">
+      {daydreamThemes.map((theme) => (
+        <div class="grid lg:grid-cols-12 gap-x-12 gap-y-6" id={theme.slug}>
+          <ScrollReveal class="lg:col-span-3">
+            <h2 class="text-h2 text-strong">{theme.title}</h2>
+            <p class="text-body-sm text-muted mt-2">{theme.lede}</p>
+          </ScrollReveal>
+          <div class="lg:col-span-9 grid md:grid-cols-2 gap-x-10 gap-y-10">
+            {theme.items.map((item, i) => (
+              <ScrollReveal delay={Math.min(i, 4) * 40}>
+                <article class="border-t border-default pt-6">
+                  <p class="flex flex-wrap items-center gap-3 mb-3">
+                    <span class={`daydream-kind daydream-kind-${item.kind}`}>{daydreamKinds[item.kind].label}</span>
+                    <span class="text-caption text-muted">{item.horizon}</span>
+                  </p>
+                  <h3 class="text-h3 text-strong mb-3">{item.title}</h3>
+                  <p class="text-body text-default">{item.body}</p>
+                  {item.links && (
+                    <ul class="mt-4 flex flex-col gap-2">
+                      {item.links.map((link) => (
+                        <li><a href={link.href} class="link-underline text-body-sm text-strong">{link.label} →</a></li>
+                      ))}
+                    </ul>
+                  )}
+                  <p class="text-caption text-muted mt-4">Revised {item.revised}</p>
+                </article>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-surface-base py-16 lg:py-20" aria-labelledby="revisions-heading">
+    <div class="mx-auto max-w-6xl px-6 lg:px-12">
+      <ScrollReveal class="max-w-2xl">
+        <p class="eyebrow mb-3">Change log</p>
+        <h2 id="revisions-heading" class="text-h2 text-strong mb-4">Where I changed my mind</h2>
+        <p class="text-body text-default mb-6">
+          When a guess moves, the old one gets a line here.
+        </p>
+        <ul class="flex flex-col gap-3">
+          {daydreamRevisions.map((rev) => (
+            <li class="border-t border-default pt-3 flex flex-wrap gap-x-4 gap-y-1">
+              <span class="text-body-sm text-muted">{rev.date}</span>
+              <span class="text-body-sm text-default">{rev.note}</span>
+            </li>
+          ))}
+        </ul>
+      </ScrollReveal>
+    </div>
+  </section>
+</SiteShell>
+
+<style>
+  .daydream-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-8);
+    margin-bottom: 0;
+  }
+  .daydream-legend-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .daydream-legend-item dd { margin: 0; }
+
+  /* Kind label: the word carries the meaning; the mark is a second cue. */
+  .daydream-kind {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-caption, 12px);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-strong);
+  }
+  .daydream-kind::before {
+    content: "";
+    width: var(--space-2);
+    height: var(--space-2);
+    border-radius: var(--radius-full);
+    background: var(--accent-600);
+  }
+  .daydream-kind-wish::before {
+    background: transparent;
+    box-shadow: inset 0 0 0 2px var(--accent-600);
+  }
+  .daydream-kind-worry::before {
+    border-radius: 0;
+    background: var(--ink-500);
+  }
+</style>

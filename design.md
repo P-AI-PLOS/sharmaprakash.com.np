@@ -373,6 +373,12 @@ Magazine post header. Display-xl title, byline row, optional full-bleed cover.
 
 Inverse surface, three columns on lg (brand / quick links / social).
 
+**Daydream strip** — one dashed-border band (`min-height: var(--space-24)`) between
+the explore columns and the meta row, linking to `/future/`. A static star field and
+a small constellation; the only motion is the arrow nudge and border colour on hover.
+It is the page's only entry point: `/future/` is deliberately absent from the header
+and the homepage.
+
 ### 7.11 Post engagement primitives
 
 These live under `src/components/blog/` and are composed in `src/pages/[...slug].astro`.
@@ -463,6 +469,12 @@ on the series itself. See `pages/[...slug].astro` for the branch.
 
 About/Contact/Works/Resume/Terms/404 — single-column content under a small
 page hero, no breadcrumb crutch.
+
+Future (`/future/`, "Daydreams") — the same small page hero, then one sunken band
+of themed rows (theme title in a 3-column rail, entries in a two-up grid with
+hairline tops), then a base band with the change log. Content lives in
+`src/data/daydreams.ts`. Each entry carries a kind label (hunch / wish / worry)
+whose word, not its mark, carries the meaning.
 
 ---
 
