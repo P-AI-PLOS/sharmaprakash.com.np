@@ -19,7 +19,7 @@ export default function CoveragePanel({ report }: { report: CoverageReport }) {
   return (
     <div className="mt-4">
       {!hasSpecs && (
-        <p className="rounded-lg border border-ink-200 bg-surface-base p-4 text-caption text-muted">
+        <p className="rounded-lg border border-default bg-surface-base p-4 text-caption text-muted">
           No specs for this product yet, so there's nothing to measure coverage against. Write
           acceptance criteria in the{" "}
           <a href="/tools/spec-builder/" className="link-underline text-accent-700">
@@ -35,7 +35,7 @@ export default function CoveragePanel({ report }: { report: CoverageReport }) {
 
       <div className="grid gap-3">
         {report.specs.map((spec) => (
-          <div key={spec.specId} className="rounded-lg border border-ink-200 bg-surface-base p-4">
+          <div key={spec.specId} className="rounded-lg border border-default bg-surface-base p-4">
             <p className="text-body font-semibold text-strong">{spec.specTitle}</p>
             <div className="mt-3 grid gap-4 sm:grid-cols-2">
               <BucketView title="Acceptance criteria" bucket={spec.criteria} noun="criterion" />

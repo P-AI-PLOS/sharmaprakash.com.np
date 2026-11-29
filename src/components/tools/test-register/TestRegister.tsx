@@ -162,7 +162,7 @@ export default function TestRegister() {
               className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-caption font-semibold transition-colors ${
                 tab === "register"
                   ? "border-accent-600 bg-accent-50 text-accent-700"
-                  : "border-ink-200 bg-surface-base text-muted hover:border-accent-600"
+                  : "border-default bg-surface-base text-muted hover:border-accent-600"
               }`}
             >
               <ListChecks size={13} strokeWidth={2} /> Register ({scenarios.length})
@@ -174,7 +174,7 @@ export default function TestRegister() {
               className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-caption font-semibold transition-colors ${
                 tab === "coverage"
                   ? "border-accent-600 bg-accent-50 text-accent-700"
-                  : "border-ink-200 bg-surface-base text-muted hover:border-accent-600"
+                  : "border-default bg-surface-base text-muted hover:border-accent-600"
               }`}
             >
               <Target size={13} strokeWidth={2} /> Coverage gaps
@@ -241,7 +241,7 @@ export default function TestRegister() {
             )}
 
             {scenarios.length === 0 ? (
-              <p className="mt-4 rounded-lg border border-ink-200 bg-surface-base p-4 text-caption text-muted">
+              <p className="mt-4 rounded-lg border border-default bg-surface-base p-4 text-caption text-muted">
                 Nothing registered yet. Start with the scenarios you'd be nervous to ship without —
                 the ones that would cost real money or real trust if they broke — and anchor each to
                 the acceptance criterion or story it verifies.

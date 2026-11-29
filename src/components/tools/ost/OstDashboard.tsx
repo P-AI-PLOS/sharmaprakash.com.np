@@ -23,13 +23,13 @@ export default function OstDashboard({
   if (records.length === 0) return null;
 
   return (
-    <div className="mt-6 border-t border-ink-200 pt-4">
+    <div className="mt-6 border-t border-default pt-4">
       <p className="text-caption font-semibold text-muted">Your trees ({records.length})</p>
       <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {records.map((r) => (
           <div
             key={r.id}
-            className={`rounded-lg border p-4 ${r.id === activeId ? "border-accent-600 bg-accent-50" : "border-ink-200 bg-surface-base"}`}
+            className={`rounded-lg border p-4 ${r.id === activeId ? "border-accent-600 bg-accent-50" : "border-default bg-surface-base"}`}
           >
             <p className="line-clamp-2 text-body font-semibold text-strong">{titleFor(r)}</p>
             <p className="mt-1 flex items-center gap-1 text-caption text-faint">

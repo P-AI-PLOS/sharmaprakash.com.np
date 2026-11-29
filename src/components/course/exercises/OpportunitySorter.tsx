@@ -72,7 +72,7 @@ export default function OpportunitySorter() {
         {ITEMS.map((item, i) => {
           const picked = answers[i];
           return (
-            <li key={i} className="rounded-lg border border-ink-200 bg-surface-base p-4">
+            <li key={i} className="rounded-lg border border-default bg-surface-base p-4">
               <p className="text-body text-strong">{item.text}</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {LABELS.map(({ kind, label }) => (

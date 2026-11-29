@@ -127,7 +127,7 @@ export default function StatuslinePlayground() {
         <NumberField label="Lines removed" value={saved.sample.linesRemoved} min={0} onChange={(value) => setSample("linesRemoved", value)} />
       </div>
 
-      <details className="mt-5 rounded-lg border border-ink-200 p-4" open={saved.layout === "three"}>
+      <details className="mt-5 rounded-lg border border-default p-4" open={saved.layout === "three"}>
         <summary className="cursor-pointer text-body-sm font-semibold text-strong">Git, limits, and model state</summary>
         <div className="mt-4 grid gap-4 md:grid-cols-3">
           <div className="grid content-start gap-2"><Toggle checked={saved.sample.dirty} label="Uncommitted changes" onChange={(value) => setSample("dirty", value)} /><Toggle checked={saved.sample.fast} label="Fast mode" onChange={(value) => setSample("fast", value)} /><Toggle checked={saved.sample.thinking} label="Extended thinking" onChange={(value) => setSample("thinking", value)} /><Toggle checked={saved.sample.exceeds200k} label="Exceeds 200k" onChange={(value) => setSample("exceeds200k", value)} /></div>
@@ -143,7 +143,7 @@ export default function StatuslinePlayground() {
       </details>
 
       {saved.layout === "three" && <>
-        <details className="mt-3 rounded-lg border border-ink-200 p-4">
+        <details className="mt-3 rounded-lg border border-default p-4">
           <summary className="cursor-pointer text-body-sm font-semibold text-strong">PR, session, and live-state samples</summary>
           <div className="mt-4 grid gap-4 md:grid-cols-3">
             <Field label="Worktree"><input className={inputClass} value={saved.sample.worktree} onChange={(event) => setSample("worktree", event.target.value)} /></Field>
@@ -157,7 +157,7 @@ export default function StatuslinePlayground() {
             <Field label="7-day reset"><input className={inputClass} value={saved.sample.rate7Reset} onChange={(event) => setSample("rate7Reset", event.target.value)} /></Field>
           </div>
         </details>
-        <details className="mt-3 rounded-lg border border-ink-200 p-4">
+        <details className="mt-3 rounded-lg border border-default p-4">
           <summary className="cursor-pointer text-body-sm font-semibold text-strong">Project HUD samples</summary>
           <p className="mt-2 text-caption text-muted">These are project-derived previews. The exported script reads local files or a cached CLI result.</p>
           <div className="mt-4 grid gap-4 md:grid-cols-3">
@@ -178,7 +178,7 @@ export default function StatuslinePlayground() {
       <div className="grid gap-3">
         {visible.map((segment, index) => {
           const definition = definitions.find((item) => item.kind === segment.kind)!;
-          return <div key={segment.id} className="rounded-lg border border-ink-200 p-3">
+          return <div key={segment.id} className="rounded-lg border border-default p-3">
             <div className="flex flex-wrap items-center gap-2">
               <button type="button" className={`btn btn-sm ${segment[enabledKey] ? "btn-primary" : "btn-ghost"}`} onClick={() => updateSegment(segment.id, { [enabledKey]: !segment[enabledKey] })}>{segment[enabledKey] ? "On" : "Off"}</button>
               <strong className="min-w-36 text-caption text-strong">{definition.label}</strong>

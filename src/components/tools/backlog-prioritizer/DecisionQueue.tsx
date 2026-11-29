@@ -35,7 +35,7 @@ function QueueCard({
   const isChaotic = entry.zone === "chaotic";
 
   return (
-    <div className="rounded-lg border border-ink-200 bg-surface-base p-4">
+    <div className="rounded-lg border border-default bg-surface-base p-4">
       <div className="flex items-start gap-2">
         <span className="mt-0.5 shrink-0 text-ink-500" aria-hidden="true">
           {isChaotic ? <AlertTriangle size={16} strokeWidth={2} /> : <Shuffle size={16} strokeWidth={2} />}
@@ -46,7 +46,7 @@ function QueueCard({
             <span className="font-semibold">{ZONE_LABEL[entry.zone]}.</span> {isChaotic ? CHAOTIC_COPY : COMPLEX_COPY}
           </p>
           {entry.drift && (
-            <p className="mt-1 text-[11px] font-semibold text-ink-500">⚠️ Source story removed — snapshot shown.</p>
+            <p className="mt-1 text-caption font-semibold text-ink-500">⚠️ Source story removed — snapshot shown.</p>
           )}
         </div>
       </div>
@@ -56,7 +56,7 @@ function QueueCard({
         value={note}
         onChange={(e) => setNote(e.target.value)}
         placeholder={isChaotic ? "What are you doing to stabilize it? (optional)" : "Why probe or kill? (optional rationale)"}
-        className="mt-3 w-full rounded-md border border-ink-200 bg-surface-raised px-3 py-1.5 text-caption text-strong placeholder:text-faint focus:border-accent-600 focus:outline-none"
+        className="mt-3 w-full rounded-md border border-default bg-surface-raised px-3 py-1.5 text-caption text-strong placeholder:text-faint focus-visible:border-accent-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600"
       />
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -72,21 +72,21 @@ function QueueCard({
         <button
           type="button"
           onClick={() => onDispose(entry.item.id, "defer", note.trim())}
-          className="rounded-md border border-ink-200 bg-surface-raised px-3 py-1 text-caption font-semibold text-muted transition-colors hover:border-accent-600 hover:text-accent-700"
+          className="rounded-md border border-default bg-surface-raised px-3 py-1 text-caption font-semibold text-muted transition-colors hover:border-accent-600 hover:text-accent-700"
         >
           Defer
         </button>
         <button
           type="button"
           onClick={() => onDispose(entry.item.id, "kill", note.trim())}
-          className="rounded-md border border-ink-200 bg-surface-raised px-3 py-1 text-caption font-semibold text-muted transition-colors hover:border-accent-600 hover:text-accent-700"
+          className="rounded-md border border-default bg-surface-raised px-3 py-1 text-caption font-semibold text-muted transition-colors hover:border-accent-600 hover:text-accent-700"
         >
           Kill
         </button>
         <button
           type="button"
           onClick={() => onRemove(entry.item.id)}
-          className="ml-auto text-[11px] font-semibold text-faint link-underline"
+          className="ml-auto text-caption font-semibold text-faint link-underline"
         >
           Remove from board
         </button>
@@ -108,7 +108,7 @@ function CollapsedSection({
   if (entries.length === 0) return null;
 
   return (
-    <div className="mt-3 rounded-lg border border-ink-200 bg-surface-base">
+    <div className="mt-3 rounded-lg border border-default bg-surface-base">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
@@ -131,7 +131,7 @@ function CollapsedSection({
               <button
                 type="button"
                 onClick={() => onRestore(entry.item.id)}
-                className="shrink-0 text-[11px] font-semibold text-faint link-underline"
+                className="shrink-0 text-caption font-semibold text-faint link-underline"
               >
                 Reopen
               </button>
@@ -161,7 +161,7 @@ export default function DecisionQueue({ items, onDispose, onReopen, onRemove }: 
       <div className="flex items-center gap-2">
         <h3 className="text-h5 text-strong">Needs a conversation</h3>
         {needsConversation.length > 0 && (
-          <span className="rounded-full bg-accent-100 px-2 py-0.5 text-[11px] font-semibold text-accent-700">
+          <span className="rounded-full bg-accent-100 px-2 py-0.5 text-caption font-semibold text-accent-700">
             {needsConversation.length}
           </span>
         )}

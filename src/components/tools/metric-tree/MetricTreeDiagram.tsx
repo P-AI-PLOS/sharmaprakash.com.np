@@ -43,8 +43,8 @@ const nodeStyle = (isRoot: boolean, isLeaf: boolean, annotationStatus: string) =
     return { card: "border-accent-600 bg-surface-base text-strong", icon: "text-accent-700" };
   if (annotationStatus === "orphan")
     return { card: "border-ink-400 border-dashed bg-surface-base text-strong", icon: "text-ink-500" };
-  if (isLeaf) return { card: "border-ink-200 bg-surface-sunken text-muted", icon: "text-ink-400" };
-  return { card: "border-ink-300 bg-surface-base text-strong", icon: "text-ink-500" };
+  if (isLeaf) return { card: "border-default bg-surface-sunken text-muted", icon: "text-ink-400" };
+  return { card: "border-strong bg-surface-base text-strong", icon: "text-ink-500" };
 };
 
 function DiagramNode({ nodeDatum, hierarchyPointNode, mirrored }: CustomNodeElementProps & { mirrored: boolean }) {
@@ -119,7 +119,7 @@ export default function MetricTreeDiagram({ root, direction, heightClassName }: 
       ref={containerRef}
       role="img"
       aria-label={`Metric tree: "${root.text || "not set"}" with ${root.children.length} input metric${root.children.length === 1 ? "" : "s"}`}
-      className={`${heightClassName ?? "h-[480px]"} min-h-0 w-full overflow-hidden rounded-lg border border-ink-200 bg-surface-sunken`}
+      className={`${heightClassName ?? "h-[480px]"} min-h-0 w-full overflow-hidden rounded-lg border border-default bg-surface-sunken`}
       style={mirrored ? { transform: "scaleX(-1)" } : undefined}
     >
       {dimensions.width > 0 && (

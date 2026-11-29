@@ -15,9 +15,8 @@ import {
   type MetricSnapshot,
   type TrendVerdict,
 } from "~/utils/checkin-store";
+import { inputClass } from "~/components/tools/shared/ToolUi";
 
-const inputClass =
-  "w-full rounded-md border border-ink-200 bg-surface-base px-3 py-2 text-body text-strong placeholder:text-faint focus:border-accent-600 focus:outline-none";
 
 const CONFIDENCE_LABELS: Record<CheckInConfidence, string> = {
   solid: "Solid",
@@ -26,10 +25,10 @@ const CONFIDENCE_LABELS: Record<CheckInConfidence, string> = {
 };
 
 const TREND_TONE: Record<TrendVerdict, string> = {
-  insufficient: "border-ink-200 bg-surface-base text-faint",
+  insufficient: "border-default bg-surface-base text-faint",
   holding: "border-accent-600 bg-accent-50 text-accent-700",
-  faded: "border-ink-200 bg-ink-100 text-muted",
-  mixed: "border-ink-200 bg-surface-base text-muted",
+  faded: "border-default bg-ink-100 text-muted",
+  mixed: "border-default bg-surface-base text-muted",
 };
 
 const formatDate = (at: number): string =>
@@ -113,7 +112,7 @@ export default function KeyResultCheckInCard({
   const latest = entry.snapshots.length ? entry.snapshots[entry.snapshots.length - 1] : null;
 
   return (
-    <div className="rounded-lg border border-ink-200 bg-surface-base p-4">
+    <div className="rounded-lg border border-default bg-surface-base p-4">
       {/* KR text + drift badge */}
       <div className="flex items-start justify-between gap-3">
         <p className="text-body text-strong">
@@ -125,7 +124,7 @@ export default function KeyResultCheckInCard({
         </p>
         {resolution.state !== "live" && (
           <span
-            className="shrink-0 rounded-full border border-ink-200 bg-ink-100 px-2 py-0.5 text-[11px] font-semibold text-muted"
+            className="shrink-0 rounded-full border border-default bg-ink-100 px-2 py-0.5 text-caption font-semibold text-muted"
             title={
               resolution.state === "removed"
                 ? "This key result was removed from the OKR — showing what you checked in against."
@@ -138,11 +137,11 @@ export default function KeyResultCheckInCard({
       </div>
 
       {/* Snapshot log + sparkline + trend */}
-      <div className="mt-4 rounded-md border border-ink-200 bg-surface-raised p-3">
+      <div className="mt-4 rounded-md border border-default bg-surface-raised p-3">
         <div className="flex items-center justify-between gap-3">
           <p className="text-caption font-semibold text-muted">Mid-quarter snapshots</p>
           <span
-            className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${TREND_TONE[trend.verdict]}`}
+            className={`rounded-full border px-2 py-0.5 text-caption font-semibold ${TREND_TONE[trend.verdict]}`}
           >
             {trend.label}
           </span>
@@ -180,7 +179,7 @@ export default function KeyResultCheckInCard({
             onChange={(e) => setSnapValue(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && addSnapshot()}
             aria-label="Snapshot value"
-            className={`${inputClass} w-24 shrink-0`}
+            className={` w-24 shrink-0 tabular-nums`}
           />
           <input
             type="text"

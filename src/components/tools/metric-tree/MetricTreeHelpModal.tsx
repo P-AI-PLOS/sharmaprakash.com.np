@@ -105,7 +105,7 @@ export default function MetricTreeHelpModal({ show, onClose }: { show: boolean; 
         aria-modal="true"
         aria-label="Metric Tree Help"
         onClick={(e) => e.stopPropagation()}
-        className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-xl border border-ink-200 bg-surface-raised p-6 shadow-lg"
+        className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-xl border border-default bg-surface-raised p-6 shadow-lg"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -128,7 +128,7 @@ export default function MetricTreeHelpModal({ show, onClose }: { show: boolean; 
               <h4 className="text-caption font-semibold text-muted">{section.heading}</h4>
               <ul className="mt-2 grid gap-2">
                 {section.concepts.map((concept) => (
-                  <li key={concept.title} className="rounded-md border border-ink-200 bg-surface-base p-3">
+                  <li key={concept.title} className="rounded-md border border-default bg-surface-base p-3">
                     <p className="text-body font-semibold text-strong">{concept.title}</p>
                     <p className="mt-1 text-caption text-muted">{concept.body}</p>
                   </li>

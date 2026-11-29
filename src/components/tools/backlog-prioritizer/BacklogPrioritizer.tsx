@@ -198,7 +198,7 @@ export default function BacklogPrioritizer() {
                 type="button"
                 onClick={() => changeQuarter(prevQuarter(quarter))}
                 aria-label="Previous quarter"
-                className="rounded-md border border-ink-200 bg-surface-base px-2 py-1 text-caption font-semibold text-muted transition-colors hover:border-accent-600 hover:text-accent-700"
+                className="rounded-md border border-default bg-surface-base px-2 py-1 text-caption font-semibold text-muted transition-colors hover:border-accent-600 hover:text-accent-700"
               >
                 ←
               </button>
@@ -209,7 +209,7 @@ export default function BacklogPrioritizer() {
                 type="button"
                 onClick={() => changeQuarter(nextQuarter(quarter))}
                 aria-label="Next quarter"
-                className="rounded-md border border-ink-200 bg-surface-base px-2 py-1 text-caption font-semibold text-muted transition-colors hover:border-accent-600 hover:text-accent-700"
+                className="rounded-md border border-default bg-surface-base px-2 py-1 text-caption font-semibold text-muted transition-colors hover:border-accent-600 hover:text-accent-700"
               >
                 →
               </button>
@@ -222,7 +222,7 @@ export default function BacklogPrioritizer() {
               <select
                 value={krFilter ?? ""}
                 onChange={(e) => setKrFilter(e.target.value || null)}
-                className="max-w-[16rem] rounded-md border border-ink-200 bg-surface-base px-2 py-1 text-caption text-strong focus:border-accent-600 focus:outline-none"
+                className="max-w-[16rem] rounded-md border border-default bg-surface-base px-2 py-1 text-caption text-strong focus-visible:border-accent-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600"
               >
                 <option value="">All items</option>
                 {krOptions.map((option) => (
@@ -248,11 +248,11 @@ export default function BacklogPrioritizer() {
           <StoryPicker stories={unplotted} hasAnyStories={allStories.length > 0} onAdd={addStory} />
         </div>
 
-        <div className="mt-8 border-t border-ink-200 pt-6">
+        <div className="mt-8 border-t border-default pt-6">
           <DecisionQueue items={enriched} onDispose={disposeItem} onReopen={reopenItem} onRemove={removeItem} />
         </div>
 
-        <div className="mt-8 border-t border-ink-200 pt-6">
+        <div className="mt-8 border-t border-default pt-6">
           <PriorityList
             items={enriched}
             krOptions={krOptions}

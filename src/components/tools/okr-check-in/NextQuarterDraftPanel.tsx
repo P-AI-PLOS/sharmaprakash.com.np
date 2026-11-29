@@ -80,7 +80,7 @@ export default function NextQuarterDraftPanel({
           const id = entry.ref.keyResultId;
           return (
             <li key={id}>
-              <label className="flex cursor-pointer items-start gap-3 rounded-md border border-ink-200 bg-surface-base p-3">
+              <label className="flex cursor-pointer items-start gap-3 rounded-md border border-default bg-surface-base p-3">
                 <input
                   type="checkbox"
                   checked={included.has(id)}

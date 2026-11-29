@@ -37,6 +37,7 @@ import {
 import CoverageChecklist from "./CoverageChecklist";
 import DraftEditor from "./DraftEditor";
 import UpdateSwitcher from "./UpdateSwitcher";
+import { selectClass } from "~/components/tools/shared/ToolUi";
 
 const refsFrom = (assembled: AssembledSources): UpdateSourceRefs => ({
   okrId: assembled.okrs[0]?.id,
@@ -49,8 +50,6 @@ const refsFrom = (assembled: AssembledSources): UpdateSourceRefs => ({
     : undefined,
 });
 
-const selectClass =
-  "rounded-md border border-ink-200 bg-surface-base px-3 py-2 text-body text-strong focus:border-accent-600 focus:outline-none";
 
 export default function UpdateComposer() {
   const [product, setProduct] = useState<ProductRecord | null>(null);
@@ -195,7 +194,7 @@ export default function UpdateComposer() {
               type="button"
               onClick={() => setQuarter((current) => prevQuarter(current))}
               aria-label="Previous quarter"
-              className="rounded-md border border-ink-200 bg-surface-base p-2 text-muted transition-colors hover:border-accent-600 hover:text-accent-700"
+              className="rounded-md border border-default bg-surface-base p-2 text-muted transition-colors hover:border-accent-600 hover:text-accent-700"
             >
               <ChevronLeft size={15} strokeWidth={2} />
             </button>
@@ -206,7 +205,7 @@ export default function UpdateComposer() {
               type="button"
               onClick={() => setQuarter((current) => nextQuarter(current))}
               aria-label="Next quarter"
-              className="rounded-md border border-ink-200 bg-surface-base p-2 text-muted transition-colors hover:border-accent-600 hover:text-accent-700"
+              className="rounded-md border border-default bg-surface-base p-2 text-muted transition-colors hover:border-accent-600 hover:text-accent-700"
             >
               <ChevronRight size={15} strokeWidth={2} />
             </button>
@@ -222,7 +221,7 @@ export default function UpdateComposer() {
               id="update-ost"
               value={ostChoice}
               onChange={(event) => setOstChoice(event.target.value)}
-              className={`mt-1 ${selectClass}`}
+              className={`mt-1 ${selectClass} !w-auto`}
             >
               <option value="">Auto (active or most recent)</option>
               {ostChoices.map((choice) => (
@@ -251,7 +250,7 @@ export default function UpdateComposer() {
           />
         </div>
       ) : (
-        <div className="mt-4 rounded-lg border border-dashed border-ink-200 bg-surface-base p-6 text-center">
+        <div className="mt-4 rounded-lg border border-dashed border-default bg-surface-base p-6 text-center">
           <p className="text-body text-muted">
             No draft for {quarterKey(quarter)} yet. Compose one from the sources above — even an OKR
             and an opportunity tree make a valid early-quarter update.

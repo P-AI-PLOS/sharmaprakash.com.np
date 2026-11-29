@@ -17,7 +17,7 @@ interface StoryPickerProps {
 
 export default function StoryPicker({ stories, hasAnyStories, onAdd }: StoryPickerProps) {
   return (
-    <div className="rounded-lg border border-ink-200 bg-surface-base p-4">
+    <div className="rounded-lg border border-default bg-surface-base p-4">
       <p className="text-caption font-semibold text-muted">Add a sliced story</p>
 
       {!hasAnyStories ? (
@@ -40,7 +40,7 @@ export default function StoryPicker({ stories, hasAnyStories, onAdd }: StoryPick
               <button
                 type="button"
                 onClick={() => onAdd(story)}
-                className="inline-flex shrink-0 items-center gap-1 rounded-md border border-ink-200 bg-surface-base px-2 py-1 text-[11px] font-semibold text-muted transition-colors hover:border-accent-600 hover:text-accent-700"
+                className="inline-flex shrink-0 items-center gap-1 rounded-md border border-default bg-surface-base px-2 py-1 text-caption font-semibold text-muted transition-colors hover:border-accent-600 hover:text-accent-700"
               >
                 <Plus size={12} strokeWidth={2.5} />
                 Plot

@@ -1,9 +1,10 @@
 import { useEffect, useState, type ChangeEvent, type ReactNode } from "react";
 
 export const inputClass =
-  "w-full rounded-md border border-ink-200 bg-surface-base px-3 py-2 text-body text-strong placeholder:text-faint focus:border-accent-600 focus:outline-none";
+  "w-full rounded-md border border-strong bg-surface-raised px-3 py-2 text-body md:text-body-sm text-default placeholder:text-faint transition-colors focus-visible:border-accent-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600";
 export const selectClass = inputClass;
-export const cardClass = "rounded-xl border border-ink-200 bg-surface-base p-5 shadow-sm";
+export const textareaClass = inputClass;
+export const cardClass = "rounded-xl border border-default bg-surface-base p-5 shadow-sm";
 
 export function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (

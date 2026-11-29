@@ -16,7 +16,7 @@ export default function CoverageChecklist({ rows }: { rows: CoverageRow[] }) {
   const found = rows.filter((row) => row.status === "found").length;
 
   return (
-    <div className="rounded-lg border border-ink-200 bg-surface-base p-4">
+    <div className="rounded-lg border border-default bg-surface-base p-4">
       <div className="flex items-baseline justify-between gap-3">
         <p className="text-caption font-semibold text-muted">Source coverage</p>
         <p className="text-caption text-faint">
@@ -30,7 +30,7 @@ export default function CoverageChecklist({ rows }: { rows: CoverageRow[] }) {
           return (
             <li
               key={row.key}
-              className="flex items-start gap-2 rounded-md border border-ink-200 bg-surface-raised px-3 py-2"
+              className="flex items-start gap-2 rounded-md border border-default bg-surface-raised px-3 py-2"
             >
               {row.drift ? (
                 <AlertTriangle size={15} strokeWidth={2} className="mt-0.5 shrink-0 text-accent-700" />

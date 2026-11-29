@@ -85,7 +85,9 @@ export function useReveal<T extends HTMLElement = HTMLDivElement>(deps: unknown)
           );
         }
       },
-      { threshold: 0.15 },
+      // threshold 0: a block taller than the screen must still reveal (0.15 of a
+      // very tall list is never on a phone screen at once).
+      { threshold: 0, rootMargin: "0px 0px -8% 0px" },
     );
     pending.forEach((el) => io.observe(el));
 

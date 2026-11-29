@@ -87,7 +87,7 @@ export default function ScenarioList({
             key={rec.id}
             data-sr-delay={Math.min(i, 4) * 40}
             className={`sr-reveal rounded-lg border p-4 ${
-              resolution.stale ? "border-accent-600 bg-accent-50" : "border-ink-200 bg-surface-base"
+              resolution.stale ? "border-accent-600 bg-accent-50" : "border-default bg-surface-base"
             }`}
           >
             <div className="flex flex-wrap items-start justify-between gap-2">
@@ -129,7 +129,7 @@ export default function ScenarioList({
               </p>
             )}
 
-            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-ink-200 pt-3">
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-default pt-3">
               <button
                 type="button"
                 onClick={() => onEdit(rec.id)}
@@ -207,7 +207,7 @@ function LinkRow({
   const state = resolution?.state ?? "removed";
 
   return (
-    <li className="rounded-md border border-ink-200 bg-surface-raised p-3">
+    <li className="rounded-md border border-default bg-surface-raised p-3">
       <p className="flex items-center gap-1.5 text-caption text-faint">
         <Icon size={13} strokeWidth={2} className="shrink-0" />
         {kindLabel}

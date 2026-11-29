@@ -72,7 +72,7 @@ export default function InterviewQuestionQuiz() {
                   { key: "bad", text: pair.bad },
                 ] as const);
           return (
-            <li key={i} className="rounded-lg border border-ink-200 bg-surface-base p-4">
+            <li key={i} className="rounded-lg border border-default bg-surface-base p-4">
               <p className="text-caption font-semibold text-muted">{pair.scenario}</p>
               <div className="mt-3 grid gap-2">
                 {options.map((opt) => (
@@ -85,7 +85,7 @@ export default function InterviewQuestionQuiz() {
                     className={`rounded-md border px-4 py-3 text-left text-body transition-colors ${
                       picked === opt.key
                         ? "border-accent-600 bg-accent-50 text-strong"
-                        : "border-ink-200 text-strong hover:border-accent-600"
+                        : "border-default text-strong hover:border-accent-600"
                     } disabled:cursor-not-allowed`}
                   >
                     {opt.text}

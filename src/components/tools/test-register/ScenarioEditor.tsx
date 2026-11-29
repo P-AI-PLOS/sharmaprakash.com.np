@@ -21,9 +21,8 @@ import type {
 } from "~/utils/test-register-store";
 import { STATUS_LABELS } from "~/utils/test-register-store";
 import type { SourceIndex } from "~/utils/test-register-store";
+import { inputClass } from "~/components/tools/shared/ToolUi";
 
-const inputClass =
-  "w-full rounded-md border border-ink-200 bg-surface-base px-3 py-2 text-body text-strong placeholder:text-faint focus:border-accent-600 focus:outline-none";
 
 const STATUS_ORDER: AutomationStatus[] = ["not-automated", "ai-drafted", "human-reviewed"];
 
@@ -161,7 +160,7 @@ export default function ScenarioEditor({
         <p className="text-caption font-semibold text-muted">What it covers</p>
 
         {!hasSources ? (
-          <div className="mt-2 rounded-md border border-ink-200 bg-surface-raised p-3">
+          <div className="mt-2 rounded-md border border-default bg-surface-raised p-3">
             <p className="flex items-start gap-2 text-caption text-muted">
               <Info size={15} strokeWidth={2} className="mt-0.5 shrink-0 text-accent-700" />
               <span>
@@ -180,7 +179,7 @@ export default function ScenarioEditor({
         ) : (
           <div className="mt-2 grid gap-3">
             {groups.map(({ spec, stories }) => (
-              <div key={spec.id} className="rounded-md border border-ink-200 bg-surface-raised p-3">
+              <div key={spec.id} className="rounded-md border border-default bg-surface-raised p-3">
                 <p className="text-body font-semibold text-strong">{spec.title}</p>
 
                 {spec.criteria.length > 0 && (
@@ -241,7 +240,7 @@ export default function ScenarioEditor({
             ))}
 
             {unlinkedStories.length > 0 && (
-              <div className="rounded-md border border-ink-200 bg-surface-raised p-3">
+              <div className="rounded-md border border-default bg-surface-raised p-3">
                 <p className="text-body font-semibold text-strong">Slices without a spec</p>
                 <ul className="mt-1 grid gap-1">
                   {unlinkedStories.map((story) => (

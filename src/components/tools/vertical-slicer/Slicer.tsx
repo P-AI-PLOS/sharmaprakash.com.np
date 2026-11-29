@@ -33,9 +33,8 @@ import {
   type SlicingPattern,
   type StorySlice,
 } from "~/utils/slicer-store";
+import { inputClass } from "~/components/tools/shared/ToolUi";
 
-const inputClass =
-  "w-full rounded-md border border-ink-200 bg-surface-base px-3 py-2 text-body text-strong placeholder:text-faint focus:border-accent-600 focus:outline-none";
 
 interface PatternCard {
   id: SlicingPattern;
@@ -259,7 +258,7 @@ export default function Slicer() {
         </div>
 
         {/* Step 1 — feature source */}
-        <div className="mt-4 rounded-lg border border-ink-200 bg-surface-base p-4">
+        <div className="mt-4 rounded-lg border border-default bg-surface-base p-4">
           <p className="text-caption font-semibold text-muted">1 · What are you slicing?</p>
           {specs.length > 0 ? (
             <div className="mt-2">
@@ -291,14 +290,14 @@ export default function Slicer() {
           )}
 
           {session.specRef && specLink.status === "live" && (
-            <p className="mt-2 inline-flex items-center gap-1.5 rounded-md border border-ink-200 bg-surface-raised px-2 py-1 text-caption font-semibold text-strong">
+            <p className="mt-2 inline-flex items-center gap-1.5 rounded-md border border-default bg-surface-raised px-2 py-1 text-caption font-semibold text-strong">
               <FileText size={13} strokeWidth={2} className="shrink-0 text-accent-700" />
               Slicing spec: {session.specTitleSnapshot}
             </p>
           )}
 
           {session.specRef && specLink.status !== "live" && (
-            <p className="mt-2 inline-flex items-center gap-1 rounded-md border border-ink-200 bg-surface-raised px-2 py-1 text-caption text-strong">
+            <p className="mt-2 inline-flex items-center gap-1 rounded-md border border-default bg-surface-raised px-2 py-1 text-caption text-strong">
               <span aria-hidden="true">⚠️</span>
               {specLink.status === "missing"
                 ? `Linked spec "${session.specTitleSnapshot}" was removed — still using the saved snapshot.`
@@ -330,7 +329,7 @@ export default function Slicer() {
                   className={`flex flex-col rounded-lg border p-4 text-left transition-colors ${
                     selected
                       ? "border-accent-600 bg-accent-50"
-                      : "border-ink-200 bg-surface-base hover:border-accent-600"
+                      : "border-default bg-surface-base hover:border-accent-600"
                   }`}
                 >
                   <span className="flex items-center gap-2 text-body font-semibold text-strong">
@@ -386,7 +385,7 @@ export default function Slicer() {
 
         {/* Export */}
         {hasContent && (
-          <div className="mt-6 border-t border-ink-200 pt-4">
+          <div className="mt-6 border-t border-default pt-4">
             <div className="flex items-center justify-between gap-3">
               <p className="text-caption font-semibold text-muted">Export</p>
               <button
@@ -439,7 +438,7 @@ function StoryRow({
 
   return (
     <li
-      className={`rounded-lg border p-4 ${shippable ? "border-accent-600 bg-accent-50" : "border-ink-200 bg-surface-base"}`}
+      className={`rounded-lg border p-4 ${shippable ? "border-accent-600 bg-accent-50" : "border-default bg-surface-base"}`}
     >
       <div className="flex items-start gap-2">
         <span className="mt-2 text-caption font-semibold text-faint">{index + 1}</span>
@@ -501,7 +500,7 @@ function StoryRow({
               className={`rounded-md border px-2.5 py-1 text-caption font-semibold transition-colors ${
                 on
                   ? "border-accent-600 bg-surface-raised text-accent-700"
-                  : "border-ink-200 bg-surface-raised text-muted hover:border-accent-600"
+                  : "border-default bg-surface-raised text-muted hover:border-accent-600"
               }`}
             >
               <span aria-hidden="true" className="mr-1">
@@ -515,7 +514,7 @@ function StoryRow({
 
       <p
         className={`mt-3 inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-caption font-semibold ${
-          shippable ? "text-accent-700" : "border border-ink-200 bg-surface-raised text-strong"
+          shippable ? "text-accent-700" : "border border-default bg-surface-raised text-strong"
         }`}
       >
         {shippable ? (

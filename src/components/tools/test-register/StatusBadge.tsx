@@ -16,11 +16,11 @@ import type { DisplayStatus } from "~/utils/test-register-store";
 const STYLES: Record<DisplayStatus, { label: string; className: string }> = {
   "not-automated": {
     label: "Not automated",
-    className: "border-ink-200 bg-surface-base text-muted",
+    className: "border-default bg-surface-base text-muted",
   },
   "ai-drafted": {
     label: "AI-drafted",
-    className: "border-ink-300 bg-surface-base text-strong",
+    className: "border-strong bg-surface-base text-strong",
   },
   "human-reviewed": {
     label: "Human-reviewed",

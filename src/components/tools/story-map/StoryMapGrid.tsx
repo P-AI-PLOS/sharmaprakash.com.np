@@ -41,10 +41,10 @@ const iconButtonClass =
   "shrink-0 rounded p-0.5 text-faint transition-colors hover:text-accent-700 disabled:cursor-default disabled:opacity-30 disabled:hover:text-faint";
 
 const headerInputClass =
-  "w-full min-w-0 rounded-md border border-transparent bg-transparent px-1 py-0.5 text-caption font-semibold text-accent-700 focus:border-accent-600 focus:bg-surface-base focus:outline-none";
+  "w-full min-w-0 rounded-md border border-transparent bg-transparent px-1 py-0.5 text-caption font-semibold text-accent-700 focus-visible:border-accent-600 focus-visible:bg-surface-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600";
 
 const selectClass =
-  "min-w-0 flex-1 rounded border border-ink-200 bg-surface-base px-1 py-0.5 text-[11px] text-muted focus:border-accent-600 focus:outline-none";
+  "min-w-0 flex-1 rounded border border-default bg-surface-base px-1 py-0.5 text-caption text-muted focus-visible:border-accent-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600";
 
 export default function StoryMapGrid({
   steps,
@@ -107,7 +107,7 @@ export default function StoryMapGrid({
   if (columns.length === 0) return null;
 
   return (
-    <div className="overflow-x-auto rounded-lg border border-ink-200 bg-surface-base">
+    <div className="overflow-x-auto rounded-lg border border-default bg-surface-base">
       <div
         className="grid min-w-max"
         style={{
@@ -115,13 +115,13 @@ export default function StoryMapGrid({
         }}
       >
         {/* Backbone header */}
-        <div className="border-b border-r border-ink-200 bg-surface-raised px-3 py-2">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-faint">Backbone →</p>
+        <div className="border-b border-r border-default bg-surface-raised px-3 py-2">
+          <p className="text-caption font-semibold uppercase tracking-wide text-faint">Backbone →</p>
         </div>
         {columns.map((column, index) => (
           <div
             key={column.id}
-            className={`border-b border-ink-200 bg-accent-50 px-2 py-2 ${
+            className={`border-b border-default bg-accent-50 px-2 py-2 ${
               index === columns.length - 1 ? "" : "border-r"
             }`}
           >
@@ -177,7 +177,7 @@ export default function StoryMapGrid({
         {bands.map((band, bandIndex) => (
           <div key={band.id ?? "backlog"} className="contents">
             <div
-              className={`border-r border-ink-200 bg-surface-raised px-3 py-3 ${
+              className={`border-r border-default bg-surface-raised px-3 py-3 ${
                 bandIndex === bands.length - 1 ? "" : "border-b"
               }`}
             >
@@ -225,7 +225,7 @@ export default function StoryMapGrid({
                 </div>
               )}
               {band.slice === null && (
-                <p className="mt-1 text-[11px] text-faint">Not in a release yet</p>
+                <p className="mt-1 text-caption text-faint">Not in a release yet</p>
               )}
             </div>
 
@@ -236,7 +236,7 @@ export default function StoryMapGrid({
               return (
                 <div
                   key={`${column.id}-${band.id ?? "backlog"}`}
-                  className={`border-ink-200 px-2 py-2 ${
+                  className={`border-default px-2 py-2 ${
                     columnIndex === columns.length - 1 ? "" : "border-r"
                   } ${bandIndex === bands.length - 1 ? "" : "border-b"}`}
                 >
@@ -244,7 +244,7 @@ export default function StoryMapGrid({
                     {cellCards.map((card, cardIndex) => (
                       <li
                         key={card.id}
-                        className="rounded-md border border-ink-200 bg-surface-raised px-2 py-1.5"
+                        className="rounded-md border border-default bg-surface-raised px-2 py-1.5"
                       >
                         <p className="text-caption leading-snug text-strong">{card.text}</p>
                         {!readOnly && (
@@ -338,7 +338,7 @@ export default function StoryMapGrid({
                         onKeyDown={(e) => e.key === "Enter" && submitDraft(column.id, band.id)}
                         placeholder="Add a card…"
                         aria-label={`Add a card under ${column.label} in ${band.label}`}
-                        className="w-full min-w-0 rounded border border-ink-200 bg-surface-base px-2 py-1 text-[11px] text-strong placeholder:text-faint focus:border-accent-600 focus:outline-none"
+                        className="w-full min-w-0 rounded border border-default bg-surface-base px-2 py-1 text-caption text-strong placeholder:text-faint focus-visible:border-accent-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600"
                       />
                       <button
                         type="button"

@@ -78,7 +78,7 @@ export default function AssumptionClassifier() {
         {ASSUMPTIONS.map((a, i) => {
           const picked = answers[i];
           return (
-            <li key={i} className="rounded-lg border border-ink-200 bg-surface-base p-4">
+            <li key={i} className="rounded-lg border border-default bg-surface-base p-4">
               <p className="text-body text-strong">{a.text}</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {CATEGORIES.map(({ key, label }) => (
@@ -119,7 +119,7 @@ export default function AssumptionClassifier() {
                 className={`rounded-md border px-4 py-2.5 text-left text-body transition-colors ${
                   riskPick === i
                     ? "border-accent-600 bg-accent-50 text-strong"
-                    : "border-ink-200 text-strong hover:border-accent-600"
+                    : "border-default text-strong hover:border-accent-600"
                 } disabled:cursor-not-allowed`}
               >
                 {a.text}

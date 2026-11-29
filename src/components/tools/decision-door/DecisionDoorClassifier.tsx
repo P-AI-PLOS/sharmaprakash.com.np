@@ -11,14 +11,13 @@ import { ExerciseShell, ChoiceButton, Feedback, ScoreBar } from "~/components/co
 import DecisionDoorHelpModal, { type DoorConcept } from "./DecisionDoorHelpModal";
 import { CURATED_SCENARIOS, type CuratedScenario } from "./scenarios";
 import { listDecisions, addDecision, removeDecision, type DoorType } from "~/utils/decision-door-store";
+import { inputClass } from "~/components/tools/shared/ToolUi";
 
 interface DecisionDoorClassifierProps {
   mode?: "curated" | "freeform";
   source?: { type: "standalone" } | { type: "post" };
 }
 
-const inputClass =
-  "w-full rounded-md border border-ink-200 bg-surface-base px-3 py-2 text-body text-strong placeholder:text-faint focus:border-accent-600 focus:outline-none";
 
 export default function DecisionDoorClassifier({
   mode: initialMode = "curated",
@@ -92,7 +91,7 @@ export default function DecisionDoorClassifier({
         const isCorrect = picked === scenario.correct;
 
         return (
-          <div key={scenario.id} className="rounded-lg border border-ink-200 bg-surface-base p-4">
+          <div key={scenario.id} className="rounded-lg border border-default bg-surface-base p-4">
             <p className="text-body text-strong">{scenario.text}</p>
 
             <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -134,7 +133,7 @@ export default function DecisionDoorClassifier({
   // --- Freeform mode ---
   const freeformContent = (
     <>
-      <div className="rounded-lg border border-ink-200 bg-surface-base p-4">
+      <div className="rounded-lg border border-default bg-surface-base p-4">
         <p className="text-caption font-semibold text-muted">What decision are you facing right now?</p>
         <input
           type="text"
@@ -186,7 +185,7 @@ export default function DecisionDoorClassifier({
           {entries.map((entry, i) => (
             <div
               key={entry.id}
-              className="flex items-start justify-between gap-3 rounded-lg border border-ink-200 bg-surface-base p-3"
+              className="flex items-start justify-between gap-3 rounded-lg border border-default bg-surface-base p-3"
             >
               <div className="min-w-0">
                 <p className="text-body text-strong">{entry.decisionText}</p>

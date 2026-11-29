@@ -8,6 +8,7 @@ import { HelpCircle, Trash2 } from "lucide-react";
 import { ExerciseShell, ChoiceButton, Feedback } from "~/components/course/exercises/exercise-ui";
 import MatrixHelpModal, { zoneApproach, zoneAxes, type MatrixZone } from "./MatrixHelpModal";
 import { addItem, placeItem, removeItem, resolveActiveBoard } from "~/utils/matrix-store";
+import { inputClass } from "~/components/tools/shared/ToolUi";
 
 export interface MatrixItem {
   id: string;
@@ -69,8 +70,6 @@ function ZoneAxisBadges({ zone }: { zone: MatrixZone }) {
   );
 }
 
-const inputClass =
-  "w-full rounded-md border border-ink-200 bg-surface-base px-3 py-2 text-body text-strong placeholder:text-faint focus:border-accent-600 focus:outline-none";
 
 export default function AgreementCertaintyMatrix({
   mode,
@@ -148,7 +147,7 @@ export default function AgreementCertaintyMatrix({
     <>
       {/* Axis-labeled 2×2 legend — the per-item choice buttons below sit in these
           same four positions, so the crossing of the two axes stays visible. */}
-      <div className="mb-5 rounded-xl border border-ink-200 bg-surface-base p-3">
+      <div className="mb-5 rounded-xl border border-default bg-surface-base p-3">
         <AxisHeader />
         {ZONE_GRID_ORDER.map((row, rowIdx) => (
           <div key={rowIdx} className="mt-2 flex gap-2">
@@ -162,7 +161,7 @@ export default function AgreementCertaintyMatrix({
             {row.map((zone) => (
               <div
                 key={zone}
-                className="flex flex-1 items-start justify-between gap-2 rounded-lg border border-ink-200 bg-surface-raised px-3 py-2"
+                className="flex flex-1 items-start justify-between gap-2 rounded-lg border border-default bg-surface-raised px-3 py-2"
               >
                 <div>
                   <p className="text-caption font-semibold text-strong">{ZONE_LABELS[zone]}</p>
@@ -190,7 +189,7 @@ export default function AgreementCertaintyMatrix({
         const isContested = item.contested ?? false;
 
         return (
-          <div key={item.id} className="rounded-lg border border-ink-200 bg-surface-base p-4">
+          <div key={item.id} className="rounded-lg border border-default bg-surface-base p-4">
             <p className="text-body text-strong">{item.text}</p>
 
             <div className="mt-3 grid grid-cols-2 gap-2">
@@ -212,7 +211,7 @@ export default function AgreementCertaintyMatrix({
                      post presents no single correct placement for them. */
                   <p
                     role="status"
-                    className="rounded-md border border-dashed border-ink-200 bg-surface-base px-4 py-3 text-body text-strong"
+                    className="rounded-md border border-dashed border-default bg-surface-base px-4 py-3 text-body text-strong"
                   >
                     <span className="mr-1.5 font-semibold">Contested.</span>
                     {item.why ?? "This item sparked debate — no single placement was agreed."}
@@ -235,7 +234,7 @@ export default function AgreementCertaintyMatrix({
       </div>
 
       {curatedItems.length > 0 && (
-        <div className="mt-5 flex items-center justify-between gap-3 border-t border-ink-200 pt-4">
+        <div className="mt-5 flex items-center justify-between gap-3 border-t border-default pt-4">
           <p className="text-caption text-muted">
             {answeredCount} of {totalScored} scored · <span className="font-semibold text-strong">{correctCount} correct</span>
           </p>
@@ -252,7 +251,7 @@ export default function AgreementCertaintyMatrix({
   // Freeform mode
   const freeformContent = (
     <>
-      <div className="rounded-lg border border-ink-200 bg-surface-base p-4">
+      <div className="rounded-lg border border-default bg-surface-base p-4">
         <p className="text-caption font-semibold text-muted">Add an item</p>
         <div className="mt-2 flex gap-2">
           <input
@@ -286,7 +285,7 @@ export default function AgreementCertaintyMatrix({
               return (
                 <div
                   key={zone}
-                  className="flex-1 rounded-xl border border-ink-200 bg-surface-raised p-3"
+                  className="flex-1 rounded-xl border border-default bg-surface-raised p-3"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
@@ -329,7 +328,7 @@ export default function AgreementCertaintyMatrix({
 
       {/* Every item, placed or not — pick a zone to place it, pick another to move it. */}
       {freeformItems.length > 0 && (
-        <div className="mt-4 rounded-lg border border-dashed border-ink-200 bg-surface-base p-3">
+        <div className="mt-4 rounded-lg border border-dashed border-default bg-surface-base p-3">
           <p className="text-caption font-semibold text-muted">
             Your items — pick a zone to place one, or a different zone to move it
           </p>
@@ -345,10 +344,10 @@ export default function AgreementCertaintyMatrix({
                           type="button"
                           aria-pressed={item.zone === zone}
                           onClick={() => placeFreeformItem(item.id, zone)}
-                          className={`rounded-md border px-2 py-1 text-[11px] font-semibold transition-colors ${
+                          className={`rounded-md border px-2 py-1 text-caption font-semibold transition-colors ${
                             item.zone === zone
                               ? "border-accent-600 bg-accent-50 text-accent-700"
-                              : "border-ink-200 bg-surface-base text-muted hover:border-accent-600 hover:text-accent-700"
+                              : "border-default bg-surface-base text-muted hover:border-accent-600 hover:text-accent-700"
                           }`}
                         >
                           {ZONE_LABELS[zone]}

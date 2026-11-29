@@ -148,7 +148,7 @@ export default function OkrOrganizer() {
                   setQuarter(prevQuarter(quarter));
                 }}
                 aria-label="Previous quarter"
-                className="rounded-md border border-ink-200 p-1.5 text-muted transition-colors hover:border-accent-600 hover:text-accent-700"
+                className="rounded-md border border-default p-1.5 text-muted transition-colors hover:border-accent-600 hover:text-accent-700"
               >
                 <ChevronLeft size={16} strokeWidth={2} />
               </button>
@@ -162,7 +162,7 @@ export default function OkrOrganizer() {
                   setQuarter(nextQuarter(quarter));
                 }}
                 aria-label="Next quarter"
-                className="rounded-md border border-ink-200 p-1.5 text-muted transition-colors hover:border-accent-600 hover:text-accent-700"
+                className="rounded-md border border-default p-1.5 text-muted transition-colors hover:border-accent-600 hover:text-accent-700"
               >
                 <ChevronRight size={16} strokeWidth={2} />
               </button>
@@ -193,7 +193,7 @@ export default function OkrOrganizer() {
                   className={`rounded-lg border p-4 ${
                     entry.draft
                       ? "border-dashed border-ink-400 bg-surface-base"
-                      : "border-ink-200 bg-surface-base"
+                      : "border-default bg-surface-base"
                   }`}
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
@@ -224,7 +224,7 @@ export default function OkrOrganizer() {
                     </div>
                   </div>
 
-                  <ul className="mt-3 grid gap-2 border-t border-ink-200 pt-3">
+                  <ul className="mt-3 grid gap-2 border-t border-default pt-3">
                     {entry.keyResults.map((kr) => (
                       <li key={kr.id} className="text-body text-muted">
                         <span className="font-semibold text-strong">{kr.who || "Someone"}</span>{" "}
@@ -258,7 +258,7 @@ export default function OkrOrganizer() {
             )}
 
             {entries.length === 0 && !creating && (
-              <div className="rounded-lg border border-dashed border-ink-300 bg-surface-base p-6 text-center">
+              <div className="rounded-lg border border-dashed border-strong bg-surface-base p-6 text-center">
                 <p className="text-body font-semibold text-strong">
                   Nothing set for {selectedKey} yet.
                 </p>

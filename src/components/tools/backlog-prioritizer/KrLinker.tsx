@@ -22,7 +22,7 @@ export default function KrLinker({ item, krOptions, onLink, onUnlink }: KrLinker
       {item.krRefs.map((ref) => (
         <span
           key={ref.keyResultId}
-          className="inline-flex items-center gap-1 rounded-full bg-accent-50 px-2 py-0.5 text-[11px] font-medium text-accent-700"
+          className="inline-flex items-center gap-1 rounded-full bg-accent-50 px-2 py-0.5 text-caption font-medium text-accent-700"
         >
           {item.krSnapshots[ref.keyResultId] ?? "Key result"}
           <button
@@ -37,7 +37,7 @@ export default function KrLinker({ item, krOptions, onLink, onUnlink }: KrLinker
       ))}
 
       {krOptions.length === 0 ? (
-        <a href="/tools/okr-organizer/" className="text-[11px] text-faint link-underline">
+        <a href="/tools/okr-organizer/" className="text-caption text-faint link-underline">
           No key results yet — set OKRs →
         </a>
       ) : available.length > 0 ? (
@@ -48,7 +48,7 @@ export default function KrLinker({ item, krOptions, onLink, onUnlink }: KrLinker
             const option = available.find((o) => o.ref.keyResultId === e.target.value);
             if (option) onLink(item.id, option);
           }}
-          className="rounded-md border border-ink-200 bg-surface-base px-2 py-0.5 text-[11px] text-muted focus:border-accent-600 focus:outline-none"
+          className="rounded-md border border-default bg-surface-base px-2 py-0.5 text-caption text-muted focus-visible:border-accent-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600"
         >
           <option value="" disabled>
             + Link key result

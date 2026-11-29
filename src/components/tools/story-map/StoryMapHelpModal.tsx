@@ -28,7 +28,7 @@ export default function StoryMapHelpModal({ show, onClose }: { show: boolean; on
         aria-modal="true"
         aria-label="Story Map Help"
         onClick={(e) => e.stopPropagation()}
-        className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-xl border border-ink-200 bg-surface-raised p-6 shadow-lg"
+        className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-xl border border-default bg-surface-raised p-6 shadow-lg"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -57,7 +57,7 @@ export default function StoryMapHelpModal({ show, onClose }: { show: boolean; on
           <div>
             <p className="text-caption font-semibold text-muted">The structure</p>
             <ul className="mt-2 grid gap-2">
-              <li className="rounded-md border border-ink-200 bg-surface-base p-3">
+              <li className="rounded-md border border-default bg-surface-base p-3">
                 <p className="text-body font-semibold text-strong">Backbone (the columns)</p>
                 <p className="mt-1 text-caption text-muted">
                   The user's steps in narrative order — sign up, set up a project, invite the team,
@@ -65,14 +65,14 @@ export default function StoryMapHelpModal({ show, onClose }: { show: boolean; on
                   as a sentence about a user's day.
                 </p>
               </li>
-              <li className="rounded-md border border-ink-200 bg-surface-base p-3">
+              <li className="rounded-md border border-default bg-surface-base p-3">
                 <p className="text-body font-semibold text-strong">Cards (under each step)</p>
                 <p className="mt-1 text-caption text-muted">
                   The stories that serve that step. Each card belongs to exactly one step and at
                   most one slice — move it with the two dropdowns, reorder it with the arrows.
                 </p>
               </li>
-              <li className="rounded-md border border-ink-200 bg-surface-base p-3">
+              <li className="rounded-md border border-default bg-surface-base p-3">
                 <p className="text-body font-semibold text-strong">Slices (the horizontal bands)</p>
                 <p className="mt-1 text-caption text-muted">
                   Each slice is one release: a thin cut across the whole backbone, taking a little
@@ -80,7 +80,7 @@ export default function StoryMapHelpModal({ show, onClose }: { show: boolean; on
                   the walking skeleton. Cards you haven't sliced yet sit in the backlog band.
                 </p>
               </li>
-              <li className="rounded-md border border-ink-200 bg-surface-base p-3">
+              <li className="rounded-md border border-default bg-surface-base p-3">
                 <p className="text-body font-semibold text-strong">
                   Warning sign: a tower under one step
                 </p>

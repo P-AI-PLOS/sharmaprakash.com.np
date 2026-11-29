@@ -158,7 +158,7 @@ export default function CheckInTool() {
         headerAction={headerAction}
       >
         {!hasOkrs ? (
-          <div className="rounded-lg border border-ink-200 bg-surface-base p-6 text-center">
+          <div className="rounded-lg border border-default bg-surface-base p-6 text-center">
             <p className="text-body text-strong">No OKRs to close yet.</p>
             <p className="mx-auto mt-2 max-w-md text-caption text-muted">
               A check-in closes an OKR you set at the start of the quarter. Set one in the OKR Organizer
@@ -201,7 +201,7 @@ export default function CheckInTool() {
                               className={`flex w-full items-start justify-between gap-3 rounded-lg border p-3 text-left transition-colors ${
                                 isActive
                                   ? "border-accent-600 bg-accent-50"
-                                  : "border-ink-200 bg-surface-base hover:border-accent-600"
+                                  : "border-default bg-surface-base hover:border-accent-600"
                               }`}
                             >
                               <span className="min-w-0">
@@ -215,7 +215,7 @@ export default function CheckInTool() {
                                 </span>
                               </span>
                               {closed && (
-                                <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-accent-600/40 bg-accent-50 px-2 py-0.5 text-[11px] font-semibold text-accent-700">
+                                <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-accent-600/40 bg-accent-50 px-2 py-0.5 text-caption font-semibold text-accent-700">
                                   <CheckCircle2 size={12} strokeWidth={2.5} />
                                   Checked in
                                 </span>
@@ -232,7 +232,7 @@ export default function CheckInTool() {
 
             {/* Active check-in */}
             {activeCheckin && (
-              <div className="mt-8 border-t border-ink-200 pt-6">
+              <div className="mt-8 border-t border-default pt-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
                     <CalendarCheck size={18} strokeWidth={2} className="text-accent-700" />

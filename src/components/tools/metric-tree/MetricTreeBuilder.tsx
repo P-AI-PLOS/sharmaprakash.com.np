@@ -35,14 +35,13 @@ import {
   type MetricTreeRecord,
   type MetricTreeSource,
 } from "~/utils/metric-tree-store";
+import { inputClass } from "~/components/tools/shared/ToolUi";
 
 // Distinct from OST's `?ost=full` so the two tools never read each other's
 // full-screen state when both appear on one page.
 const FULLSCREEN_PARAM = "mtree";
 const FULLSCREEN_VALUE = "full";
 
-const inputClass =
-  "w-full rounded-md border border-ink-200 bg-surface-base px-3 py-2 text-body text-strong placeholder:text-faint focus:border-accent-600 focus:outline-none";
 
 interface MetricTreeBuilderProps {
   /** Which embed this is — the source post, or the standalone tool. Defaults to standalone. */
@@ -181,9 +180,9 @@ export default function MetricTreeBuilder({
     return (
       <div
         key={node.id}
-        className={depth > 0 ? "mt-3 border-l-2 border-ink-200 pl-3 sm:pl-4" : ""}
+        className={depth > 0 ? "mt-3 border-l-2 border-default pl-3 sm:pl-4" : ""}
       >
-        <div className="rounded-lg border border-ink-200 bg-surface-base p-3">
+        <div className="rounded-lg border border-default bg-surface-base p-3">
           <div className="flex items-center gap-2">
             <span aria-hidden="true" className="shrink-0 text-caption">
               {isRoot ? "🌟" : isLeaf ? "🎯" : "📊"}
@@ -198,12 +197,12 @@ export default function MetricTreeBuilder({
             />
 
             {status === "orphan" && (
-              <span className="hidden shrink-0 items-center gap-1 rounded-full border border-dashed border-ink-400 px-2 py-0.5 text-[10px] font-semibold text-muted sm:flex">
+              <span className="hidden shrink-0 items-center gap-1 rounded-full border border-dashed border-ink-400 px-2 py-0.5 text-caption font-semibold text-muted sm:flex">
                 <Ghost size={10} strokeWidth={3} aria-hidden="true" /> Orphan
               </span>
             )}
             {status === "contested" && (
-              <span className="hidden shrink-0 items-center gap-1 rounded-full border border-accent-700 bg-accent-700 px-2 py-0.5 text-[10px] font-semibold text-white sm:flex">
+              <span className="hidden shrink-0 items-center gap-1 rounded-full border border-accent-700 bg-accent-700 px-2 py-0.5 text-caption font-semibold text-white sm:flex">
                 <Swords size={10} strokeWidth={3} aria-hidden="true" /> Contested
               </span>
             )}
@@ -327,7 +326,7 @@ export default function MetricTreeBuilder({
   );
 
   const exportBlock = hasTree && (
-    <div className="mt-6 border-t border-ink-200 pt-4">
+    <div className="mt-6 border-t border-default pt-4">
       <div className="flex items-center justify-between gap-3">
         <p className="text-caption font-semibold text-muted">Export</p>
         <div className="flex gap-4">
@@ -369,7 +368,7 @@ export default function MetricTreeBuilder({
             aria-modal="true"
             aria-label="Your North Star metric tree — full screen"
           >
-            <div className="flex items-center justify-between gap-3 border-b border-ink-200 bg-surface-raised px-5 py-4 shadow-sm lg:px-7">
+            <div className="flex items-center justify-between gap-3 border-b border-default bg-surface-raised px-5 py-4 shadow-sm lg:px-7">
               <div className="flex min-w-0 items-center gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-50 text-accent-700">
                   <TreePine size={20} strokeWidth={2} aria-hidden="true" />
@@ -389,7 +388,7 @@ export default function MetricTreeBuilder({
                 >
                   <X size={16} strokeWidth={2.5} aria-hidden="true" />
                   <span>Exit full screen</span>
-                  <kbd className="rounded border border-current/30 px-1.5 py-0.5 text-[11px] font-normal opacity-70">Esc</kbd>
+                  <kbd className="rounded border border-current/30 px-1.5 py-0.5 text-caption font-normal opacity-70">Esc</kbd>
                 </button>
               </div>
             </div>
@@ -443,7 +442,7 @@ export default function MetricTreeBuilder({
         {editor}
 
         {hasTree && (
-          <div className="mt-6 border-t border-ink-200 pt-4">
+          <div className="mt-6 border-t border-default pt-4">
             <div className="flex items-center justify-between gap-3">
               <p className="text-caption font-semibold text-muted">Tree diagram</p>
               {directionToggle}

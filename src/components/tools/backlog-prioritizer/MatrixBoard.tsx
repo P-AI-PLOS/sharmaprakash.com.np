@@ -124,7 +124,7 @@ export default function MatrixBoard({ items, selectedId, onSelect, onCommit }: M
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
             onClick={handleBoardClick}
-            className="relative aspect-square w-full touch-none select-none overflow-hidden rounded-xl border border-ink-200 bg-surface-raised"
+            className="relative aspect-square w-full touch-none select-none overflow-hidden rounded-xl border border-default bg-surface-raised"
           >
             {/* Zone tints */}
             {ZONE_REGIONS.map((region, i) => (
@@ -171,7 +171,7 @@ export default function MatrixBoard({ items, selectedId, onSelect, onCommit }: M
                     top: `${100 - agreement}%`,
                     transition: isDragging ? "none" : undefined,
                   }}
-                  className={`absolute z-10 flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-[10px] font-semibold shadow-md motion-safe:transition-[left,top] motion-safe:duration-150 ${ZONE_DOT[zone]} ${isSelected ? "ring-2 ring-accent-600 ring-offset-1" : ""} ${entry.offStrategy ? "outline outline-2 outline-dashed outline-ink-400" : ""}`}
+                  className={`absolute z-10 flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-[10px] font-semibold shadow-md motion-safe:transition-[left,top] motion-safe:duration-fast ${ZONE_DOT[zone]} ${isSelected ? "ring-2 ring-accent-600 ring-offset-1" : ""} ${entry.offStrategy ? "outline outline-2 outline-dashed outline-ink-400" : ""}`}
                 >
                   {entry.drift ? (
                     <AlertTriangle size={11} strokeWidth={2.5} />

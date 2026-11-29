@@ -55,7 +55,7 @@ export default function StoryMapExample() {
   return (
     <section
       aria-label="Worked example: the onboarding story map"
-      className="not-prose my-10 rounded-xl border border-ink-200 bg-surface-raised p-5 lg:p-7 shadow-md"
+      className="not-prose my-10 rounded-xl border border-default bg-surface-raised p-5 lg:p-7 shadow-md"
     >
       <p className="eyebrow mb-1">Worked example</p>
       <h3 className="text-h4 text-strong">The onboarding map, re-sliced</h3>

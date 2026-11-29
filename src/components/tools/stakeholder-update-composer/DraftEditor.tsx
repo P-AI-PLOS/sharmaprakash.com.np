@@ -8,9 +8,8 @@
 import { useRef, useState } from "react";
 import { Clipboard, RefreshCw } from "lucide-react";
 import { wordCount } from "~/utils/update-store";
+import { inputClass } from "~/components/tools/shared/ToolUi";
 
-const inputClass =
-  "w-full rounded-md border border-ink-200 bg-surface-base px-3 py-2 text-body text-strong placeholder:text-faint focus:border-accent-600 focus:outline-none";
 
 type CopyState = "idle" | "copied" | "manual";
 
@@ -50,7 +49,7 @@ export default function DraftEditor({
   };
 
   return (
-    <div className="rounded-lg border border-ink-200 bg-surface-base p-4">
+    <div className="rounded-lg border border-default bg-surface-base p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <label htmlFor="update-title" className="text-caption font-semibold text-muted">
           Draft
@@ -93,8 +92,8 @@ export default function DraftEditor({
       {copyState === "manual" && (
         <p role="status" className="mt-2 text-caption text-strong">
           Couldn't reach the clipboard — the draft is selected, press{" "}
-          <kbd className="rounded border border-ink-200 bg-surface-raised px-1">⌘/Ctrl</kbd> +{" "}
-          <kbd className="rounded border border-ink-200 bg-surface-raised px-1">C</kbd> to copy.
+          <kbd className="rounded border border-default bg-surface-raised px-1">⌘/Ctrl</kbd> +{" "}
+          <kbd className="rounded border border-default bg-surface-raised px-1">C</kbd> to copy.
         </p>
       )}
 

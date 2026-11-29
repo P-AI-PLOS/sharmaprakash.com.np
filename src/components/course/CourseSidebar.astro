@@ -33,7 +33,7 @@ const pad = (n: number) => String(n + 1).padStart(2, "0");
     aria-hidden="true"
   >
     <div
-      class="course-sidebar-progress-fill h-full bg-accent-600 transition-[width] duration-300"
+      class="course-sidebar-progress-fill h-full bg-accent-600 transition-[width] duration-normal"
       data-course-progress-fill
       style="width: 0%"
     ></div>
@@ -54,7 +54,7 @@ const pad = (n: number) => String(n + 1).padStart(2, "0");
             ]}
             aria-current={isCurrent ? "step" : undefined}
           >
-            <span class="course-sidebar-num font-mono text-[11px] tracking-wide text-faint mr-2">{pad(ch.index)}</span>
+            <span class="course-sidebar-num font-mono text-caption tracking-wide text-faint mr-2">{pad(ch.index)}</span>
             <span class="course-sidebar-label">{ch.label}</span>
             <span class="course-sidebar-check text-accent-600 ml-1 hidden" aria-hidden="true">✓</span>
           </a>

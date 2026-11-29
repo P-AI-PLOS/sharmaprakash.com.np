@@ -5,6 +5,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { ExerciseShell } from "./exercise-ui";
+import { inputClass } from "~/components/tools/shared/ToolUi";
 
 interface Opportunity {
   text: string;
@@ -38,8 +39,6 @@ const toMarkdown = (tree: Tree): string => {
   return lines.join("\n");
 };
 
-const inputClass =
-  "w-full rounded-md border border-ink-200 bg-surface-base px-3 py-2 text-body text-strong placeholder:text-faint focus:border-accent-600 focus:outline-none";
 
 export default function TreeBuilder() {
   const [tree, setTree] = useState<Tree>(EMPTY);
@@ -128,7 +127,7 @@ export default function TreeBuilder() {
 
       <div className="mt-5 grid gap-3">
         {tree.opportunities.map((opp, i) => (
-          <div key={i} className="rounded-lg border border-ink-200 bg-surface-base p-4">
+          <div key={i} className="rounded-lg border border-default bg-surface-base p-4">
             <div className="flex items-start justify-between gap-3">
               <p className="text-body font-semibold text-strong">
                 {opp.target && <span aria-hidden="true">🎯 </span>}
@@ -204,7 +203,7 @@ export default function TreeBuilder() {
       </div>
 
       {(tree.outcome || tree.opportunities.length > 0) && (
-        <div className="mt-6 border-t border-ink-200 pt-4">
+        <div className="mt-6 border-t border-default pt-4">
           <div className="flex items-center justify-between gap-3">
             <p className="text-caption font-semibold text-muted">Export</p>
             <div className="flex gap-4">

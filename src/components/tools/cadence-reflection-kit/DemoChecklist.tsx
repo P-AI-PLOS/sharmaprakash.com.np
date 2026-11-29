@@ -20,9 +20,10 @@ import {
   type DemoItem,
   type KeyResultOption,
 } from "~/utils/cadence-store";
+import { inputClass as baseInputClass } from "~/components/tools/shared/ToolUi";
 
-const inputClass =
-  "w-full rounded-md border border-ink-200 bg-surface-base px-3 py-2 text-body text-strong placeholder:text-faint focus:border-accent-600 focus:outline-none disabled:opacity-60";
+const inputClass = `${baseInputClass} disabled:opacity-60`;
+
 
 const optionKey = (ref: OkrKeyResultRef): string => `${ref.okrId}:${ref.keyResultId}`;
 
@@ -83,7 +84,7 @@ export default function DemoChecklist({
       )}
 
       {!readOnly && (
-        <div className="mt-4 rounded-lg border border-ink-200 bg-surface-raised p-4">
+        <div className="mt-4 rounded-lg border border-default bg-surface-raised p-4">
           <p className="text-caption font-semibold text-muted">Add a demo</p>
 
           <label htmlFor="demo-kr" className="mt-2 block text-caption text-faint">
@@ -156,7 +157,7 @@ function DemoRow({
   return (
     <li
       className={`rounded-lg border p-4 ${
-        item.done ? "border-accent-600 bg-accent-50" : "border-ink-200 bg-surface-base"
+        item.done ? "border-accent-600 bg-accent-50" : "border-default bg-surface-base"
       }`}
     >
       <div className="flex items-start gap-2">
@@ -228,7 +229,7 @@ function KeyResultLine({
       <Target size={12} strokeWidth={2} className="shrink-0 text-accent-700" />
       <span className="text-muted">{text}</span>
       {badge && (
-        <span className="rounded-md border border-ink-200 bg-surface-raised px-1.5 py-0.5 font-semibold text-strong">
+        <span className="rounded-md border border-default bg-surface-raised px-1.5 py-0.5 font-semibold text-strong">
           {badge}
         </span>
       )}

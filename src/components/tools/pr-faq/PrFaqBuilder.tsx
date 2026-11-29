@@ -24,6 +24,7 @@ import {
   type PrFaqRecord,
   type PrFaqSource,
 } from "~/utils/prfaq-store";
+import { inputClass } from "~/components/tools/shared/ToolUi";
 
 interface PrFaqBuilderProps {
   source?: PrFaqSource;
@@ -33,8 +34,6 @@ interface PrFaqBuilderProps {
   showDashboard?: boolean;
 }
 
-const inputClass =
-  "w-full rounded-md border border-ink-200 bg-surface-base px-3 py-2 text-body text-strong placeholder:text-faint focus:border-accent-600 focus:outline-none";
 
 export default function PrFaqBuilder({
   source = { type: "standalone" },
@@ -247,14 +246,14 @@ export default function PrFaqBuilder({
       </div>
 
       {/* FAQ section */}
-      <div className="mt-6 border-t border-ink-200 pt-4">
+      <div className="mt-6 border-t border-default pt-4">
         <div className="flex items-center justify-between gap-2">
           <p className="text-caption font-semibold text-muted">FAQ — the questions you hope nobody asks</p>
         </div>
 
         <div className="mt-3 grid gap-3">
           {doc.faqs.map((faq) => (
-            <div key={faq.id} className="rounded-lg border border-ink-200 bg-surface-base p-4">
+            <div key={faq.id} className="rounded-lg border border-default bg-surface-base p-4">
               <div className="flex items-start justify-between gap-2">
                 <input
                   type="text"
@@ -322,7 +321,7 @@ export default function PrFaqBuilder({
   );
 
   const exportBlock = hasContent && (
-    <div className="mt-6 border-t border-ink-200 pt-4">
+    <div className="mt-6 border-t border-default pt-4">
       <div className="flex items-center justify-between gap-3">
         <p className="text-caption font-semibold text-muted">Export</p>
         <div className="flex gap-4">

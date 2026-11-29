@@ -28,6 +28,7 @@ import {
   type SpecFramingJob,
   type SpecRecord,
 } from "~/utils/spec-store";
+import { inputClass } from "~/components/tools/shared/ToolUi";
 
 interface SpecBuilderProps {
   kicker?: string;
@@ -35,8 +36,6 @@ interface SpecBuilderProps {
   instructions?: string;
 }
 
-const inputClass =
-  "w-full rounded-md border border-ink-200 bg-surface-base px-3 py-2 text-body text-strong placeholder:text-faint focus:border-accent-600 focus:outline-none";
 
 const hasWriting = (spec: SpecRecord): boolean =>
   Object.values(spec.sections).some((v) => v.trim()) || spec.acceptanceCriteria.length > 0;
@@ -231,7 +230,7 @@ export default function SpecBuilder({
           })}
         </div>
 
-        <div className="border-t border-ink-200 pt-4">
+        <div className="border-t border-default pt-4">
           <p className="text-caption font-semibold text-muted">Acceptance criteria</p>
           <p className="text-caption text-faint">
             What has to be true for this to be done. These travel with the spec into slicing and

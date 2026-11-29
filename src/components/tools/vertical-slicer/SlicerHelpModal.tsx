@@ -62,7 +62,7 @@ export default function SlicerHelpModal({ open, onClose }: { open: boolean; onCl
         aria-modal="true"
         aria-label="What's a vertical slice?"
         onClick={(e) => e.stopPropagation()}
-        className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-xl border border-ink-200 bg-surface-raised p-6 shadow-lg"
+        className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-xl border border-default bg-surface-raised p-6 shadow-lg"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -84,7 +84,7 @@ export default function SlicerHelpModal({ open, onClose }: { open: boolean; onCl
           to end and a user gets real value. A <strong>horizontal layer</strong> (“build the database”,
           “wire the API”) ships nothing usable until every other layer lands too.
         </p>
-        <p className="mt-2 flex items-start gap-2 rounded-md border border-ink-200 bg-surface-base p-3 text-caption text-muted">
+        <p className="mt-2 flex items-start gap-2 rounded-md border border-default bg-surface-base p-3 text-caption text-muted">
           <Layers size={15} strokeWidth={2} className="mt-0.5 shrink-0 text-accent-700" />
           <span>
             Donut CRM: “Let a customer order a donut” slices vertically into “order one plain donut, pay
@@ -97,7 +97,7 @@ export default function SlicerHelpModal({ open, onClose }: { open: boolean; onCl
           <p className="text-caption font-semibold text-muted">Three ways to slice</p>
           <ul className="mt-2 grid gap-2">
             {PATTERNS.map((p) => (
-              <li key={p.label} className="rounded-md border border-ink-200 bg-surface-base p-3">
+              <li key={p.label} className="rounded-md border border-default bg-surface-base p-3">
                 <p className="text-body font-semibold text-strong">{p.label}</p>
                 <p className="mt-1 text-caption text-muted">{p.body}</p>
                 <p className="mt-1 text-caption italic text-faint">{p.donut}</p>
@@ -110,7 +110,7 @@ export default function SlicerHelpModal({ open, onClose }: { open: boolean; onCl
           <p className="text-caption font-semibold text-muted">Why each check matters</p>
           <ul className="mt-2 grid gap-2">
             {CHECKS.map((c) => (
-              <li key={c.label} className="flex gap-2 rounded-md border border-ink-200 bg-surface-base p-3 text-body text-muted">
+              <li key={c.label} className="flex gap-2 rounded-md border border-default bg-surface-base p-3 text-body text-muted">
                 <span aria-hidden="true">⚠️</span>
                 <span>
                   <span className="font-semibold text-strong">{c.label}.</span> {c.why}{" "}

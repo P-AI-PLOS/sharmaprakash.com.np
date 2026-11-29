@@ -44,8 +44,8 @@ const NODE_KIND_ICON = {
 const nodeStyle = (kind: string, isTarget: boolean) => {
   if (kind === "outcome") return { card: "border-accent-600 bg-accent-50 text-strong", icon: "text-accent-700" };
   if (kind === "opportunity" && isTarget) return { card: "border-accent-600 bg-accent-50 text-strong", icon: "text-accent-700" };
-  if (kind === "opportunity") return { card: "border-ink-300 bg-surface-base text-strong", icon: "text-ink-500" };
-  return { card: "border-ink-200 bg-surface-sunken text-muted", icon: "text-ink-400" };
+  if (kind === "opportunity") return { card: "border-strong bg-surface-base text-strong", icon: "text-ink-500" };
+  return { card: "border-default bg-surface-sunken text-muted", icon: "text-ink-400" };
 };
 
 const toRawData = (outcome: string, opportunities: DiagramOpportunity[]): RawNodeDatum => ({
@@ -126,7 +126,7 @@ export default function TreeDiagram({ outcome, opportunities, direction, heightC
       ref={containerRef}
       role="img"
       aria-label={`Tree diagram: outcome "${outcome || "not set"}" with ${opportunities.length} opportunit${opportunities.length === 1 ? "y" : "ies"}`}
-      className={`${heightClassName ?? "h-[480px]"} min-h-0 w-full overflow-hidden rounded-lg border border-ink-200 bg-surface-sunken`}
+      className={`${heightClassName ?? "h-[480px]"} min-h-0 w-full overflow-hidden rounded-lg border border-default bg-surface-sunken`}
       style={mirrored ? { transform: "scaleX(-1)" } : undefined}
     >
       {dimensions.width > 0 && (

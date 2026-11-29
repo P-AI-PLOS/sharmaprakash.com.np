@@ -63,7 +63,7 @@ export default function UpdateSwitcher({
         <div
           role="listbox"
           aria-label="Your saved updates"
-          className="absolute right-0 top-full z-10 mt-2 w-72 rounded-lg border border-ink-200 bg-surface-raised p-2 shadow-lg"
+          className="absolute right-0 top-full z-10 mt-2 w-72 rounded-lg border border-default bg-surface-raised p-2 shadow-lg"
         >
           {records.length > 0 ? (
             <ul className="grid max-h-64 gap-0.5 overflow-y-auto">
@@ -111,7 +111,7 @@ export default function UpdateSwitcher({
               onCreate();
               setOpen(false);
             }}
-            className="mt-1 flex w-full items-center gap-2 rounded-md border-t border-ink-200 px-3 py-2 pt-3 text-left text-caption font-semibold text-accent-700 hover:bg-ink-100"
+            className="mt-1 flex w-full items-center gap-2 rounded-md border-t border-default px-3 py-2 pt-3 text-left text-caption font-semibold text-accent-700 hover:bg-ink-100"
           >
             <Plus size={14} strokeWidth={2} />
             Compose a new update

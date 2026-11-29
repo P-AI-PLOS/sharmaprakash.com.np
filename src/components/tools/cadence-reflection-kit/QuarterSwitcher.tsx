@@ -27,7 +27,7 @@ export default function QuarterSwitcher({
         value={viewingId}
         onChange={(e) => onSelect(e.target.value)}
         aria-label="View a quarter"
-        className="rounded-md border border-ink-200 bg-surface-base px-2 py-1 text-caption font-semibold text-strong focus:border-accent-600 focus:outline-none"
+        className="rounded-md border border-default bg-surface-base px-2 py-1 text-caption font-semibold text-strong focus-visible:border-accent-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600"
       >
         {ordered.map((r) => (
           <option key={r.id} value={r.id}>

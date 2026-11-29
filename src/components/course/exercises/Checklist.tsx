@@ -40,7 +40,7 @@ export default function Checklist({ id, items }: { id: string; items: ReactNode[
   const doneCount = checked.filter(Boolean).length;
 
   return (
-    <div className="not-prose my-6 rounded-xl border border-ink-200 bg-surface-raised p-5 lg:p-6">
+    <div className="not-prose my-6 rounded-xl border border-default bg-surface-raised p-5 lg:p-6">
       <ul className="grid gap-3">
         {items.map((item, i) => {
           const itemId = `${storageKey}-${i}`;
@@ -52,7 +52,7 @@ export default function Checklist({ id, items }: { id: string; items: ReactNode[
                 id={itemId}
                 checked={isChecked}
                 onChange={() => toggle(i)}
-                className="mt-1 h-4 w-4 shrink-0 cursor-pointer rounded border-ink-300 text-accent-600 focus:outline-none focus:ring-2 focus:ring-accent-600 focus:ring-offset-1"
+                className="mt-1 h-4 w-4 shrink-0 cursor-pointer rounded border-strong text-accent-600 focus:outline-none focus:ring-2 focus:ring-accent-600 focus:ring-offset-1"
               />
               <label
                 htmlFor={itemId}
@@ -66,7 +66,7 @@ export default function Checklist({ id, items }: { id: string; items: ReactNode[
           );
         })}
       </ul>
-      <div className="mt-4 flex items-center justify-between gap-3 border-t border-ink-200 pt-3">
+      <div className="mt-4 flex items-center justify-between gap-3 border-t border-default pt-3">
         <p className="text-caption text-muted">
           {doneCount} of {items.length} done
         </p>

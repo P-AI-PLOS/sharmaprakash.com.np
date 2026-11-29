@@ -66,7 +66,7 @@ export default function TriageColumn({
         const itemId = e.dataTransfer.getData("text/plain");
         if (itemId) onDrop(itemId);
       }}
-      className="rounded-xl border border-ink-200 bg-surface-raised p-4"
+      className="rounded-xl border border-default bg-surface-raised p-4"
     >
       <div className="flex items-center justify-between gap-2">
         <div>

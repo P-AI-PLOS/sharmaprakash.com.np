@@ -24,7 +24,7 @@ export function SpecFormatSegmented({
     <div
       role="group"
       aria-label="Spec format"
-      className="flex flex-wrap gap-1 rounded-md border border-ink-200 bg-surface-base p-1"
+      className="flex flex-wrap gap-1 rounded-md border border-default bg-surface-base p-1"
     >
       {SPEC_FORMATS.map((f) => (
         <button
@@ -64,7 +64,7 @@ export default function SpecFormatPicker({
   return (
     <div className="grid gap-4">
       {showFraming ? (
-        <div className="rounded-lg border border-ink-200 bg-surface-sunken p-4">
+        <div className="rounded-lg border border-default bg-surface-sunken p-4">
           <p className="text-body font-semibold text-strong">What’s the job here?</p>
           <p className="mt-1 text-caption text-muted">
             Each answer suggests a format. You can still pick any of the three.
@@ -78,7 +78,7 @@ export default function SpecFormatPicker({
                   onFraming(job.value);
                   onFormat(job.suggests);
                 }}
-                className="rounded-md border border-ink-200 bg-surface-base px-3 py-1.5 text-caption font-semibold text-muted transition-colors hover:border-accent-600 hover:text-accent-700"
+                className="rounded-md border border-default bg-surface-base px-3 py-1.5 text-caption font-semibold text-muted transition-colors hover:border-accent-600 hover:text-accent-700"
               >
                 {job.label}
               </button>
@@ -114,7 +114,7 @@ export default function SpecFormatPicker({
             className={`rounded-lg border p-4 text-left transition-colors ${
               format === f.value
                 ? "border-accent-600 bg-accent-50"
-                : "border-ink-200 bg-surface-base hover:border-accent-600"
+                : "border-default bg-surface-base hover:border-accent-600"
             }`}
           >
             <span aria-hidden="true" className="text-h4">

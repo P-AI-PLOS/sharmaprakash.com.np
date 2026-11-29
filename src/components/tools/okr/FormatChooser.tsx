@@ -71,7 +71,7 @@ export default function FormatChooser({
 
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
         {FORMATS.map(({ icon: Icon, name, what, chooseWhen }) => (
-          <div key={name} className="rounded-lg border border-ink-200 bg-surface-raised p-4">
+          <div key={name} className="rounded-lg border border-default bg-surface-raised p-4">
             <p className="flex items-center gap-2 text-body font-semibold text-strong">
               <Icon size={16} strokeWidth={2} className="shrink-0 text-accent-700" />
               {name}

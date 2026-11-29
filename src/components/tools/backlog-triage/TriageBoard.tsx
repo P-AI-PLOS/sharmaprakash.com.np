@@ -29,6 +29,7 @@ import {
   type TriageBucket,
   type TriageSource,
 } from "~/utils/backlog-triage-store";
+import { inputClass } from "~/components/tools/shared/ToolUi";
 
 interface TriageBoardProps {
   source?: TriageSource;
@@ -38,8 +39,6 @@ interface TriageBoardProps {
   showDashboard?: boolean;
 }
 
-const inputClass =
-  "w-full rounded-md border border-ink-200 bg-surface-base px-3 py-2 text-body text-strong placeholder:text-faint focus:border-accent-600 focus:outline-none";
 
 export default function TriageBoard({
   source = { type: "standalone" },
@@ -197,7 +196,7 @@ export default function TriageBoard({
 
       {/* Unbucketed staging area */}
       {unbucketed.length > 0 && (
-        <div className="mt-4 rounded-xl border border-dashed border-ink-200 bg-surface-base p-4">
+        <div className="mt-4 rounded-xl border border-dashed border-default bg-surface-base p-4">
           <p className="text-caption font-semibold text-muted">
             Unbucketed ({unbucketed.length}) — sort these into Now, Next, or Never
           </p>
@@ -235,7 +234,7 @@ export default function TriageBoard({
   );
 
   const exportBlock = hasItems && (
-    <div className="mt-6 border-t border-ink-200 pt-4">
+    <div className="mt-6 border-t border-default pt-4">
       <div className="flex items-center justify-between gap-3">
         <p className="text-caption font-semibold text-muted">Export</p>
         <div className="flex gap-4">

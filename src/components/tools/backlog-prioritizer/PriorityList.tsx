@@ -44,7 +44,7 @@ function Row({
   const offStrategy = item.krRefs.length === 0;
 
   return (
-    <li className="rounded-lg border border-ink-200 bg-surface-base p-3">
+    <li className="rounded-lg border border-default bg-surface-base p-3">
       <div className="flex items-start gap-3">
         <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ink-100 text-caption font-semibold text-strong">
           {position}
@@ -52,16 +52,16 @@ function Row({
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-body font-semibold text-strong">{item.storyTitle}</span>
-            <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${ZONE_BADGE[zone]}`}>
+            <span className={`rounded-full px-2 py-0.5 text-caption font-semibold ${ZONE_BADGE[zone]}`}>
               {ZONE_LABEL[zone]}
             </span>
             {offStrategy && (
-              <span className="rounded-full bg-ink-100 px-2 py-0.5 text-[11px] font-semibold text-ink-600">
+              <span className="rounded-full bg-ink-100 px-2 py-0.5 text-caption font-semibold text-ink-600">
                 off-strategy
               </span>
             )}
             {drift && (
-              <span className="rounded-full bg-ink-100 px-2 py-0.5 text-[11px] font-semibold text-ink-600">
+              <span className="rounded-full bg-ink-100 px-2 py-0.5 text-caption font-semibold text-ink-600">
                 source removed
               </span>
             )}
@@ -125,7 +125,7 @@ export default function PriorityList({ items, krOptions, markdown, onLink, onUnl
       )}
 
       {probing.length > 0 && (
-        <div className="mt-5 border-t border-ink-200 pt-4">
+        <div className="mt-5 border-t border-default pt-4">
           <h4 className="text-caption font-semibold text-muted">Probing — not committed</h4>
           <p className="mt-1 text-caption text-faint">
             These earn a roadmap slot only after the probe reports back.

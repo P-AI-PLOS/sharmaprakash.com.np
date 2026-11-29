@@ -86,7 +86,7 @@ export default function SpecMarkdownExport({ spec }: { spec: SpecRecord }) {
   };
 
   return (
-    <div className="mt-6 border-t border-ink-200 pt-4">
+    <div className="mt-6 border-t border-default pt-4">
       <div className="flex items-center justify-between gap-3">
         <p className="text-caption font-semibold text-muted">Export</p>
         <div className="flex gap-4">

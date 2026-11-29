@@ -58,7 +58,7 @@ export default function CheckInSwitcher({
         <div
           role="listbox"
           aria-label="Prior check-ins for this product"
-          className="absolute right-0 top-full z-10 mt-2 w-80 rounded-lg border border-ink-200 bg-surface-raised p-2 shadow-lg"
+          className="absolute right-0 top-full z-10 mt-2 w-80 rounded-lg border border-default bg-surface-raised p-2 shadow-lg"
         >
           <ul className="grid max-h-64 gap-0.5 overflow-y-auto">
             {records.map((r) => (

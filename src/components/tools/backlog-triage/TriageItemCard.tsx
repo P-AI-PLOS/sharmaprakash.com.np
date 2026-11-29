@@ -5,9 +5,8 @@
 import { GripVertical, Trash2 } from "lucide-react";
 import { ChoiceButton } from "~/components/course/exercises/exercise-ui";
 import type { TriageBucket, TriageItem } from "~/utils/backlog-triage-store";
+import { inputClass } from "~/components/tools/shared/ToolUi";
 
-const inputClass =
-  "w-full rounded-md border border-ink-200 bg-surface-base px-3 py-2 text-body text-strong placeholder:text-faint focus:border-accent-600 focus:outline-none";
 
 export default function TriageItemCard({
   item,
@@ -27,7 +26,7 @@ export default function TriageItemCard({
         e.dataTransfer.setData("text/plain", item.id);
         e.dataTransfer.effectAllowed = "move";
       }}
-      className="rounded-lg border border-ink-200 bg-surface-base p-3"
+      className="rounded-lg border border-default bg-surface-base p-3"
     >
       <div className="flex items-start gap-2">
         <span

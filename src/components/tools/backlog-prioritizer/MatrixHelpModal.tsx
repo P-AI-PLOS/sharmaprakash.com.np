@@ -92,7 +92,7 @@ export default function MatrixHelpModal({ open, onClose }: { open: boolean; onCl
         aria-modal="true"
         aria-label="The four zones and their response modes"
         onClick={(e) => e.stopPropagation()}
-        className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-xl border border-ink-200 bg-surface-raised p-6 shadow-lg"
+        className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-xl border border-default bg-surface-raised p-6 shadow-lg"
       >
         <div className="flex items-start justify-between gap-3">
           <div>
@@ -111,14 +111,14 @@ export default function MatrixHelpModal({ open, onClose }: { open: boolean; onCl
 
         <ul className="mt-5 grid gap-3">
           {ZONE_ROWS.map(({ zone, icon: Icon, agreement, certainty, response }) => (
-            <li key={zone} className="rounded-lg border border-ink-200 bg-surface-base p-3">
+            <li key={zone} className="rounded-lg border border-default bg-surface-base p-3">
               <div className="flex items-center gap-2">
                 <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${ZONE_ICON_TINT[zone]}`}>
                   <Icon size={16} strokeWidth={2} />
                 </span>
                 <div>
                   <p className="text-body font-semibold text-strong">{ZONE_LABEL[zone]}</p>
-                  <p className="text-[11px] text-faint">
+                  <p className="text-caption text-faint">
                     Agreement: {agreement} · Certainty: {certainty}
                   </p>
                 </div>

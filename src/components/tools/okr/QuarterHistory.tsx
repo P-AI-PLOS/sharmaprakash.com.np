@@ -44,7 +44,7 @@ export default function QuarterHistory({
   if (groups.length === 0) return null;
 
   return (
-    <section aria-label="Quarter history" className="mt-8 border-t border-ink-200 pt-5">
+    <section aria-label="Quarter history" className="mt-8 border-t border-default pt-5">
       <p className="text-caption font-semibold text-muted">
         History ({groups.length} {groups.length === 1 ? "quarter" : "quarters"})
       </p>
@@ -67,7 +67,7 @@ export default function QuarterHistory({
                   <button
                     type="button"
                     onClick={() => onOpen(entry)}
-                    className="w-full rounded-lg border border-ink-200 bg-surface-base p-3 text-left transition-colors hover:border-accent-600"
+                    className="w-full rounded-lg border border-default bg-surface-base p-3 text-left transition-colors hover:border-accent-600"
                   >
                     <p className="text-body font-semibold text-strong">{titleFor(entry)}</p>
                     <span className="mt-2 flex flex-wrap items-center gap-2 text-caption text-faint">

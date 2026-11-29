@@ -53,7 +53,7 @@ export default function ModePicker({ onChoose }: { onChoose: (mode: CadenceMode)
             key={id}
             type="button"
             onClick={() => onChoose(id)}
-            className="flex flex-col rounded-lg border border-ink-200 bg-surface-base p-4 text-left transition-colors hover:border-accent-600"
+            className="flex flex-col rounded-lg border border-default bg-surface-base p-4 text-left transition-colors hover:border-accent-600"
           >
             <span className="flex items-center gap-2 text-body font-semibold text-strong">
               <Icon size={16} strokeWidth={2} className="shrink-0 text-accent-700" />

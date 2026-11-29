@@ -15,9 +15,8 @@ import {
   type OkrTag,
 } from "~/utils/okr-store";
 import { quarterKey, type QuarterRef } from "~/utils/pipeline-store";
+import { inputClass } from "~/components/tools/shared/ToolUi";
 
-const inputClass =
-  "w-full rounded-md border border-ink-200 bg-surface-base px-3 py-2 text-body text-strong placeholder:text-faint focus:border-accent-600 focus:outline-none";
 
 const KR_FIELDS: {
   key: keyof Omit<OkrKeyResult, "id">;
@@ -156,7 +155,7 @@ export default function OkrEntryForm({
       <fieldset className="mt-4">
         <legend className="text-caption font-semibold text-muted">Owned by</legend>
         <div className="mt-1 flex flex-wrap items-center gap-2">
-          <div className="flex overflow-hidden rounded-md border border-ink-200">
+          <div className="flex overflow-hidden rounded-md border border-default">
             {(["department", "product"] as const).map((kind) => (
               <button
                 key={kind}
@@ -198,7 +197,7 @@ export default function OkrEntryForm({
 
         <div className="mt-3 grid gap-3">
           {keyResults.map((kr, i) => (
-            <div key={kr.id} className="rounded-lg border border-ink-200 bg-surface-base p-4">
+            <div key={kr.id} className="rounded-lg border border-default bg-surface-base p-4">
               <div className="flex items-center justify-between gap-3">
                 <p className="text-caption font-semibold text-strong">Key result {i + 1}</p>
                 <button
@@ -251,7 +250,7 @@ export default function OkrEntryForm({
         </p>
       )}
 
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-ink-200 pt-4">
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-default pt-4">
         <div className="flex items-center gap-3">
           <button type="button" onClick={save} className="btn btn-primary !py-2">
             {record ? "Save changes" : "Save objective"}

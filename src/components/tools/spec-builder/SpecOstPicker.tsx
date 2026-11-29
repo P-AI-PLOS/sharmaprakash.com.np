@@ -7,9 +7,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { listTrees, titleFor, type OstRecord } from "~/utils/ost-store";
 import { pickStatusLabel, resolvePick, type OstPickRef } from "~/utils/spec-store";
+import { inputClass } from "~/components/tools/shared/ToolUi";
 
-const inputClass =
-  "w-full rounded-md border border-ink-200 bg-surface-base px-3 py-2 text-body text-strong placeholder:text-faint focus:border-accent-600 focus:outline-none";
 
 const OST_HREF = "/tools/opportunity-solution-tree/";
 
@@ -19,7 +18,7 @@ function PickSummary({ pick, onChange }: { pick: OstPickRef; onChange: () => voi
   const badge = pickStatusLabel(resolved.status);
 
   return (
-    <div className="rounded-lg border border-ink-200 bg-surface-base p-4">
+    <div className="rounded-lg border border-default bg-surface-base p-4">
       <div className="flex items-start justify-between gap-3">
         <p className="text-caption font-semibold text-muted">Source</p>
         <div className="flex shrink-0 items-center gap-3">
@@ -131,7 +130,7 @@ export default function SpecOstPicker({
   }
 
   const manualEntry = (
-    <div className="mt-4 border-t border-ink-200 pt-4">
+    <div className="mt-4 border-t border-default pt-4">
       <p className="text-caption font-semibold text-muted">Or write it down here</p>
       <div className="mt-2 grid gap-2">
         <input
@@ -175,7 +174,7 @@ export default function SpecOstPicker({
 
   if (records.length === 0) {
     return (
-      <div className="rounded-lg border border-ink-200 bg-surface-base p-4">
+      <div className="rounded-lg border border-default bg-surface-base p-4">
         <p className="text-body text-strong">You don’t have an opportunity solution tree yet.</p>
         <p className="mt-1 text-body text-muted">
           A spec is easier to write when it starts from a real customer need.{" "}
@@ -189,7 +188,7 @@ export default function SpecOstPicker({
   }
 
   return (
-    <div className="rounded-lg border border-ink-200 bg-surface-base p-4">
+    <div className="rounded-lg border border-default bg-surface-base p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-caption font-semibold text-muted">Pick the opportunity and solution</p>
         <label className="flex items-center gap-2 text-caption text-muted">
@@ -197,7 +196,7 @@ export default function SpecOstPicker({
           <select
             value={treeId}
             onChange={(e) => selectTree(e.target.value)}
-            className="rounded-md border border-ink-200 bg-surface-base px-2 py-1 text-caption text-strong focus:border-accent-600 focus:outline-none"
+            className="rounded-md border border-default bg-surface-base px-2 py-1 text-caption text-strong focus-visible:border-accent-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600"
           >
             {records.map((r) => (
               <option key={r.id} value={r.id}>
@@ -227,7 +226,7 @@ export default function SpecOstPicker({
                   className={`w-full rounded-md border px-3 py-2 text-left text-body transition-colors ${
                     opp.id === opportunityId
                       ? "border-accent-600 bg-accent-50 text-accent-700"
-                      : "border-ink-200 bg-surface-base text-muted hover:border-accent-600 hover:text-accent-700"
+                      : "border-default bg-surface-base text-muted hover:border-accent-600 hover:text-accent-700"
                   }`}
                 >
                   <span aria-hidden="true">{opp.target ? "🎯 " : "🧭 "}</span>
@@ -264,7 +263,7 @@ export default function SpecOstPicker({
                         className={`w-full rounded-md border px-3 py-2 text-left text-body transition-colors ${
                           pick?.solutionId === sol.id
                             ? "border-accent-600 bg-accent-50 text-accent-700"
-                            : "border-ink-200 bg-surface-base text-muted hover:border-accent-600 hover:text-accent-700"
+                            : "border-default bg-surface-base text-muted hover:border-accent-600 hover:text-accent-700"
                         }`}
                       >
                         <span aria-hidden="true">💡 </span>

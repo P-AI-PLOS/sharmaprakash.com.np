@@ -22,12 +22,13 @@ import {
   type CadencePeriod,
   type CadenceRecord,
 } from "~/utils/cadence-store";
+import { inputClass as baseInputClass } from "~/components/tools/shared/ToolUi";
 
-const inputClass =
-  "w-full rounded-md border border-ink-200 bg-surface-base px-3 py-2 text-body text-strong placeholder:text-faint focus:border-accent-600 focus:outline-none disabled:opacity-60";
+const inputClass = `${baseInputClass} disabled:opacity-60`;
+
 
 const numClass =
-  "w-20 rounded-md border border-ink-200 bg-surface-base px-2 py-1.5 text-body text-strong focus:border-accent-600 focus:outline-none disabled:opacity-60";
+  "w-20 tabular-nums rounded-md border border-default bg-surface-base px-2 py-1.5 text-body text-strong focus-visible:border-accent-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600 disabled:opacity-60";
 
 const MODE_LABELS: Record<CadenceMode, string> = {
   flow: "Flow",
@@ -99,7 +100,7 @@ export default function MetricsPanel({
                 className={`rounded-md border px-2 py-1 text-caption font-semibold transition-colors ${
                   m === mode
                     ? "border-accent-600 bg-accent-50 text-accent-700"
-                    : "border-ink-200 bg-surface-base text-muted hover:border-accent-600"
+                    : "border-default bg-surface-base text-muted hover:border-accent-600"
                 }`}
               >
                 {MODE_LABELS[m]}
@@ -110,7 +111,7 @@ export default function MetricsPanel({
       </div>
 
       {hasForeignPeriodData(periods, mode) && (
-        <p className="mt-2 inline-flex items-center gap-1.5 rounded-md border border-ink-200 bg-surface-raised px-2 py-1 text-caption text-strong">
+        <p className="mt-2 inline-flex items-center gap-1.5 rounded-md border border-default bg-surface-raised px-2 py-1 text-caption text-strong">
           <AlertTriangle size={13} strokeWidth={2} className="shrink-0 text-accent-700" />
           Some earlier periods were tracked under a different mode — their other numbers are kept but
           not shown here.
@@ -184,7 +185,7 @@ function PeriodRow({
   return (
     <li
       className={`rounded-lg border p-4 ${
-        breached ? "border-accent-600 bg-accent-50" : "border-ink-200 bg-surface-base"
+        breached ? "border-accent-600 bg-accent-50" : "border-default bg-surface-base"
       }`}
     >
       <div className="flex items-start gap-2">
@@ -318,10 +319,10 @@ function SprintSummary({
   const tracked = periods.filter((p) => p.committed !== undefined || p.completed !== undefined);
 
   return (
-    <div className="mt-6 border-t border-ink-200 pt-4">
+    <div className="mt-6 border-t border-default pt-4">
       <div className="flex items-baseline justify-between gap-3">
         <p className="text-caption font-semibold text-muted">Rolling velocity</p>
-        <p className="text-body font-semibold text-strong">
+        <p className="text-body font-semibold tabular-nums text-strong">
           {velocity === null ? "—" : `${fmt(velocity)} pts`}
           <span className="ml-1 text-caption font-normal text-faint">mean of last 3 completed</span>
         </p>
@@ -332,7 +333,7 @@ function SprintSummary({
             <li key={p.id}>
               <div className="flex items-center justify-between text-caption text-muted">
                 <span className="text-strong">{p.label}</span>
-                <span>
+                <span className="tabular-nums">
                   {p.completed ?? 0}/{p.committed ?? 0}
                 </span>
               </div>
@@ -382,7 +383,7 @@ function FlowSummary({ periods }: { periods: CadencePeriod[] }) {
   const breaches = periods.filter(isWipBreached).length;
 
   return (
-    <div className="mt-6 border-t border-ink-200 pt-4">
+    <div className="mt-6 border-t border-default pt-4">
       <div className="flex items-baseline justify-between gap-3">
         <p className="text-caption font-semibold text-muted">Cycle-time trend</p>
         {breaches > 0 && (
@@ -401,7 +402,7 @@ function FlowSummary({ periods }: { periods: CadencePeriod[] }) {
             <li key={row.label} className="flex items-center justify-between text-caption">
               <span className="text-strong">{row.label}</span>
               <span className="text-muted">
-                median <span className="font-semibold text-strong">{fmt(row.median as number)}</span>{" "}
+                median <span className="font-semibold tabular-nums text-strong">{fmt(row.median as number)}</span>{" "}
                 days
               </span>
             </li>

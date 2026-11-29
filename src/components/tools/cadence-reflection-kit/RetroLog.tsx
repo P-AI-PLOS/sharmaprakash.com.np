@@ -10,9 +10,10 @@
 import { useState } from "react";
 import { CircleCheck, CircleDashed, CornerDownRight } from "lucide-react";
 import type { CadenceRecord, RetroActionStatus, RetroEntry } from "~/utils/cadence-store";
+import { inputClass as baseInputClass } from "~/components/tools/shared/ToolUi";
 
-const inputClass =
-  "w-full rounded-md border border-ink-200 bg-surface-base px-3 py-2 text-body text-strong placeholder:text-faint focus:border-accent-600 focus:outline-none disabled:opacity-60";
+const inputClass = `${baseInputClass} disabled:opacity-60`;
+
 
 const STATUS_LABEL: Record<RetroActionStatus, string> = {
   open: "Open",
@@ -65,7 +66,7 @@ export default function RetroLog({
       {retros.length > 0 && (
         <ul className="mt-3 grid gap-3">
           {retros.map((entry) => (
-            <li key={entry.id} className="rounded-lg border border-ink-200 bg-surface-base p-4">
+            <li key={entry.id} className="rounded-lg border border-default bg-surface-base p-4">
               <div className="flex items-center justify-between gap-3">
                 <span className="text-caption font-semibold text-faint">{fmtDate(entry.date)}</span>
                 <StatusChip status={entry.actionStatus} />
@@ -101,11 +102,11 @@ export default function RetroLog({
       )}
 
       {!readOnly && (
-        <div className="mt-4 rounded-lg border border-ink-200 bg-surface-raised p-4">
+        <div className="mt-4 rounded-lg border border-default bg-surface-raised p-4">
           <p className="text-caption font-semibold text-muted">New retro entry</p>
 
           {latestOpen && (
-            <div className="mt-2 rounded-md border border-ink-200 bg-surface-base p-3">
+            <div className="mt-2 rounded-md border border-default bg-surface-base p-3">
               <p className="text-caption text-muted">
                 Last action is still open: <span className="text-strong">{latestOpen.action}</span>
               </p>
@@ -184,8 +185,8 @@ function StatusChip({ status }: { status: RetroActionStatus }) {
     status === "done"
       ? "border-accent-600 bg-accent-50 text-accent-700"
       : status === "carried-over"
-        ? "border-ink-200 bg-surface-raised text-muted"
-        : "border-ink-200 bg-surface-base text-strong";
+        ? "border-default bg-surface-raised text-muted"
+        : "border-default bg-surface-base text-strong";
   return (
     <span
       className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-caption font-semibold ${tone}`}

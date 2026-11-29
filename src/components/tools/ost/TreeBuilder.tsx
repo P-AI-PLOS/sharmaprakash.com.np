@@ -30,6 +30,7 @@ import {
   type OstSource,
   type OstTree,
 } from "~/utils/ost-store";
+import { inputClass } from "~/components/tools/shared/ToolUi";
 
 const FULLSCREEN_PARAM = "ost";
 const FULLSCREEN_VALUE = "full";
@@ -74,8 +75,6 @@ const toMarkdown = (tree: OstTree): string => {
   return lines.join("\n");
 };
 
-const inputClass =
-  "w-full rounded-md border border-ink-200 bg-surface-base px-3 py-2 text-body text-strong placeholder:text-faint focus:border-accent-600 focus:outline-none";
 
 export default function TreeBuilder({
   source = { type: "standalone" },
@@ -347,7 +346,7 @@ export default function TreeBuilder({
 
       <div className="mt-3 grid gap-3">
         {tree.opportunities.map((opp, i) => (
-          <div key={opp.id} className="rounded-lg border border-ink-200 bg-surface-base p-4">
+          <div key={opp.id} className="rounded-lg border border-default bg-surface-base p-4">
             <div className="flex items-start justify-between gap-3">
               <div className="flex min-w-0 flex-1 items-center gap-2">
                 <span aria-hidden="true">{opp.target ? "🎯" : "🧭"}</span>
@@ -384,7 +383,7 @@ export default function TreeBuilder({
             {opp.solutions.length > 0 && (
               <ul className="mt-2 grid gap-1 pl-4">
                 {opp.solutions.map((sol, s) => (
-                  <li key={sol.id} className="grid gap-2 border-l-2 border-ink-200 pl-3 text-body text-muted">
+                  <li key={sol.id} className="grid gap-2 border-l-2 border-default pl-3 text-body text-muted">
                     <div className="flex items-center gap-2">
                       <span aria-hidden="true">💡</span>
                       <input aria-label="Solution" value={sol.text} onChange={(e) => editSolution(i, sol.id, e.target.value)} className="min-w-0 flex-1 border-0 bg-transparent p-0 text-body text-muted focus:outline-none focus:ring-1 focus:ring-accent-600" />
@@ -468,7 +467,7 @@ export default function TreeBuilder({
   );
 
   const exportBlock = hasTree && (
-    <div className="mt-6 border-t border-ink-200 pt-4">
+    <div className="mt-6 border-t border-default pt-4">
       <div className="flex items-center justify-between gap-3">
         <p className="text-caption font-semibold text-muted">Export</p>
         <div className="flex gap-4">
@@ -506,7 +505,7 @@ export default function TreeBuilder({
             aria-modal="true"
             aria-label="Your opportunity solution tree — full screen"
           >
-            <div className="flex items-center justify-between gap-3 border-b border-ink-200 bg-surface-raised px-5 py-4 shadow-sm lg:px-7">
+            <div className="flex items-center justify-between gap-3 border-b border-default bg-surface-raised px-5 py-4 shadow-sm lg:px-7">
               <div className="flex min-w-0 items-center gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-50 text-accent-700">
                   <Workflow size={20} strokeWidth={2} />
@@ -528,7 +527,7 @@ export default function TreeBuilder({
                 >
                   <X size={16} strokeWidth={2.5} />
                   <span>Exit full screen</span>
-                  <kbd className="rounded border border-current/30 px-1.5 py-0.5 text-[11px] font-normal opacity-70">Esc</kbd>
+                  <kbd className="rounded border border-current/30 px-1.5 py-0.5 text-caption font-normal opacity-70">Esc</kbd>
                 </button>
               </div>
             </div>
@@ -582,7 +581,7 @@ export default function TreeBuilder({
         {editor}
 
         {hasTree && (
-          <div className="mt-6 border-t border-ink-200 pt-4">
+          <div className="mt-6 border-t border-default pt-4">
             <div className="flex items-center justify-between gap-3">
               <p className="text-caption font-semibold text-muted">Tree diagram</p>
               {directionToggle}
