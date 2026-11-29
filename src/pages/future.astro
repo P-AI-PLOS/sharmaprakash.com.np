@@ -20,7 +20,7 @@ const kinds = Object.entries(daydreamKinds);
           Most of this site is things I have built or tested. This page is where I let myself imagine: what daily life might look like over the next few decades, starting from the body and moving outwards. I write it down so I can come back and compare.
         </p>
         <p class="text-body-sm text-muted mt-4">Last revised: {lastRevised}</p>
-        <dl class="daydream-legend mt-8">
+        <dl class="daydream-legend mt-8" id="daydream-legend">
           {kinds.map(([kind, meta]) => (
             <div class="daydream-legend-item">
               <dt><span class={`daydream-kind daydream-kind-${kind}`}>{meta.label}</span></dt>
@@ -32,7 +32,7 @@ const kinds = Object.entries(daydreamKinds);
     </div>
   </section>
 
-  <section class="bg-surface-sunken py-16 lg:py-24">
+  <section class="bg-surface-sunken py-16 lg:py-24" id="daydream-themes">
     <div class="mx-auto max-w-6xl px-6 lg:px-12 flex flex-col gap-16">
       {daydreamThemes.map((theme) => (
         <div class="grid lg:grid-cols-12 gap-x-12 gap-y-6" id={theme.slug}>
@@ -86,7 +86,39 @@ const kinds = Object.entries(daydreamKinds);
       </ScrollReveal>
     </div>
   </section>
+  <aside class="daydream-legend-float" id="daydream-legend-float" aria-hidden="true">
+    {kinds.map(([kind, meta]) => (
+      <span class="daydream-legend-float-item" title={meta.meaning}>
+        <span class={`daydream-kind daydream-kind-${kind}`}>{meta.label}</span>
+        <span class="daydream-legend-float-meaning">{meta.meaning}</span>
+      </span>
+    ))}
+  </aside>
 </SiteShell>
+
+<script>
+  // Show the floating legend only while reading the themes, after the inline one has scrolled away.
+  const init = () => {
+    const legend = document.getElementById("daydream-legend");
+    const themes = document.getElementById("daydream-themes");
+    const float = document.getElementById("daydream-legend-float");
+    if (!legend || !themes || !float) return;
+    let legendVisible = true;
+    let themesVisible = false;
+    const update = () => float.classList.toggle("is-visible", !legendVisible && themesVisible);
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.target === legend) legendVisible = e.isIntersecting;
+        if (e.target === themes) themesVisible = e.isIntersecting;
+      }
+      update();
+    });
+    io.observe(legend);
+    io.observe(themes);
+    document.addEventListener("astro:before-swap", () => io.disconnect(), { once: true });
+  };
+  document.addEventListener("astro:page-load", init);
+</script>
 
 <style>
   .daydream-legend {
@@ -129,5 +161,46 @@ const kinds = Object.entries(daydreamKinds);
   .daydream-kind-worry::before {
     border-radius: 0;
     background: var(--ink-500);
+  }
+  .daydream-legend-float {
+    position: fixed;
+    right: var(--space-4);
+    bottom: var(--space-4);
+    z-index: 40;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    max-width: calc(100vw - 2 * var(--space-4));
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-pill);
+    background: color-mix(in oklab, var(--surface-raised), transparent 8%);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    transform: translateY(var(--space-2));
+    pointer-events: none;
+    transition: opacity var(--dur-normal) var(--ease-out-quad),
+                transform var(--dur-normal) var(--ease-out-quad);
+  }
+  .daydream-legend-float.is-visible {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+  .daydream-legend-float-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .daydream-legend-float-meaning {
+    font-size: var(--text-caption, 12px);
+    color: var(--text-muted);
+  }
+  @media (max-width: 767px) {
+    .daydream-legend-float-meaning { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .daydream-legend-float { transition: none; transform: none; }
   }
 </style>
