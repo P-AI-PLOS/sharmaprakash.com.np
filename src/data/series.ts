@@ -11,9 +11,41 @@ export interface SeriesMeta {
   title: string;
   description: string;
   cover: string;
+  /**
+   * Optional hero media for the series landing page. When set, it replaces
+   * the cover image in the hero. Series without it render exactly as before.
+   * Video files must stay on the original host (no re-hosting).
+   */
+  feature?: SeriesFeature;
+}
+
+export interface SeriesFeature {
+  /** Direct video file URL on the project's own host, or a YouTube video ID. */
+  video?: string;
+  youtubeId?: string;
+  /** Poster or still image (also used alone when no video is given). */
+  image?: string;
+  alt: string;
+  caption: string;
+  creditLabel: string;
+  creditHref: string;
 }
 
 export const seriesRegistry: Record<string, SeriesMeta> = {
+  "home-robots": {
+    title: "Robots at Home: Open Source, Data and What Comes Next",
+    description:
+      "An eight-part guide for software engineers and makers: how open-source robots went from a $400,000 lab machine to a kit you print yourself, which household robots you can build today with parts lists and source, why home-robot startups still drive them by remote control, the training data they are collecting, and what software-engineering jobs can and cannot tell us about what comes next.",
+    cover: "/images/blog/series/home-robots.png",
+    feature: {
+      video: "https://tidybot2.github.io/videos/autonomous/IMG_0598-2x.mp4",
+      image: "/images/blog/series/home-robots.png",
+      alt: "TidyBot++ mobile robot autonomously loading a dishwasher",
+      caption: "TidyBot++ loading a dishwasher on its own, after learning from phone-teleoperated demonstrations (2× speed). Video and photo: TidyBot++ project, CC BY-SA 4.0.",
+      creditLabel: "tidybot2.github.io",
+      creditHref: "https://tidybot2.github.io/",
+    },
+  },
   "building-my-homelab": {
     title: "Building My Homelab",
     description:

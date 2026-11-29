@@ -5,7 +5,7 @@ import MusicShowcase from "~/components/blog/MusicShowcase.astro";
 import MusicStackFlow from "~/components/blog/MusicStackFlow.astro";
 import SiteShell from "~/layouts/SiteShell.astro";
 import ScrollReveal from "~/components/motion/ScrollReveal.astro";
-import { seriesRegistry, seriesCompanions, AUDIO_START_HERE_HREF } from "~/data/series";
+import { seriesRegistry, seriesCompanions, AUDIO_START_HERE_HREF, type SeriesMeta } from "~/data/series";
 import {
   getSeriesPosts,
   postUrl,
@@ -30,8 +30,9 @@ export const getStaticPaths = (async () => {
 
 const { slug, meta } = Astro.props as {
   slug: string;
-  meta: { title: string; description: string; cover: string };
+  meta: SeriesMeta;
 };
+const feature = meta.feature;
 
 const parts: Post[] = await getSeriesPosts(slug);
 const first = parts[0];
@@ -77,7 +78,41 @@ const companion = companionSlug && (await getSeriesPosts(companionSlug)).length 
           </div>
         )}
       </div>
-      {cover && (
+      {feature ? (
+        <figure class="lg:col-span-5">
+          <div class="aspect-video overflow-hidden rounded-xl bg-ink-100 shadow-md">
+            {feature.youtubeId ? (
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${feature.youtubeId}`}
+                title={feature.alt}
+                loading="lazy"
+                class="h-full w-full border-0"
+                allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                allowfullscreen
+                referrerpolicy="strict-origin-when-cross-origin"
+              ></iframe>
+            ) : feature.video ? (
+              <video
+                class="h-full w-full object-cover"
+                src={feature.video}
+                poster={feature.image}
+                aria-label={feature.alt}
+                controls
+                muted
+                loop
+                playsinline
+                preload="none"
+              ></video>
+            ) : (
+              <img src={feature.image} alt={feature.alt} class="h-full w-full object-cover" />
+            )}
+          </div>
+          <figcaption class="mt-3 text-caption text-muted">
+            {feature.caption}{" "}
+            <a class="underline" href={feature.creditHref}>{feature.creditLabel}</a>
+          </figcaption>
+        </figure>
+      ) : cover && (
         <figure class="lg:col-span-5 aspect-[21/9] lg:aspect-video overflow-hidden rounded-xl bg-ink-100 shadow-md">
           <img src={cover} alt={meta.title} class="h-full w-full object-cover" />
         </figure>
