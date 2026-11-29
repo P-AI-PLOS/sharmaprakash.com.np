@@ -5,10 +5,10 @@ date: "2026-04-29T10:00:00+05:45"
 category: ["AI"]
 categories: ["ai"]
 directory: ai
-excerpt: "Your code never leaves your machine. No API costs. No rate limits. The tradeoffs are real, but for the right use case, running local models is the right call."
+excerpt: "Inference stays on your machine. No per-token bill. No rate limits. The tradeoffs are real, but for the right use case, running local models is the right call."
 cover: "/images/blog/ai/local-models-when-you-run-the-weights.png"
 thumb: "/images/blog/ai/local-models-when-you-run-the-weights.png"
-last_modified_at: "2026-04-29T10:00:00+05:45"
+last_modified_at: "2026-11-30T10:00:00+05:45"
 use_featured_image: true
 series: ai-stack
 seriesOrder: 5
@@ -18,7 +18,7 @@ A client engagement last year had a strict data handling requirement: no source 
 
 I set up Ollama with Qwen2.5-Coder that afternoon. It was running usably within 20 minutes. The code quality was good enough to keep for the duration of the engagement.
 
-Local models have real tradeoffs. But for the right use case — data sovereignty, zero ongoing cost, no rate limits, air-gapped environments — they're the right call.
+Local models have real tradeoffs. But for the right use case — data sovereignty, no per-token bill, no rate limits, air-gapped environments — they're the right call.
 
 ---
 
@@ -26,11 +26,11 @@ Local models have real tradeoffs. But for the right use case — data sovereignt
 
 ### Qwen2.5-Coder (Alibaba)
 
-Currently the strongest open-weight coding model family for most developer tasks. Available in 1.5B, 7B, 14B, 32B, and 72B variants. The 7B handles the majority of tasks competently; the 32B competes with cloud-hosted Sonnet on coding benchmarks.
+A strong open-weight coding family, and the one I started with. It comes in [six sizes](https://qwenlm.github.io/blog/qwen2.5-coder-family/): 0.5B, 1.5B, 3B, 7B, 14B, and 32B. The 7B handles the majority of tasks competently. For the 32B, Alibaba's release notes report an Aider score of 73.7, which they describe as comparable to GPT-4o at the time (November 2024). That is one vendor-reported benchmark, not a general equivalence with cloud models, and newer open-weight families have shipped since — check a current leaderboard before treating any model as "the strongest".
 
-Apache 2.0 licensed. Available on Hugging Face. Active development — Alibaba has been consistently improving the series.
+Apache 2.0 licensed, except the 3B, which uses the more restrictive Qwen Research license. Available on Hugging Face.
 
-If you're only going to try one local model, start here.
+If you want one model to start with, this is a reasonable first pick.
 
 ### CodeLlama (Meta)
 
@@ -40,15 +40,15 @@ Available in 7B, 13B, and 34B. Multiple variants: CodeLlama (general), CodeLlama
 
 ### Codestral (Mistral AI)
 
-22B parameter model, optimised specifically for code. Supports fill-in-the-middle. Licensed for personal use (not Apache 2.0 — check the license if you're considering commercial use). Strong at 80+ languages, with notably good performance on less-common languages compared to smaller specialised models.
+22B parameter model, optimised specifically for code. Supports fill-in-the-middle. Released under [Mistral's non-production license](https://huggingface.co/mistralai/Codestral-22B-v0.1), not Apache 2.0 — read the license before any commercial use. Strong at 80+ languages, with notably good performance on less-common languages compared to smaller specialised models.
 
 Slower than 7B models, requires more VRAM, but the quality step up is real for complex tasks.
 
 ### DeepSeek-Coder-V2 (open weights)
 
-Same training and quality as the DeepSeek API version. Available as open weights: 16B (MoE architecture, actually runs lighter than the parameter count suggests) and 236B (full MoE, serious hardware required).
+Available as open weights in [two sizes](https://github.com/deepseek-ai/DeepSeek-Coder-V2): Lite at 16B total parameters and the full model at 236B (serious hardware required). Both are mixture-of-experts (MoE) models, so only part of the network is active for each token: 2.4B parameters for Lite and 21B for the full model.
 
-The 16B version is a strong option if you want DeepSeek API quality without the data residency concerns. The MoE architecture means it runs faster than a dense 16B model — closer to 7B inference speed at higher quality.
+The Lite version is a good option if you want a DeepSeek model without the data residency concerns. Don't assume it matches what DeepSeek's hosted API serves — the project doesn't say the API runs these weights. On speed, MoE cuts the compute per token, so Lite can generate faster than a dense 16B model, but you still need memory for all 16B parameters. How much faster depends on your runtime and hardware; measure it.
 
 ---
 
@@ -102,9 +102,9 @@ Also exposes a local API server. Slightly higher overhead than Ollama for produc
 
 ### llama.cpp
 
-CPU-only inference. No GPU required. Runs on any machine, including servers without dedicated GPUs. Much slower — expect 3-8 tokens/second on a modern laptop CPU — but genuinely works.
+The inference engine underneath much of this ecosystem. It can run on CPU alone, so it works on servers without dedicated GPUs. CPU-only is much slower — a few tokens per second on a laptop CPU is typical for a 7B model — but it genuinely works.
 
-For tasks where you need air-gapped inference on a machine with no GPU, llama.cpp is the path. For day-to-day development, the speed is too limiting.
+For tasks where you need air-gapped inference on a machine with no GPU, llama.cpp is the path. For day-to-day development, CPU-only speed is too limiting.
 
 ---
 
@@ -123,7 +123,7 @@ aider --openai-api-base http://localhost:11434/v1 \
 
 **Direct API calls**: any script that calls `openai.ChatCompletion.create()` can point at Ollama by setting `base_url="http://localhost:11434/v1"`.
 
-Claude Code does not currently support Ollama as a backend — it's bound to the Anthropic API. For local model interactive agentic sessions, Aider is the practical choice.
+**Claude Code**: Ollama now exposes an Anthropic-compatible API, so [Claude Code can run against a local model](https://docs.ollama.com/integrations/claude-code) with `ollama launch claude`. Ollama's docs ask for a model with a 64k+ context window, which rules out small setups; on modest hardware, Aider is the more practical choice.
 
 ---
 
@@ -131,7 +131,7 @@ Claude Code does not currently support Ollama as a backend — it's bound to the
 
 This is the tradeoff that matters most for interactive use.
 
-A 7B model on an M2 Pro generates roughly 15-30 tokens per second. Claude Sonnet via the API generates around 80-100 tokens per second. For a 500-token response:
+These are rough figures, and they shift with quantisation, context length, and hardware. A 7B model on an M2 Pro generates roughly 15-30 tokens per second. Claude Sonnet via the API generates around 80-100 tokens per second. For a 500-token response:
 
 - Local 7B: 17-33 seconds
 - Cloud Sonnet: 5-6 seconds
@@ -146,15 +146,17 @@ The 32B models are slower still on the same hardware. If you need 32B-class qual
 
 ## The privacy argument
 
-Genuinely strong, not just marketing. When you run local models:
+Genuinely strong, not just marketing. When inference runs locally:
 
-- No code leaves your machine in any form
-- No API request logs exist on any third-party server
+- Prompts and code are not sent to a model provider
+- No API request logs exist on a provider's servers
 - No training data contribution from your requests
 - Works in air-gapped environments (no internet required after download)
 - No rate limits during a crunch
 
-For codebases containing proprietary algorithms, unreleased product code, customer data (even indirectly in test fixtures), or anything covered by an NDA, the privacy argument is real and the risk calculation is clear.
+That covers the model, not everything around it. An editor extension with telemetry, an agent with web or MCP tools, or a cloud-hosted model selected by mistake can still send data out. If the requirement is strict, check the whole toolchain, or work air-gapped.
+
+For codebases containing proprietary algorithms, unreleased product code, customer data (even indirectly in test fixtures), or anything covered by an NDA, the privacy argument is real.
 
 ---
 
@@ -168,7 +170,7 @@ ollama pull qwen2.5-coder:7b
 ollama serve &  # starts the API server
 ```
 
-That's enough to get real-world quality data. If the output quality works for your task profile and the latency is acceptable, you have a zero-cost, zero-privacy-risk alternative to cloud APIs for that slice of your work.
+That's enough to get real-world quality data. If the output quality works for your task profile and the latency is acceptable, you have an alternative to cloud APIs for that slice of your work with no per-token cost and a much smaller privacy surface. It isn't free: you pay in hardware, electricity, and your own time keeping it running.
 
 If you need more quality and have better hardware, move to `qwen2.5-coder:32b` or `deepseek-coder-v2:16b` and re-evaluate.
 
