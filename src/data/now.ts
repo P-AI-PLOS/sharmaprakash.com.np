@@ -13,22 +13,24 @@ export interface NowItem {
 
 export const nowItems: NowItem[] = [
   {
-    iconName: "ri:edit-2-line",
-    title: "Writing AI essays",
-    body: "Agent-ready React series — thirteen parts in. Plain language, opinionated, shippable patterns.",
-    updated: "May 2026",
-    href: "/category/ai/1/",
+    iconName: "ri:calendar-check-line",
+    title: "An assistant that runs my week",
+    body: "Agents take care of my daily personal and professional chores, on a schedule or on call.",
+    updated: "November 2026",
+    href: "/homelab/assistant-only-work-calendar-and-inbox/",
   },
   {
     iconName: "ri:terminal-box-line",
     title: "Parallel agent coding",
-    body: "OpenSpec for spec-before-code, Beads as the local task graph, git worktrees for isolation. The toolkit I wish I had.",
-    updated: "May 2026",
+    body: "Agents in parallel worktrees. Herdr runs the sessions, Pi writes the code, Browse and Cua drive the browser and desktop.",
+    updated: "November 2026",
+    href: "/ai/same-task-five-agent-harnesses/",
   },
   {
-    iconName: "ri:git-pull-request-line",
-    title: "Hermes for release notes",
-    body: "Wiring a Hermes agent to draft release notes from commits and PRs. Cron-scheduled, model-agnostic, ~$5 of infra.",
-    updated: "May 2026",
+    iconName: "ri:cpu-line",
+    title: "AI on my own hardware",
+    body: "Local models on a shared endpoint at home, compared on real tasks. Alongside the music and chat I host myself.",
+    updated: "November 2026",
+    href: "/series/running-ai-yourself/",
   },
 ];
