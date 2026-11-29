@@ -109,9 +109,9 @@ const [feature, ...rest] = posts;
     position: relative;
     border: 1px solid var(--border-default);
     transition:
-      box-shadow var(--dur-base) var(--ease-out-quad),
-      border-color var(--dur-base) var(--ease-out-quad),
-      transform var(--dur-base) var(--ease-out-quad);
+      box-shadow var(--dur-normal) var(--ease-out-quad),
+      border-color var(--dur-normal) var(--ease-out-quad),
+      transform var(--dur-normal) var(--ease-out-quad);
   }
   .featured-essay::after {
     content: "";
@@ -120,7 +120,7 @@ const [feature, ...rest] = posts;
     border-radius: inherit;
     pointer-events: none;
     box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent-600), transparent 70%);
-    transition: box-shadow var(--dur-base) var(--ease-out-quad);
+    transition: box-shadow var(--dur-normal) var(--ease-out-quad);
   }
   .featured-essay:hover {
     border-color: var(--accent-600);

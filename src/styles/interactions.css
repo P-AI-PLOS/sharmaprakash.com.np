@@ -200,7 +200,13 @@ a.chip:hover {
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--accent-700); /* accent-600 is ~3:1 on the base surface */
+}
+/* Colour sits in the components layer so a Tailwind text utility can override
+ * it: `eyebrow text-accent-500` on dark surfaces, `eyebrow text-on-inverse-muted`
+ * in the footer. Default is accent-700 (accent-600 is ~3:1 on the base surface;
+ * accent-700 is only ~3.6:1 on ink-900, so dark surfaces MUST add the utility). */
+@layer components {
+  .eyebrow { color: var(--accent-700); }
 }
 
 /* Pill-filled eyebrow chip used to label foot sections (author bio

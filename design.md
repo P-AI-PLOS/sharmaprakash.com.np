@@ -76,6 +76,11 @@ filled accent surface that carries a light label, uses `--accent-700` or darker.
 `--accent-600` and lighter are for non-text marks (borders, dots, icons, bars)
 and for accent on dark surfaces.
 
+**Dark surfaces flip the rule.** On `--ink-900`, `--accent-700` is only about
+3.6:1, so accent text there uses `--accent-500` (about 8.3:1). `.eyebrow`
+defaults to `--accent-700`; on a dark surface write `eyebrow text-accent-500`.
+The eyebrow colour lives in `@layer components` so that utility can win.
+
 The other Tailwind amber steps exist in `tokens.css` and have these documented roles:
 
 - `--accent-200` — soft amber hairline on accent-tinted surfaces: AuthorBioCard
@@ -346,7 +351,7 @@ red below.
 ### 7.5 Nav link
 
 Rest: `--text-on-inverse-muted` (in inverse contexts) or `--text-default` (in light).
-Hover: `--accent-600`. Active: `--accent-600` + underline (always-on, 2px).
+Hover and active text: `--accent-700` on light surfaces (`tone="default"`), `--accent-500` on dark (`tone="inverse"`). The underline is `.link-underline`: 1.5px `--accent-500`, grown with `scaleX`, always on for the active link.
 `transition: color var(--dur-fast) var(--ease-out-quad)`.
 
 ### 7.6 Breadcrumbs
@@ -392,7 +397,7 @@ These live under `src/components/blog/` and are composed in `src/pages/[...slug]
 
 - **AuthorByline** — avatar (48px) + name (links to /about/) + role/company + date + computed reading time + ShareRow. Sits inside PostHero above the cover.
 - **ShareRow** — three pill chips: copy-link (with `.is-copied` feedback), X intent, LinkedIn intent. Uses `--surface-raised` chips on `--border-default`; hover swaps to `--accent-700`/`--accent-600` border.
-- **SeriesNavStrip** — `--surface-sunken` band right below the hero. Eyebrow + "Part N of M" + numbered chip row. Current chip is `--accent-600` filled and non-interactive. Hover chips tooltip with the part title.
+- **SeriesNavStrip** — `--surface-sunken` band right below the hero. Eyebrow + "Part N of M" + numbered chip row. Current chip is `--accent-700` filled and non-interactive. Hover chips tooltip with the part title.
 - **TableOfContents** — sticky right column at `top: 96px` on lg+. Renders H2 + H3 only. H3 indented `--space-4`. Active link gets `--accent-700` text + `--accent-600` left border via IntersectionObserver scroll-spy. Mobile collapses into a `<details>` summary above the body.
 - **AuthorBioCard** — 104px avatar (with a 3px surface ring + 4px `--accent-300` ring, hover bumps to `--accent-500`) + name (underlined with a 32px `--accent-500` rule) + role + bio (from `src/data/site.ts`) + LinkedIn CTA + "More essays →" ghost link. Card sits on `--surface-raised` with a soft `--accent-100` radial wash, `--accent-200` hairline, and a 4px `--accent-600` left rail.
 - **SeriesContinueBlock** — `--surface-sunken` card at the foot of the post: eyebrow + "N parts" + Prev/Next part cards + full numbered list (current row tinted, prev/next labelled).
