@@ -338,28 +338,28 @@ export const coverageRows = (
       label: "Delivery cadence",
       status: assembled.cadence ? "found" : "missing",
       hint: "Cadence & Reflection Kit",
-      href: "/tools/",
+      href: "/tools/cadence-reflection-kit/",
     },
     {
       key: "adoption",
       label: "Adoption signal",
       status: adoptionFound ? "found" : "missing",
       hint: "OKR Check-In",
-      href: "/tools/",
+      href: "/tools/okr-check-in/",
     },
     {
       key: "backlog",
       label: "Backlog priorities",
       status: assembled.backlog ? "found" : "missing",
       hint: "Backlog Prioritizer",
-      href: "/tools/",
+      href: "/tools/backlog-prioritizer/",
     },
     {
       key: "tests",
       label: "Test coverage",
       status: assembled.tests.length ? "found" : "missing",
       hint: "Test Register",
-      href: "/tools/",
+      href: "/tools/test-register/",
     },
   ];
 };

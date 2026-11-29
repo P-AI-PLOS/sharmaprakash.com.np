@@ -24,7 +24,7 @@ const MIN_ZOOM = 0.4;
 const countBreadth = (node: MetricNode): number =>
   node.children.length === 0 ? 1 : node.children.reduce((sum, c) => sum + countBreadth(c), 0);
 
-const toRawData =(node: MetricNode): RawNodeDatum => ({
+const toRawData = (node: MetricNode): RawNodeDatum => ({
   name: node.text,
   attributes: {
     isLeaf: node.children.length === 0,
