@@ -203,7 +203,7 @@ export default function MetricTreeBuilder({
               </span>
             )}
             {status === "contested" && (
-              <span className="hidden shrink-0 items-center gap-1 rounded-full border border-accent-600 bg-accent-600 px-2 py-0.5 text-[10px] font-semibold text-white sm:flex">
+              <span className="hidden shrink-0 items-center gap-1 rounded-full border border-accent-700 bg-accent-700 px-2 py-0.5 text-[10px] font-semibold text-white sm:flex">
                 <Swords size={10} strokeWidth={3} aria-hidden="true" /> Contested
               </span>
             )}

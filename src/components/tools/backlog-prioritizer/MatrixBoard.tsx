@@ -47,7 +47,7 @@ const ZONE_REGIONS: Array<{
 ];
 
 const ZONE_DOT: Record<MatrixZone, string> = {
-  simple: "bg-accent-600 text-white",
+  simple: "bg-accent-700 text-white",
   complicated: "bg-accent-700 text-white",
   complex: "bg-ink-500 text-white",
   chaotic: "bg-ink-700 text-white",

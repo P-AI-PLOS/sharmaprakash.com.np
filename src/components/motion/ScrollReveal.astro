@@ -1,7 +1,7 @@
 ---
 /**
  * Wraps children in a fade-up that triggers when the element scrolls into view.
- * Respects prefers-reduced-motion (handled globally in tokens.css).
+ * With prefers-reduced-motion the content is visible immediately (no fade, no wait).
  *
  * Props:
  *   delay (ms)   — stagger reveals in a list (e.g. delay={i * 80})
@@ -30,6 +30,20 @@ const { delay = 0, as: Tag = "div", class: className = "" } = Astro.props;
     will-change: opacity, transform;
   }
   .sr-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  /* Reduced motion: show everything at once. Content must not stay hidden
+     until it scrolls into view (find-in-page, keyboard focus, printing). */
+  @media (prefers-reduced-motion: reduce) {
+    .sr-reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+  /* Focus inside a not-yet-revealed block reveals it. */
+  .sr-reveal:focus-within {
     opacity: 1;
     transform: translateY(0);
   }

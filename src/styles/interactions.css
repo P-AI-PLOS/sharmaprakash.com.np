@@ -36,16 +36,17 @@
 .btn-lg { padding: 14px 24px; font-size: 16px; }
 
 .btn-primary {
-  background-color: var(--accent-600);
+  /* accent-700, not 600: white on accent-600 is ~3.2:1 and fails WCAG AA. */
+  background-color: var(--accent-700);
   color: #FFFFFF;
 }
 .btn-primary:hover {
-  background-color: var(--accent-500);
+  background-color: var(--accent-800);
   box-shadow: var(--shadow-glow);
   transform: translateY(-1px);
 }
 .btn-primary:active {
-  background-color: var(--accent-700);
+  background-color: var(--accent-900);
   transform: translateY(0);
 }
 
@@ -199,7 +200,7 @@ a.chip:hover {
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--accent-600);
+  color: var(--accent-700); /* accent-600 is ~3:1 on the base surface */
 }
 
 /* Pill-filled eyebrow chip used to label foot sections (author bio

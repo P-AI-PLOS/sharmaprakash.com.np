@@ -274,7 +274,7 @@
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
   }
-  .prose-post a:hover { color: var(--accent-600); }
+  .prose-post a:hover { color: var(--accent-700); }
 
   /* Inline code */
   .prose-post :not(pre) > code {

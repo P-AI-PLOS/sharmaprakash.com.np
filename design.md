@@ -64,9 +64,17 @@ the underline in the hero, chart strokes, never a section background.
 | `--accent-50`  | `#FFFBEB` | Hover tint on cards, soft accent washes            |
 | `--accent-100` | `#FEF3C7` | Selected chip background                           |
 | `--accent-300` | `#FCD34D` | Focus ring (50% alpha)                             |
-| `--accent-500` | `#F59E0B` | Hover state of primary actions                     |
-| `--accent-600` | `#D97706` | **Primary accent.** Buttons, links, hero highlight |
-| `--accent-700` | `#B45309` | Pressed state of primary actions                   |
+| `--accent-500` | `#F59E0B` | Accent on dark surfaces; decorative strokes        |
+| `--accent-600` | `#D97706` | **Primary accent.** Borders, focus ring, icons, large marks |
+| `--accent-700` | `#B45309` | Accent **text** and filled backgrounds under light text (eyebrow, primary button, current chip) |
+| `--accent-800` | `#92400E` | Hover state of primary button                      |
+| `--accent-900` | `#78350F` | Pressed state of primary button                    |
+
+**Contrast rule.** `--accent-600` reaches only about 3:1 against white or
+`--surface-base`, so it fails WCAG AA for text. Body-size accent text, and any
+filled accent surface that carries a light label, uses `--accent-700` or darker.
+`--accent-600` and lighter are for non-text marks (borders, dots, icons, bars)
+and for accent on dark surfaces.
 
 The other Tailwind amber steps exist in `tokens.css` and have these documented roles:
 
@@ -76,8 +84,7 @@ The other Tailwind amber steps exist in `tokens.css` and have these documented r
   needs a border one step warmer than `--border-default`.
 - `--accent-400` — currently unused. Exposed as a Tailwind color so existing
   utilities (`bg-accent-400` etc.) work if needed; no current component role.
-- `--accent-800` / `--accent-900` / `--accent-950` — unused. Reserved for a
-  future dark-mode pass (where accent-600 may need a darker pressed step).
+- `--accent-950` — unused. Reserved for a future dark-mode pass.
 
 Don't reach for any unused step without adding its role to this list in the
 same commit.
@@ -307,9 +314,9 @@ use these exact tokens.
 
 | State    | primary                                          | secondary                                | ghost                                       |
 | -------- | ------------------------------------------------ | ---------------------------------------- | ------------------------------------------- |
-| rest     | bg `--accent-600`, text `white`                  | border `--ink-700`, text `--ink-700`     | text `--text-default`                       |
-| hover    | bg `--accent-500`, `shadow-glow`                 | bg `--ink-700`, text `white`             | bg `--ink-100`                              |
-| active   | bg `--accent-700`                                | bg `--ink-800`                           | bg `--ink-200`                              |
+| rest     | bg `--accent-700`, text `white`                  | border `--ink-700`, text `--ink-700`     | text `--text-default`                       |
+| hover    | bg `--accent-800`, `shadow-glow`                 | bg `--ink-700`, text `white`             | bg `--ink-100`                              |
+| active   | bg `--accent-900`                                | bg `--ink-800`                           | bg `--ink-200`                              |
 | focus    | `+ focus ring`                                   | same                                     | same                                        |
 | disabled | bg `--ink-200`, text `--ink-400`, no shadow      | border `--ink-200`, text `--ink-400`     | text `--ink-400`                            |
 

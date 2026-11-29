@@ -165,7 +165,7 @@ export default function OkrEntryForm({
                 aria-pressed={tag.kind === kind}
                 className={`px-3 py-2 text-caption font-semibold capitalize transition-colors ${
                   tag.kind === kind
-                    ? "bg-accent-600 text-white"
+                    ? "bg-accent-700 text-white"
                     : "bg-surface-base text-muted hover:text-accent-700"
                 }`}
               >

@@ -38,9 +38,9 @@ a.series-chip:hover {
   border-color: var(--accent-300);
 }
 .series-chip.is-current {
-  background: var(--accent-600);
+  background: var(--accent-700);
   color: var(--text-on-inverse);
-  border-color: var(--accent-600);
+  border-color: var(--accent-700);
   cursor: default;
 }
 

@@ -47,13 +47,13 @@ import { information, siteConfig } from "~/data/site";
 
         <ScrollReveal delay={540} class="mt-16 flex items-center gap-5 text-on-inverse-muted">
           <span class="text-caption">Find me at</span>
-          <a href={information.socialAddress.github} aria-label="GitHub" class="icon-morph hover:text-accent-500">
+          <a href={information.socialAddress.github} aria-label="GitHub" class="icon-morph hover:text-accent-600">
             <Icon icon="ri:github-fill" width="22" height="22" client:load />
           </a>
-          <a href={information.socialAddress.linkedin} aria-label="LinkedIn" class="icon-morph hover:text-accent-500">
+          <a href={information.socialAddress.linkedin} aria-label="LinkedIn" class="icon-morph hover:text-accent-600">
             <Icon icon="ri:linkedin-fill" width="22" height="22" client:load />
           </a>
-          <a href={information.socialAddress.twitter} aria-label="Twitter" class="icon-morph hover:text-accent-500">
+          <a href={information.socialAddress.twitter} aria-label="Twitter" class="icon-morph hover:text-accent-600">
             <Icon icon="ri:twitter-x-fill" width="22" height="22" client:load />
           </a>
         </ScrollReveal>
@@ -101,7 +101,7 @@ import { information, siteConfig } from "~/data/site";
   }
   .hp-badge--b {
     bottom: 8%; right: -16px;
-    background: var(--accent-600); color: white;
+    background: var(--accent-700); color: white;
     animation: badge-float-b 7s var(--ease-in-out-cubic) infinite alternate;
   }
   .hp-portrait {

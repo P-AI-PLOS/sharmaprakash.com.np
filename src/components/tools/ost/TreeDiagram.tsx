@@ -84,7 +84,7 @@ function DiagramNode({ nodeDatum, mirrored }: CustomNodeElementProps & { mirrore
         className={`relative flex min-h-[84px] h-auto items-start gap-2 rounded-lg border p-3 text-caption leading-snug shadow-sm ${style.card}`}
       >
         {isTarget && (
-          <span className="absolute -right-2 -top-2 flex items-center gap-1 rounded-full border border-accent-600 bg-accent-600 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-white shadow-sm">
+          <span className="absolute -right-2 -top-2 flex items-center gap-1 rounded-full border border-accent-700 bg-accent-700 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-white shadow-sm">
             <Target size={9} strokeWidth={3} aria-hidden="true" />
             Target
           </span>

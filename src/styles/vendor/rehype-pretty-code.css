@@ -76,8 +76,8 @@
 }
 .prose-post .code-copy.is-copied {
   color: var(--ink-50);
-  border-color: var(--accent-600);
-  background: var(--accent-600);
+  border-color: var(--accent-700);
+  background: var(--accent-700);
 }
 
 .prose-post pre {
