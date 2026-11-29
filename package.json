@@ -43,7 +43,7 @@
     "recharts": "^3.11.2",
     "rehype-github-alerts": "^4.2.0",
     "rehype-pretty-code": "^0.14.6",
-    "satori": "^0.26.0",
+    "satori": "^0.63.2",
     "sharp": "^0.35.5",
     "shiki": "^4.6.0",
     "swiper": "^14.5.0"
