@@ -11,7 +11,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Ghost, HelpCircle, Maximize2, Plus, Swords, Trash2, TreePine, X } from "lucide-react";
 import { ExerciseShell, ChoiceButton } from "~/components/course/exercises/exercise-ui";
-import MetricHelpModal from "./MetricHelpModal";
+import MetricTreeHelpModal from "./MetricTreeHelpModal";
 import MetricTreeDiagram, { type TreeDirection } from "./MetricTreeDiagram";
 import MetricTreeSwitcher from "./MetricTreeSwitcher";
 import MetricTreeDashboard from "./MetricTreeDashboard";
@@ -357,7 +357,7 @@ export default function MetricTreeBuilder({
     />
   );
 
-  const helpModal = <MetricHelpModal show={showHelp} onClose={() => setShowHelp(false)} />;
+  const helpModal = <MetricTreeHelpModal show={showHelp} onClose={() => setShowHelp(false)} />;
 
   if (fullscreen) {
     return (

@@ -17,7 +17,14 @@ interface MetricTreeDiagramProps {
   heightClassName?: string;
 }
 
-const toRawData = (node: MetricNode): RawNodeDatum => ({
+const NODE_SPACING = 220;
+const MIN_ZOOM = 0.4;
+
+// Widest level of the tree ≈ its leaf count (each leaf occupies one slot).
+const countBreadth = (node: MetricNode): number =>
+  node.children.length === 0 ? 1 : node.children.reduce((sum, c) => sum + countBreadth(c), 0);
+
+const toRawData =(node: MetricNode): RawNodeDatum => ({
   name: node.text,
   attributes: {
     isLeaf: node.children.length === 0,
@@ -99,6 +106,14 @@ export default function MetricTreeDiagram({ root, direction, heightClassName }: 
 
   const data = toRawData(root);
 
+  // Auto-fit: in a narrow container (e.g. a post column) shrink the initial
+  // zoom so the tree's breadth fits the width. Never enlarges past 1 or below
+  // the scale extent; users can still pan/zoom afterwards.
+  const breadth = countBreadth(root);
+  const treeSpan = breadth * NODE_SPACING * 1.2;
+  const available = orientation === "vertical" ? dimensions.width : dimensions.height;
+  const zoom = available > 0 ? Math.min(1, Math.max(MIN_ZOOM, available / treeSpan)) : 1;
+
   return (
     <div
       ref={containerRef}
@@ -112,13 +127,14 @@ export default function MetricTreeDiagram({ root, direction, heightClassName }: 
           data={data}
           orientation={orientation}
           translate={translate}
-          nodeSize={{ x: 220, y: 130 }}
+          zoom={zoom}
+          nodeSize={{ x: NODE_SPACING, y: 130 }}
           separation={{ siblings: 1.2, nonSiblings: 1.5 }}
           pathFunc="step"
           collapsible={false}
           zoomable
           draggable
-          scaleExtent={{ min: 0.4, max: 1.5 }}
+          scaleExtent={{ min: MIN_ZOOM, max: 1.5 }}
           renderCustomNodeElement={(props) => <DiagramNode {...props} mirrored={mirrored} />}
         />
       )}
