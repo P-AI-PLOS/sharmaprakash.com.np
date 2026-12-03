@@ -4,16 +4,16 @@ date: "2026-12-03T22:00:00+05:45"
 directory: devops
 category: ["DevOps"]
 categories: ["technical"]
-excerpt: "After this week's NSA advisory, my terminal already negotiates post-quantum SSH with my servers. My Kamal deploys don't. Here's the four-step chain that has to land first, and where each step stands."
+excerpt: "After this week's NSA advisory: an ordinary ssh session already negotiates post-quantum key exchange. A Kamal deploy to the same server doesn't. Here's the four-step chain that has to land first, and where each step stands."
 tags: ["security", "post-quantum", "SSH", "Kamal", "Ruby", "net-ssh", "ML-KEM"]
 draft: true
 ---
 
 On 2 December, three US agencies published a [joint statement](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities) saying AI companies had disclosed "discoveries that impact the security of some cryptography currently in use." By the evening, people were asking whether Ed25519, the key type most of us switched to precisely because it was the safe modern choice, was still safe.
 
-I run two customer-facing servers that Kamal deploys to, so I went and checked what my own setup actually negotiates. The answer was split. My terminal talks to those servers over post-quantum key exchange already. My deploys don't, and can't yet, because of a chain of four Ruby dependencies.
+Looking at what a typical Kamal setup actually negotiates gives a split answer. An interactive `ssh` session to a current Linux server is already protected by post-quantum key exchange. The Kamal deploy to the same server isn't, and can't be yet, because of a chain of four Ruby dependencies.
 
-This post is the reading I did, what I changed, and a tracker for that chain. I'll update the tracker as each step lands.
+This post covers what was published, what it does and doesn't say, and a tracker for that chain. I'll update the tracker as each step lands.
 
 > [!NOTE]
 > This is a living post. Last checked: **3 December 2026**. The status table in [the tracker](#the-tracker) is the part that changes.
@@ -54,29 +54,29 @@ Both run a post-quantum algorithm and X25519 together and combine the results, s
 
 Signatures are a different story. OpenSSH has one post-quantum key type, `ssh-mldsa44-ed25519@openssh.com`, a hybrid of ML-DSA-44 and Ed25519. Valsorda recommends moving to OpenSSH 10.6 and rotating to it. The catch is that both ends need an OpenSSH new enough to understand it, and Debian 13 ships 10.0 (10.3 in `trixie-backports`).
 
-## What my own setup negotiates
+## What a typical setup negotiates
 
-My Mac runs OpenSSH 10.5, and my production server runs Debian 13's 10.0. Connecting from my terminal, `ssh -vv` shows:
+Take a recent macOS or Linux client (OpenSSH 10.x) connecting to a stock Debian 13 server (OpenSSH 10.0). `ssh -vv` shows:
 
 ```text
 debug1: kex: algorithm: mlkem768x25519-sha256
 debug1: kex: host key algorithm: ssh-ed25519
 ```
 
-So my sessions are already post-quantum for key exchange, with no configuration from me, because both ends are new enough. The host key is still plain Ed25519.
+The session is already post-quantum for key exchange, with no configuration, because both ends are new enough. The host key is still plain Ed25519.
 
-Kamal is different. It doesn't run your `ssh` binary; it connects through Ruby's [net-ssh](https://github.com/net-ssh/net-ssh) library, and net-ssh has no post-quantum key exchange in any released version. A Kamal deploy to the same server negotiates classical curve25519. That's the last classical hop in my setup: everything I type is protected, and the tool that pushes code to production isn't.
+Kamal is different. It doesn't run your `ssh` binary; it connects through Ruby's [net-ssh](https://github.com/net-ssh/net-ssh) library, and net-ssh has no post-quantum key exchange in any released version. A Kamal deploy to the same server negotiates classical curve25519. That's the last classical hop: every command you type is protected, and the tool that pushes code to production isn't.
 
-## What I changed on the server
+## Hardening a Kamal host without locking Kamal out
 
-I manage my homelab with a Python tool called foundry that I'm also bringing my production hosts under. For this server it now:
+The server side can still be tightened today:
 
-- installs Debian's newest packaged OpenSSH from `trixie-backports`;
-- offers the post-quantum exchanges first, then curve25519 and the NIST curves, because Kamal's net-ssh can't connect without them;
-- turns off password and root logins;
-- offers only the Ed25519 host key, dropping RSA and ECDSA.
+- install the newest packaged OpenSSH (on Debian 13, `trixie-backports` carries 10.3);
+- list the post-quantum exchanges first in `KexAlgorithms`, then curve25519, and the NIST curves too if your Kamal clients lack the `x25519` gem, since net-ssh needs one of them;
+- keep logins key-only, with root login off;
+- offer only the Ed25519 host key, dropping RSA and ECDSA.
 
-The ordering matters. A server that offers *only* post-quantum exchanges would lock Kamal out. Putting them first means every client that can use them does, and Kamal still connects. When Kamal can speak ML-KEM, the classical entries come off the list.
+The ordering matters. A server that offers *only* post-quantum exchanges locks Kamal out. Putting them first means every client that can use them does, and Kamal still connects. Once Kamal can speak ML-KEM, the classical entries can come off the list.
 
 ## The tracker
 
