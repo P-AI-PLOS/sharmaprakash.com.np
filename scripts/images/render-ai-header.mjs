@@ -197,6 +197,22 @@ const HEADERS = {
     glyph: "terminal",
     diagram: "policy-stack",
   },
+  "2026-12-03-the-last-classical-hop": {
+    chip: "SECURITY · POST-QUANTUM",
+    chipWidth: 330,
+    headline: ["The Last", "Classical Hop"],
+    headlineSize: 58,
+    subline: [
+      "Your ssh session already speaks ML-KEM.",
+      "Your Kamal deploy doesn't, yet.",
+    ],
+    sublineSize: 25,
+    pill: "mlkem768x25519-sha256",
+    pillWidth: 470,
+    pillTextSize: 22,
+    glyph: "terminal",
+    diagram: "classical-hop",
+  },
 };
 
 const diagrams = {
@@ -215,6 +231,7 @@ const diagrams = {
   "parallel-workspaces": parallelWorkspaces,
   "codex-session-sharing": codexSessionSharing,
   "policy-stack": policyStack,
+  "classical-hop": classicalHop,
   none: () => "",
 };
 
@@ -640,6 +657,32 @@ function policyStack() {
     <text x="1060" y="387" fill="${palette.ink50}" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" letter-spacing="0.4">/opt/claude/shared</text>
 
     ${users.map((user, i) => userCard(xs[i], 483, user)).join("\n")}
+  </g>`;
+}
+
+/** Two clients, one server: ssh negotiates ML-KEM, Kamal's net-ssh stays classical. */
+function classicalHop() {
+  const label = (x, y, text, fill, size = 18) =>
+    `<text x="${x}" y="${y}" fill="${fill}" font-family="Arial, Helvetica, sans-serif" font-size="${size}" font-weight="700" letter-spacing="0.3">${escapeXml(text)}</text>`;
+
+  return `
+  <g>
+    <path d="M1250 222 C1340 222 1360 330 1430 330" fill="none" stroke="${palette.amber500}" stroke-width="6" stroke-linecap="round"/>
+    <path d="M1250 498 C1340 498 1360 390 1430 390" fill="none" stroke="${palette.ink300}" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 10"/>
+
+    ${workspaceCard(990, 164, "ssh · OpenSSH 10")}
+    ${workspaceCard(990, 440, "kamal · net-ssh")}
+
+    <rect x="1430" y="270" width="190" height="180" rx="24" fill="${palette.navy}" stroke="${palette.ink500}" stroke-width="2" filter="url(#mini-shadow)"/>
+    <rect x="1460" y="300" width="96" height="8" rx="4" fill="${palette.amber500}"/>
+    <rect x="1460" y="324" width="130" height="7" rx="3.5" fill="${palette.ink300}"/>
+    <rect x="1460" y="346" width="80" height="7" rx="3.5" fill="${palette.ink400}"/>
+    ${label(1460, 420, "server", palette.ink50, 22)}
+
+    <rect x="1262" y="168" width="150" height="34" rx="17" fill="${palette.amber100}" stroke="${palette.amber500}" stroke-width="2"/>
+    ${label(1281, 191, "ML-KEM", palette.amber700)}
+    <rect x="1262" y="518" width="150" height="34" rx="17" fill="${palette.surface}" stroke="${palette.ink300}" stroke-width="2"/>
+    ${label(1278, 541, "x25519", palette.ink500)}
   </g>`;
 }
 

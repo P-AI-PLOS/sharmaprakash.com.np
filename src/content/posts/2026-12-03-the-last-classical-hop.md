@@ -6,7 +6,10 @@ category: ["DevOps"]
 categories: ["technical"]
 excerpt: "After this week's NSA advisory: an ordinary ssh session already negotiates post-quantum key exchange. A Kamal deploy to the same server doesn't. Here's the four-step chain that has to land first, and where each step stands."
 tags: ["security", "post-quantum", "SSH", "Kamal", "Ruby", "net-ssh", "ML-KEM"]
-draft: true
+cover: "/images/blog/ai/the-last-classical-hop.png"
+thumb: "/images/blog/ai/the-last-classical-hop.png"
+use_featured_image: true
+draft: false
 ---
 
 On 2 December, three US agencies published a [joint statement](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities) saying AI companies had disclosed "discoveries that impact the security of some cryptography currently in use." By the evening, people were asking whether Ed25519, the key type most of us switched to precisely because it was the safe modern choice, was still safe.
