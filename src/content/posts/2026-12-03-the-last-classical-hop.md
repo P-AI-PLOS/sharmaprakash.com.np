@@ -4,7 +4,7 @@ date: "2026-12-03T22:00:00+05:45"
 directory: devops
 category: ["DevOps"]
 categories: ["technical"]
-excerpt: "After this week's NSA advisory: an ordinary ssh session already negotiates post-quantum key exchange. A Kamal deploy to the same server doesn't. Here's the four-step chain that has to land first, and where each step stands."
+excerpt: "Type ssh from an OpenSSH 10 client and the session is already post-quantum. Run kamal deploy against the same server and it falls back to classical x25519. Four upstream Ruby steps stand between the two; here's where each one is."
 tags: ["security", "post-quantum", "SSH", "Kamal", "Ruby", "net-ssh", "ML-KEM"]
 cover: "/images/blog/ai/the-last-classical-hop.png"
 thumb: "/images/blog/ai/the-last-classical-hop.png"
