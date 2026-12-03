@@ -14,7 +14,7 @@ draft: false
 
 On 2 December, three US agencies published a [joint statement](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities) saying AI companies had disclosed "discoveries that impact the security of some cryptography currently in use." By the evening, people were asking whether Ed25519, the key type most of us switched to precisely because it was the safe modern choice, was still safe.
 
-Looking at what a typical Kamal setup actually negotiates gives a split answer. An interactive `ssh` session to a current Linux server is already protected by post-quantum key exchange. The Kamal deploy to the same server isn't, and can't be yet, because of a chain of four Ruby dependencies.
+Looking at what a typical Kamal setup actually negotiates gives a split answer. An interactive `ssh` session from an OpenSSH 10.5 client to a stock Debian 13 server running OpenSSH 10.0 is already protected by post-quantum key exchange. The Kamal deploy to the same server isn't, and can't be yet, because of a chain of four Ruby dependencies.
 
 This post covers what was published, what it does and doesn't say, and a tracker for that chain. I'll update the tracker as each step lands.
 
@@ -59,14 +59,14 @@ Signatures are a different story. OpenSSH has one post-quantum key type, `ssh-ml
 
 ## What a typical setup negotiates
 
-Take a recent macOS or Linux client (OpenSSH 10.x) connecting to a stock Debian 13 server (OpenSSH 10.0). `ssh -vv` shows:
+Take an OpenSSH 10.5 client (current macOS ships it) connecting to a stock Debian 13 server running OpenSSH 10.0 (`10.0p1-7+deb13u4`). `ssh -vv` shows:
 
 ```text
 debug1: kex: algorithm: mlkem768x25519-sha256
 debug1: kex: host key algorithm: ssh-ed25519
 ```
 
-The session is already post-quantum for key exchange, with no configuration, because both ends are new enough. The host key is still plain Ed25519.
+The session is already post-quantum for key exchange, with no configuration: `mlkem768x25519-sha256` has been the default since OpenSSH 10.0, so any pair of 10.0-or-newer ends picks it. The host key is still plain Ed25519.
 
 Kamal is different. It doesn't run your `ssh` binary; it connects through Ruby's [net-ssh](https://github.com/net-ssh/net-ssh) library, and net-ssh has no post-quantum key exchange in any released version. A Kamal deploy to the same server negotiates classical curve25519. That's the last classical hop: every command you type is protected, and the tool that pushes code to production isn't.
 
