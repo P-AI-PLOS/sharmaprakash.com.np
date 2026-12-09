@@ -29,7 +29,7 @@
   <rect x="28" y="518" width="367.5" height="26" rx="13" fill="#F59E0B"/>
   <text x="405.5" y="539" font-size="22" font-weight="700" fill="#1E293B">29.52</text>
   <text x="28" y="570" font-size="19" fill="#B45309" font-weight="700">14.70 + 14.82 · +0.2%</text>
-  <text x="28" y="642" font-size="18" fill="#475569">One-prompt diagnostic run (the story prompt, 512</text>
-  <text x="28" y="666" font-size="18" fill="#475569">tokens), llama.cpp b13098, 2-token guesses. Two</text>
-  <text x="28" y="690" font-size="18" fill="#475569">at once: both streams added.</text>
+  <text x="28" y="642" font-size="18" fill="#475569">One-prompt diagnostic run (the story prompt,</text>
+  <text x="28" y="666" font-size="18" fill="#475569">512 tokens), llama.cpp b13098, 2-token guesses.</text>
+  <text x="28" y="690" font-size="18" fill="#475569">Two at once: both streams added.</text>
 </svg>

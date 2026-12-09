@@ -470,7 +470,10 @@ export const mobileOut = (out) => out.replace(/\.svg$/, ".mobile.svg");
 export function wrap(text, size, maxW) {
   const lines = [];
   let line = "";
-  for (const word of String(text).split(/\s+/).filter(Boolean)) {
+  // Keep a number with its unit ("29.8 GiB") on one line: a no-break space
+  // joins them, and only ordinary whitespace splits words.
+  const glued = String(text).replace(/(\d) (GiB|GB|MiB|MB|tok\/s|tokens|ms|s)\b/g, "$1\u00a0$2");
+  for (const word of glued.split(/[ \t\r\n]+/).filter(Boolean)) {
     const next = line ? `${line} ${word}` : word;
     if (line && textWidth(next, size) > maxW) {
       lines.push(line);

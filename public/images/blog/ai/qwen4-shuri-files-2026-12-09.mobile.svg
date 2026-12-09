@@ -26,9 +26,9 @@
   <rect x="28" y="565" width="484" height="85" rx="16" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
   <text x="50" y="603" font-size="23" font-weight="700" fill="#1E293B">System RAM, for the CPU</text>
   <text x="50" y="633" font-size="19" fill="#334155">-ot per_layer_token_embd=CPU</text>
-  <text x="28" y="688" font-size="19" fill="#334155">Both places are Shuri's 64 GB of DDR5: the</text>
+  <text x="28" y="688" font-size="19" fill="#334155">Both places are Shuri's 64 GB of DDR5: the</text>
   <text x="28" y="713" font-size="19" fill="#334155">780M has no memory of its own.</text>
   <text x="28" y="753" font-size="18" fill="#475569">Unsloth UD-Q4_K_XL GGUF. llama-bench reports the</text>
-  <text x="28" y="777" font-size="18" fill="#475569">pair as 33.74 GiB; Inkling 2 Mini's single file</text>
-  <text x="28" y="801" font-size="18" fill="#475569">was 16.41 GiB.</text>
+  <text x="28" y="777" font-size="18" fill="#475569">pair as 33.74 GiB; Inkling 2 Mini's single file</text>
+  <text x="28" y="801" font-size="18" fill="#475569">was 16.41 GiB.</text>
 </svg>
