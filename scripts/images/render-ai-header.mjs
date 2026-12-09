@@ -109,7 +109,7 @@ const HEADERS = {
     chip: "MODEL BENCHMARKS · 2", chipWidth: 320,
     headline: ["A Bigger File,", "Faster Again"], headlineSize: 57,
     subline: ["Qwen4-35B-A3B replaces Inkling", "on the same Radeon 780M."],
-    sublineSize: 25, pill: "Shuri · 64 GB DDR5 · Radeon 780M", pillWidth: 760,
+    sublineSize: 25, pill: "",
     diagram: "shuri-qwen4-decode",
   },
   "2026-09-05-what-happens-when-you-send-an-ai-prompt": {
@@ -552,10 +552,10 @@ function shuriQwen4Decode() {
     { label: "Qwen4-35B-A3B · llama-bench", rate: 18.95, color: palette.amber300 },
     { label: "Inkling 2 Mini · llama-bench", rate: 13.48, color: palette.ink400 },
     { label: "Qwen3.8-27B · llama-bench", rate: 4.14, color: palette.ink400 },
-  ], 30, { title: "Writing speed on Shuri · tok/s", rowGap: 92, top: 248 });
+  ], 30, { title: "Writing speed on Shuri · tok/s", rowGap: 112, top: 292, cardHeight: 590 });
 }
 
-function decodeBars(results, scale, { title = "Short-context generation · tok/s", rowGap = 115, top = 263 } = {}) {
+function decodeBars(results, scale, { title = "Short-context generation · tok/s", rowGap = 115, top = 263, cardHeight = 475 } = {}) {
   const rows = results.map(({ label, rate, color }, index) => {
     const y = top + index * rowGap;
     const width = rate / scale * 585;
@@ -564,7 +564,7 @@ function decodeBars(results, scale, { title = "Short-context generation · tok/s
       <rect x="986" y="${y + 20}" width="${width}" height="27" rx="13" fill="${color}"/>
       <text x="1660" y="${y + 45}" text-anchor="end" font-family="Arial" font-size="32" font-weight="700" fill="${palette.navy}">${rate.toFixed(2)}</text>`;
   }).join("");
-  return `<rect x="928" y="137" width="795" height="475" rx="30" fill="${palette.surface}" stroke="${palette.ink200}" stroke-width="2" filter="url(#mini-shadow)"/>
+  return `<rect x="928" y="137" width="795" height="${cardHeight}" rx="30" fill="${palette.surface}" stroke="${palette.ink200}" stroke-width="2" filter="url(#mini-shadow)"/>
     <text x="986" y="205" font-family="Arial" font-size="31" font-weight="700" fill="${palette.navy}">${escapeXml(title)}</text>
     ${rows}`;
 }
