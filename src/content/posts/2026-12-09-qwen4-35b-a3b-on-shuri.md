@@ -138,7 +138,7 @@ Inkling left room for other models. Qwen4-35B-A3B doesn't. With two request slot
 
 [![Shuri's memory with Qwen4-35B-A3B running. GPU-addressable memory (GTT), capped at 29.8 GiB: the service uses 26.8 GiB for weights, KV caches and MTP, leaving 3.0 GiB free. System RAM, 64 GB of DDR5: the GPU-mapped 26.8 GiB (28.8 GB), 11.7 GB for the n-gram table and CPU buffers, about 14 GB for the CI virtual machine and about 8 GB of headroom.](/images/blog/ai/qwen4-shuri-memory-2026-12-09.svg)](/images/blog/ai/qwen4-shuri-memory-2026-12-09.svg)
 
-So Qwen4-35B-A3B is the only model Shuri runs now. Bonsai 2 and Inkling 2 Mini are switched off, and Ollama's larger models can't load beside it. Their files are still on disk for a rollback. Two requests at once each get about 18 tok/s. A third request waits in line.
+So Qwen4-35B-A3B is the only model Shuri runs now. Bonsai 2 and Inkling 2 Mini are switched off, and Ollama's larger models can't load beside it. Their files are still on disk for a rollback. Two requests at once each get about 18 tok/s. A third waits in line: with three sent together, two started within a second, and the third started at 21.6 seconds, just after the first two finished.
 
 ## What a dedicated GPU would do
 
@@ -165,4 +165,6 @@ Qwen4-35B-A3B starts with Shuri on the port Bonsai 2 used. Open WebUI, my LiteLL
 
 The real workload is my Pi coding agents. Since the switch, the factory's coding runs have made about 1,770 requests through the gateway and roughly 4,000 tool calls on Qwen4-35B-A3B, and they shipped nine pull requests. Their only failures were network outages, timeouts and Shuri restarting. In about 4,900 tool calls, no reasoning text or raw tool-call markup leaked into an answer. One quirk: the chat template accepts only the low, high and xhigh reasoning levels, so Pi's "medium" setting got an error. My Hermes agents finished a clean tool-using turn on it when I pointed one at Shuri, but day to day they still run on Claude, with a hosted Qwen as the fallback.
 
-I haven't tested vision, because I didn't download the projector files, and I haven't tested long-context quality at 131,072 tokens per slot. The stopwatch says this is the fastest model Shuri has run, and after a day of tuning, a single answer now arrives at about 27 tok/s. Whether it's the best one needs a test the stopwatch can't run.
+Long context holds up, at least for finding things. I hid random codes in text from *Moby-Dick* at 10%, 50% and 90% of the way through prompts of 32,000, 64,000 and 116,500 tokens, and asked for each one back. It got all nine, plus a tenth question that needed two codes from opposite ends of a 64,000-token prompt. That's one try per question and a lookup, not reasoning over the whole text. It's also slow: reading a 116,500-token prompt took about ten and a half minutes, at roughly 183 tok/s. A full 131,072-token slot couldn't fit the prompt plus an answer, so I stopped just short of it.
+
+I haven't tested vision yet; the projector file is downloaded for the next round. The stopwatch says this is the fastest model Shuri has run, and after a day of tuning, a single answer now arrives at about 27 tok/s. Whether it's the best one needs a test the stopwatch can't run.
