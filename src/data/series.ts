@@ -67,7 +67,7 @@ export const seriesRegistry: Record<string, SeriesMeta> = {
   "local-ai-toolkit": {
     title: "Local AI Toolkit: Runtimes, GPU Backends, and Model Files",
     description:
-      "Three practical primers on choosing llama.cpp, vLLM, or LM Studio; understanding CUDA, ROCm, Vulkan, and Metal; and reading GGUF, quantization, dense-model, and MoE labels. A companion to the standalone model-architecture guide and Running AI Yourself.",
+      "Three practical primers on choosing llama.cpp, vLLM, or LM Studio; understanding CUDA, ROCm, Vulkan, and Metal; and reading GGUF, quantization, dense-model, and MoE labels, followed by measured runs: Inkling 2 Mini, Qwen3.8-27B and Qwen4-35B-A3B on a Radeon 780M mini PC, and a shared DGX Spark endpoint. A companion to the standalone model-architecture guide and Running AI Yourself.",
     cover: "/images/blog/series/local-ai-toolkit.png",
   },
   "running-ai-yourself": {

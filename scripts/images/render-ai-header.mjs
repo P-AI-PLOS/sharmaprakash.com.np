@@ -101,9 +101,16 @@ const HEADERS = {
   "2026-11-23-inkling-2-mini-vs-qwen-on-shuri": {
     chip: "LOCAL AI TOOLKIT · 4", chipWidth: 300,
     headline: ["The Bigger File", "Answered Faster"], headlineSize: 57,
-    subline: ["Inkling 2 Mini and Qwen 27B", "on a Radeon 780M."],
+    subline: ["Inkling 2 Mini and Qwen3.8-27B", "on a Radeon 780M."],
     sublineSize: 25, pill: "Shuri · 64 GB DDR5 · Radeon 780M", pillWidth: 760,
     diagram: "shuri-decode",
+  },
+  "2026-12-09-qwen4-35b-a3b-on-shuri": {
+    chip: "LOCAL AI TOOLKIT · 6", chipWidth: 300,
+    headline: ["A Bigger File,", "Faster Again"], headlineSize: 57,
+    subline: ["Qwen4-35B-A3B replaces Inkling", "on the same Radeon 780M."],
+    sublineSize: 25, pill: "Shuri · 64 GB DDR5 · Radeon 780M", pillWidth: 760,
+    diagram: "shuri-qwen4-decode",
   },
   "2026-09-05-what-happens-when-you-send-an-ai-prompt": {
     chip: "RUNNING AI · PART 1", chipWidth: 280,
@@ -221,6 +228,7 @@ const diagrams = {
   "gpu-backend-options": gpuBackendOptions,
   "model-artifact-labels": modelArtifactLabels,
   "shuri-decode": shuriDecode,
+  "shuri-qwen4-decode": shuriQwen4Decode,
   "harness-loop": harnessLoop,
   "inference-flow": inferenceFlow,
   "memory-budget": memoryBudget,
@@ -531,14 +539,25 @@ function modelArtifactLabels() {
 }
 
 function shuriDecode() {
-  const results = [
+  return decodeBars([
     { label: "Inkling · llama.cpp", rate: 13.48, color: palette.amber500 },
     { label: "Inkling · Strata", rate: 8.9, color: palette.ink400 },
-    { label: "Qwen · llama.cpp", rate: 4.14, color: palette.ink400 },
-  ];
+    { label: "Qwen3.8-27B · llama.cpp", rate: 4.14, color: palette.ink400 },
+  ], 15);
+}
+
+function shuriQwen4Decode() {
+  return decodeBars([
+    { label: "Qwen4-35B-A3B", rate: 18.95, color: palette.amber500 },
+    { label: "Inkling 2 Mini", rate: 13.48, color: palette.ink400 },
+    { label: "Qwen3.8-27B", rate: 4.14, color: palette.ink400 },
+  ], 22);
+}
+
+function decodeBars(results, scale) {
   const rows = results.map(({ label, rate, color }, index) => {
     const y = 263 + index * 115;
-    const width = rate / 15 * 585;
+    const width = rate / scale * 585;
     return `<text x="986" y="${y}" font-family="Arial" font-size="29" font-weight="700" fill="${palette.navy}">${escapeXml(label)}</text>
       <rect x="986" y="${y + 20}" width="585" height="27" rx="13" fill="${palette.ink100}"/>
       <rect x="986" y="${y + 20}" width="${width}" height="27" rx="13" fill="${color}"/>

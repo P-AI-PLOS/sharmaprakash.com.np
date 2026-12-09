@@ -14,7 +14,7 @@ seriesOrder: 5
 
 The distinction matters for a small team, and for agents sharing a service. A machine can produce more tokens in total while each reply arrives more slowly. It can also refuse the next request altogether. Mia's AI Lab's recipes contain the per-stream measurements and serving details needed to read beyond the headline rate.
 
-These are Mia's measurements, not a DGX Spark test from my homelab. My [Inkling 2 Mini versus Qwen run on Shuri](/ai/inkling-2-mini-vs-qwen-on-shuri/) is a separate, non-Spark experiment—not a hardware comparison with these results.
+These are Mia's measurements, not a DGX Spark test from my homelab. My [Inkling 2 Mini versus Qwen3.8-27B run on Shuri](/ai/inkling-2-mini-vs-qwen-on-shuri/) is a separate, non-Spark experiment—not a hardware comparison with these results.
 
 ## More output does not mean a faster reply
 
