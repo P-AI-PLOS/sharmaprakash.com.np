@@ -36,7 +36,7 @@ I ran the same llama-bench command as last time and added only that override. Wr
 | Inkling 2 Mini `IQ4_NL` | 160.49 tok/s | 13.48 tok/s | 11.35 tok/s |
 | Qwen3.8-27B `Q4_K_M` | 94.86 tok/s | 4.14 tok/s | — |
 
-Qwen4-35B-A3B reads a prompt more than twice as fast as Inkling did. Context matters less to it, too. After a 4,096-token prefix it loses 4% of its writing speed, where Inkling lost 16%. On install day a run after a 16,384-token prefix still wrote at 19.4 tok/s. Three layers in four use Gated DeltaNet, a linear-attention design with a fixed-size state; the fourth uses Qwen's sparse attention. That fits what I saw, but I haven't tested it on its own.
+Qwen4-35B-A3B reads a prompt more than twice as fast as Inkling did. Context matters less to it, too. After a 4,096-token prefix it loses 4% of its writing speed, where Inkling lost 16%. Further out it depends on the cache format. On install day, with llama-bench's default f16 cache, a run after a 16,384-token prefix still wrote at 19.4 tok/s. With the Q8_0 cache the service uses, writing dropped to 16.1 tok/s after 16,384 tokens and recovered to 17.0 after 32,768, probably because llama.cpp's sparse-attention path for a Q8_0 cache only switches on at about 32,000 cached tokens. Three layers in four use Gated DeltaNet, a linear-attention design with a fixed-size state; the fourth uses Qwen's sparse attention. That fits what I saw, but I haven't tested it on its own.
 
 ## The numbers, if you want to rerun it
 
