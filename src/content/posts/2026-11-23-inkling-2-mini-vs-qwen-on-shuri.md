@@ -6,8 +6,8 @@ category: ["AI"]
 categories: ["ai"]
 excerpt: "Two models took up about 16 GiB each. One wrote three times as fast. Then Strata made the faster model quicker at reading and slower at answering."
 tags: ["local AI", "homelab", "Inkling", "Qwen", "Qwen3.8-27B", "llama.cpp", "Strata", "Vulkan", "ROCm"]
-series: local-ai-toolkit
-seriesOrder: 4
+series: local-model-benchmarks
+seriesOrder: 1
 cover: "/images/blog/ai/inkling-2-mini-vs-qwen-on-shuri.png"
 thumb: "/images/blog/ai/inkling-2-mini-vs-qwen-on-shuri.png"
 use_featured_image: true

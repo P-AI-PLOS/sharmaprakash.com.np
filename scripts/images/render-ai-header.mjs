@@ -99,14 +99,14 @@ const HEADERS = {
     diagram: "model-artifact-labels",
   },
   "2026-11-23-inkling-2-mini-vs-qwen-on-shuri": {
-    chip: "LOCAL AI TOOLKIT · 4", chipWidth: 300,
+    chip: "MODEL BENCHMARKS · 1", chipWidth: 320,
     headline: ["The Bigger File", "Answered Faster"], headlineSize: 57,
     subline: ["Inkling 2 Mini and Qwen3.8-27B", "on a Radeon 780M."],
     sublineSize: 25, pill: "Shuri · 64 GB DDR5 · Radeon 780M", pillWidth: 760,
     diagram: "shuri-decode",
   },
   "2026-12-09-qwen4-35b-a3b-on-shuri": {
-    chip: "LOCAL AI TOOLKIT · 6", chipWidth: 300,
+    chip: "MODEL BENCHMARKS · 2", chipWidth: 320,
     headline: ["A Bigger File,", "Faster Again"], headlineSize: 57,
     subline: ["Qwen4-35B-A3B replaces Inkling", "on the same Radeon 780M."],
     sublineSize: 25, pill: "Shuri · 64 GB DDR5 · Radeon 780M", pillWidth: 760,

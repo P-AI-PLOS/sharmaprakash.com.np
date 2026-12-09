@@ -6,8 +6,8 @@ category: ["AI"]
 categories: ["ai"]
 excerpt: "Two weeks after Inkling 2 Mini won Shuri, a model twice its size took the slot. It writes about 40% faster, and its updated MTP layer adds more than a third again. The price is memory."
 tags: ["local AI", "homelab", "Qwen4-35B-A3B", "Inkling", "Qwen3.8-27B", "llama.cpp", "Vulkan", "MoE"]
-series: local-ai-toolkit
-seriesOrder: 6
+series: local-model-benchmarks
+seriesOrder: 2
 cover: "/images/blog/ai/qwen4-35b-a3b-on-shuri.png"
 thumb: "/images/blog/ai/qwen4-35b-a3b-on-shuri.png"
 use_featured_image: true

@@ -7,7 +7,7 @@ categories: ["ai"]
 tags: ["local AI", "DGX Spark", "inference", "concurrency", "Inkling", "GLM"]
 excerpt: "Mia's AI Lab publishes more than model recommendations for DGX Spark. Its per-stream results and request-slot behaviour show what matters when people share an endpoint."
 series: local-ai-toolkit
-seriesOrder: 5
+seriesOrder: 4
 ---
 
 [Mia's “Best models to run on your DGX Spark(s)” table](https://x.com/MiaAI_lab/status/2125975423964082600) is a useful starting point for choosing a model. For a shared endpoint, I would start with a different question: what happens when someone else sends a request while yours is still running?

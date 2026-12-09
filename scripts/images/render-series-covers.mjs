@@ -5,8 +5,9 @@ import React from "react";
 import satori from "satori";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const repoRoot = "/Users/prakash/workspaces/2023/personal/sharmaprakash-astro";
+const repoRoot = fileURLToPath(new URL("../..", import.meta.url));
 const outDir = join(repoRoot, "public", "images", "blog", "series");
 
 const SERIES = [
@@ -165,6 +166,19 @@ const SERIES = [
       { text: "model-Q4_K_M.gguf", color: "#fbbf24" },
       { text: "dense vs moe: active params", color: "#86efac" },
       { text: "pick the runtime, then the quant", color: "#f97316" },
+    ],
+  },
+  {
+    slug: "local-model-benchmarks",
+    label: "series / local ai",
+    title: "Local Model Benchmarks",
+    tagline: "Each new local model, one mini PC, the same stopwatch: does it replace the current one?",
+    lines: [
+      { text: "llama-bench -p 512 -n 128 -r 3", color: "#f8fafc" },
+      { text: "qwen3.8-27b    4.14 tok/s", color: "#94a3b8" },
+      { text: "inkling-2-mini 13.48 tok/s", color: "#38bdf8" },
+      { text: "qwen4-35b-a3b  18.95 tok/s", color: "#fbbf24" },
+      { text: "keep the faster one", color: "#86efac" },
     ],
   },
   {
