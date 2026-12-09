@@ -76,6 +76,16 @@ Those were single requests with greedy sampling. The service runs two slots and 
 
 The gain shrinks when two requests share the GPU, because both are already competing for its compute and drafting needs more. It's still a gain, and the extra 1.9 GiB still leaves about 2 GiB under the cap, so MTP is now on for Shuri's service with `--spec-type draft-mtp --spec-draft-n-max 2`.
 
+## How much model that buys
+
+Speed is only half of the question. The other half is how capable the local model is next to the ones I pay for. For that I use the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/qwen4-35b-a3b), which runs each model through the same set of reasoning, coding, agentic and knowledge tests and reports one score.
+
+[![Artificial Analysis Intelligence Index v5.0.2, read 9 December 2026: Claude Fable 5.2 Max 65, GPT-6.2 Astra Max 62, Gemini 4 Neon Xhigh 62, Claude Opus 5.5 Max 59, GPT-6.2 Sol Max 57, Claude Sonnet 5.5 Max 55, Claude Haiku 5.5 Max 37, Grok 4.7 Xhigh 35, Qwen4-35B-A3B Xhigh 25, Inkling 2 Mini 20.](/images/blog/ai/aa-intelligence-index-2026-12-09.svg)](/images/blog/ai/aa-intelligence-index-2026-12-09.svg)
+
+Qwen4-35B-A3B scores **25**, up from Inkling 2 Mini's 20. Artificial Analysis puts that well above the median of 11 for open-weights models between 4 and 40 billion parameters. The frontier models in my subscriptions score 55 to 65, more than twice as much, and even Claude Haiku 5.5 scores 37. So Shuri runs a capable model, and it still isn't close to what I'd hand a hard problem.
+
+These scores come from hosted endpoints; Qwen4-35B-A3B's was measured at its Xhigh reasoning effort. Shuri runs a 4-bit file with Qwen's default thinking settings, so its score could be lower. I haven't measured that.
+
 ## The price is memory
 
 Inkling left room for other models. Qwen4-35B-A3B doesn't. With two request slots, 131,072 tokens each, Q8_0 KV caches and MTP, the service uses about 27.5 GiB of GPU-addressable memory, out of a cap of 29.8 GiB. That cap is the kernel's default for GTT, the system memory the GPU can map: half of RAM. Another 11.7 GB of system RAM holds the n-gram table and CPU buffers. Shuri also runs a CI virtual machine of about 14 GB, which leaves about 8 GB of headroom.
