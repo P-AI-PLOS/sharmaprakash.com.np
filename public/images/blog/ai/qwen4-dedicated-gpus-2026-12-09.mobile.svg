@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 914" width="540" height="914" font-family="Inter, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Writing speed with MTP off: the 780M against discrete cards (tok/s)</title>
+  <desc id="d">RTX 3090: 122.3 (936 GB/s · CUDA); RTX 3090: 102.7 (936 GB/s · Vulkan); Arc Pro B70: 83.6 (608 GB/s · Vulkan); Arc Pro B70: 77.5 (608 GB/s · Strata); Radeon AI PRO R9700: 75.9 (640 GB/s · Vulkan); Radeon 780M (Shuri): 18.95 (~90 GB/s shared · Vulkan).</desc>
+  <rect x="1" y="1" width="538" height="912" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="28" y="50" font-size="27" font-weight="700" fill="#1E293B">Writing speed with MTP off: the</text>
+  <text x="28" y="84" font-size="27" font-weight="700" fill="#1E293B">780M against discrete cards</text>
+  <text x="28" y="118" font-size="27" font-weight="700" fill="#1E293B">(tok/s)</text>
+  <text x="28" y="160" font-size="21" fill="#1E293B">RTX 3090</text>
+  <rect x="28" y="172" width="398.4" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="28" y="172" width="348.0" height="26" rx="13" fill="#64748B"/>
+  <text x="386.0" y="193" font-size="22" font-weight="700" fill="#1E293B">122.3</text>
+  <text x="28" y="224" font-size="19" fill="#475569">936 GB/s · CUDA</text>
+  <text x="28" y="268" font-size="21" fill="#1E293B">RTX 3090</text>
+  <rect x="28" y="280" width="398.4" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="28" y="280" width="292.3" height="26" rx="13" fill="#64748B"/>
+  <text x="330.3" y="301" font-size="22" font-weight="700" fill="#1E293B">102.7</text>
+  <text x="28" y="332" font-size="19" fill="#475569">936 GB/s · Vulkan</text>
+  <text x="28" y="376" font-size="21" fill="#1E293B">Arc Pro B70</text>
+  <rect x="28" y="388" width="398.4" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="28" y="388" width="237.9" height="26" rx="13" fill="#64748B"/>
+  <text x="275.9" y="409" font-size="22" font-weight="700" fill="#1E293B">83.6</text>
+  <text x="28" y="440" font-size="19" fill="#475569">608 GB/s · Vulkan</text>
+  <text x="28" y="484" font-size="21" fill="#1E293B">Arc Pro B70</text>
+  <rect x="28" y="496" width="398.4" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="28" y="496" width="220.5" height="26" rx="13" fill="#64748B"/>
+  <text x="258.5" y="517" font-size="22" font-weight="700" fill="#1E293B">77.5</text>
+  <text x="28" y="548" font-size="19" fill="#475569">608 GB/s · Strata</text>
+  <text x="28" y="592" font-size="21" fill="#1E293B">Radeon AI PRO R9700</text>
+  <rect x="28" y="604" width="398.4" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="28" y="604" width="216.0" height="26" rx="13" fill="#64748B"/>
+  <text x="254.0" y="625" font-size="22" font-weight="700" fill="#1E293B">75.9</text>
+  <text x="28" y="656" font-size="19" fill="#475569">640 GB/s · Vulkan</text>
+  <text x="28" y="700" font-size="21" fill="#1E293B" font-weight="700">Radeon 780M (Shuri)</text>
+  <rect x="28" y="712" width="398.4" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="28" y="712" width="53.9" height="26" rx="13" fill="#F59E0B"/>
+  <text x="91.9" y="733" font-size="22" font-weight="700" fill="#1E293B">18.95</text>
+  <text x="28" y="764" font-size="19" fill="#B45309" font-weight="700">~90 GB/s shared · Vulkan</text>
+  <text x="28" y="836" font-size="18" fill="#475569">Other people's numbers, first week of December</text>
+  <text x="28" y="860" font-size="18" fill="#475569">2026, except the 780M. Builds and quantizations</text>
+  <text x="28" y="884" font-size="18" fill="#475569">differ: rough reference only.</text>
+</svg>

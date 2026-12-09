@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 720" width="540" height="720" font-family="Inter, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">MTP with one request and with two (tok/s)</title>
+  <desc id="d">One request, MTP off: 19.05 (GPU busy 95.8%); One request, MTP on: 23.14 (+21%, GPU busy 93.5%); Two requests at once, both streams together, MTP off: 29.45 (14.65 + 14.80, GPU busy 95.0%); Two requests at once, both streams together, MTP on: 29.52 (14.70 + 14.82 · +0.2%, GPU busy 95.5%).</desc>
+  <rect x="1" y="1" width="538" height="718" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="28" y="50" font-size="27" font-weight="700" fill="#1E293B">MTP with one request and with</text>
+  <text x="28" y="84" font-size="27" font-weight="700" fill="#1E293B">two (tok/s)</text>
+  <text x="28" y="128" font-size="20" font-weight="700" fill="#475569">One request</text>
+  <text x="28" y="166" font-size="21" fill="#1E293B">MTP off</text>
+  <text x="512" y="166" text-anchor="end" font-size="19" fill="#334155">GPU busy 95.8%</text>
+  <rect x="28" y="178" width="398.4" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="28" y="178" width="237.2" height="26" rx="13" fill="#64748B"/>
+  <text x="275.2" y="199" font-size="22" font-weight="700" fill="#1E293B">19.05</text>
+  <text x="28" y="242" font-size="21" fill="#1E293B" font-weight="700">MTP on</text>
+  <text x="512" y="242" text-anchor="end" font-size="19" fill="#334155">GPU busy 93.5%</text>
+  <rect x="28" y="254" width="398.4" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="28" y="254" width="288.1" height="26" rx="13" fill="#F59E0B"/>
+  <text x="326.1" y="275" font-size="22" font-weight="700" fill="#1E293B">23.14</text>
+  <text x="28" y="306" font-size="19" fill="#B45309" font-weight="700">+21%</text>
+  <text x="28" y="360" font-size="20" font-weight="700" fill="#475569">Two requests at once, both streams together</text>
+  <text x="28" y="398" font-size="21" fill="#1E293B">MTP off</text>
+  <text x="512" y="398" text-anchor="end" font-size="19" fill="#334155">GPU busy 95.0%</text>
+  <rect x="28" y="410" width="398.4" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="28" y="410" width="366.7" height="26" rx="13" fill="#64748B"/>
+  <text x="404.7" y="431" font-size="22" font-weight="700" fill="#1E293B">29.45</text>
+  <text x="28" y="462" font-size="19" fill="#475569">14.65 + 14.80</text>
+  <text x="28" y="506" font-size="21" fill="#1E293B" font-weight="700">MTP on</text>
+  <text x="512" y="506" text-anchor="end" font-size="19" fill="#334155">GPU busy 95.5%</text>
+  <rect x="28" y="518" width="398.4" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="28" y="518" width="367.5" height="26" rx="13" fill="#F59E0B"/>
+  <text x="405.5" y="539" font-size="22" font-weight="700" fill="#1E293B">29.52</text>
+  <text x="28" y="570" font-size="19" fill="#B45309" font-weight="700">14.70 + 14.82 · +0.2%</text>
+  <text x="28" y="642" font-size="18" fill="#475569">One-prompt diagnostic run (the story prompt, 512</text>
+  <text x="28" y="666" font-size="18" fill="#475569">tokens), llama.cpp b13098, 2-token guesses. Two</text>
+  <text x="28" y="690" font-size="18" fill="#475569">at once: both streams added.</text>
+</svg>

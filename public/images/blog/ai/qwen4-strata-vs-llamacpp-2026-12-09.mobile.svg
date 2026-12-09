@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 1222" width="540" height="1222" font-family="Inter, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Strata 0.2.29 against llama.cpp b13098, matched runs</title>
+  <desc id="d">Write 512-token answers (tok/s): Strata 25.8, llama.cpp (the service) 25.0; Read a ~512-token prompt (tok/s): Strata 379–380, llama.cpp (the service) 265–274; Read a ~4K-token prompt (tok/s): Strata 496–509, llama.cpp (the service) 320–328; Two at once, each stream (tok/s): Strata 15.2 (8K context), llama.cpp (the service) 18.04 (256K context); Guesses accepted: Strata 70.6%, llama.cpp (the service) 66.7%; GPU-mapped memory (GiB, lower is better): Strata 24.5 GiB, llama.cpp (the service) 28.2 GiB.</desc>
+  <rect x="1" y="1" width="538" height="1220" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="28" y="50" font-size="27" font-weight="700" fill="#1E293B">Strata 0.2.29 against llama.cpp</text>
+  <text x="28" y="84" font-size="27" font-weight="700" fill="#1E293B">b13098, matched runs</text>
+  <rect x="28" y="110" width="22" height="22" rx="6" fill="#1E293B"/>
+  <text x="60" y="128" font-size="20" fill="#1E293B">Strata</text>
+  <rect x="28" y="144" width="22" height="22" rx="6" fill="#F59E0B"/>
+  <text x="60" y="162" font-size="20" fill="#1E293B">llama.cpp (the service)</text>
+  <line x1="28" x2="512" y1="182" y2="182" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="28" y="214" font-size="21" font-weight="700" fill="#1E293B">Write 512-token answers</text>
+  <text x="28" y="240" font-size="18" fill="#475569">tok/s</text>
+  <rect x="28" y="254" width="415.2" height="28" rx="14" fill="#1E293B"/>
+  <text x="453.2" y="275" font-size="20" font-weight="700" fill="#1E293B">25.8</text>
+  <rect x="28" y="292" width="402.3" height="28" rx="14" fill="#F59E0B"/>
+  <text x="440.3" y="313" font-size="20" font-weight="700" fill="#1E293B">25.0</text>
+  <line x1="28" x2="512" y1="340" y2="340" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="28" y="372" font-size="21" font-weight="700" fill="#1E293B">Read a ~512-token prompt</text>
+  <text x="28" y="398" font-size="18" fill="#475569">tok/s</text>
+  <rect x="28" y="412" width="381.6" height="28" rx="14" fill="#1E293B"/>
+  <text x="419.6" y="433" font-size="20" font-weight="700" fill="#1E293B">379–380</text>
+  <rect x="28" y="450" width="275.2" height="28" rx="14" fill="#F59E0B"/>
+  <text x="313.2" y="471" font-size="20" font-weight="700" fill="#1E293B">265–274</text>
+  <line x1="28" x2="512" y1="498" y2="498" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="28" y="530" font-size="21" font-weight="700" fill="#1E293B">Read a ~4K-token prompt</text>
+  <text x="28" y="556" font-size="18" fill="#475569">tok/s</text>
+  <rect x="28" y="570" width="381.6" height="28" rx="14" fill="#1E293B"/>
+  <text x="419.6" y="591" font-size="20" font-weight="700" fill="#1E293B">496–509</text>
+  <rect x="28" y="608" width="245.9" height="28" rx="14" fill="#F59E0B"/>
+  <text x="283.9" y="629" font-size="20" font-weight="700" fill="#1E293B">320–328</text>
+  <line x1="28" x2="512" y1="656" y2="656" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="28" y="688" font-size="21" font-weight="700" fill="#1E293B">Two at once, each stream</text>
+  <text x="28" y="714" font-size="18" fill="#475569">tok/s</text>
+  <rect x="28" y="728" width="198.8" height="28" rx="14" fill="#1E293B"/>
+  <text x="236.8" y="749" font-size="20" font-weight="700" fill="#1E293B">15.2 (8K context)</text>
+  <rect x="28" y="766" width="236.0" height="28" rx="14" fill="#F59E0B"/>
+  <text x="274.0" y="787" font-size="20" font-weight="700" fill="#1E293B">18.04 (256K context)</text>
+  <line x1="28" x2="512" y1="814" y2="814" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="28" y="846" font-size="21" font-weight="700" fill="#1E293B">Guesses accepted</text>
+  <rect x="28" y="860" width="404.0" height="28" rx="14" fill="#1E293B"/>
+  <text x="442.0" y="881" font-size="20" font-weight="700" fill="#1E293B">70.6%</text>
+  <rect x="28" y="898" width="381.7" height="28" rx="14" fill="#F59E0B"/>
+  <text x="419.7" y="919" font-size="20" font-weight="700" fill="#1E293B">66.7%</text>
+  <line x1="28" x2="512" y1="946" y2="946" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="28" y="978" font-size="21" font-weight="700" fill="#1E293B">GPU-mapped memory</text>
+  <text x="28" y="1004" font-size="18" fill="#475569">GiB, lower is better</text>
+  <rect x="28" y="1018" width="321.8" height="28" rx="14" fill="#1E293B"/>
+  <text x="359.8" y="1039" font-size="20" font-weight="700" fill="#1E293B">24.5 GiB</text>
+  <rect x="28" y="1056" width="370.4" height="28" rx="14" fill="#F59E0B"/>
+  <text x="408.4" y="1077" font-size="20" font-weight="700" fill="#1E293B">28.2 GiB</text>
+  <text x="28" y="1144" font-size="18" fill="#475569">Temperature 1.0, thinking on, MTP with 2-token</text>
+  <text x="28" y="1168" font-size="18" fill="#475569">guesses, same client and prompt lengths. Each</text>
+  <text x="28" y="1192" font-size="18" fill="#475569">row has its own scale.</text>
+</svg>

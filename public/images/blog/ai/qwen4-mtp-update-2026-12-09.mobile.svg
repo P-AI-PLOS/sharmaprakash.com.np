@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 880" width="540" height="880" font-family="Inter, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">The MTP update: writing 512 tokens, one request (tok/s)</title>
+  <desc id="d">Before the update (old MTP layer), MTP off: 18.48; Before the update (old MTP layer), 2-token guesses: 23.81 (61% accepted); Before the update (old MTP layer), 3-token guesses: 21.17 (45% accepted); After the update (new MTP layer), MTP off: 18.41; After the update (new MTP layer), 2-token guesses: 25.30 (66% accepted · +37%); After the update (new MTP layer), 3-token guesses: 25.03 (58% accepted).</desc>
+  <rect x="1" y="1" width="538" height="878" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="28" y="50" font-size="27" font-weight="700" fill="#1E293B">The MTP update: writing 512</text>
+  <text x="28" y="84" font-size="27" font-weight="700" fill="#1E293B">tokens, one request (tok/s)</text>
+  <text x="28" y="128" font-size="20" font-weight="700" fill="#475569">Before the update (old MTP layer)</text>
+  <text x="28" y="166" font-size="21" fill="#1E293B">MTP off</text>
+  <rect x="28" y="178" width="398.4" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="28" y="178" width="245.4" height="26" rx="13" fill="#64748B"/>
+  <text x="283.4" y="199" font-size="22" font-weight="700" fill="#1E293B">18.48</text>
+  <text x="28" y="242" font-size="21" fill="#1E293B">2-token guesses</text>
+  <rect x="28" y="254" width="398.4" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="28" y="254" width="316.2" height="26" rx="13" fill="#64748B"/>
+  <text x="354.2" y="275" font-size="22" font-weight="700" fill="#1E293B">23.81</text>
+  <text x="28" y="306" font-size="19" fill="#475569">61% accepted</text>
+  <text x="28" y="350" font-size="21" fill="#1E293B">3-token guesses</text>
+  <rect x="28" y="362" width="398.4" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="28" y="362" width="281.1" height="26" rx="13" fill="#64748B"/>
+  <text x="319.1" y="383" font-size="22" font-weight="700" fill="#1E293B">21.17</text>
+  <text x="28" y="414" font-size="19" fill="#475569">45% accepted</text>
+  <text x="28" y="468" font-size="20" font-weight="700" fill="#475569">After the update (new MTP layer)</text>
+  <text x="28" y="506" font-size="21" fill="#1E293B">MTP off</text>
+  <rect x="28" y="518" width="398.4" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="28" y="518" width="244.5" height="26" rx="13" fill="#1E293B"/>
+  <text x="282.5" y="539" font-size="22" font-weight="700" fill="#1E293B">18.41</text>
+  <text x="28" y="582" font-size="21" fill="#1E293B" font-weight="700">2-token guesses</text>
+  <rect x="28" y="594" width="398.4" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="28" y="594" width="336.0" height="26" rx="13" fill="#F59E0B"/>
+  <text x="374.0" y="615" font-size="22" font-weight="700" fill="#1E293B">25.30</text>
+  <text x="28" y="646" font-size="19" fill="#B45309" font-weight="700">66% accepted · +37%</text>
+  <text x="28" y="690" font-size="21" fill="#1E293B">3-token guesses</text>
+  <rect x="28" y="702" width="398.4" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="28" y="702" width="332.4" height="26" rx="13" fill="#1E293B"/>
+  <text x="370.4" y="723" font-size="22" font-weight="700" fill="#1E293B">25.03</text>
+  <text x="28" y="754" font-size="19" fill="#475569">58% accepted</text>
+  <text x="28" y="826" font-size="18" fill="#475569">Greedy, temperature 0, three prompts, two runs</text>
+  <text x="28" y="850" font-size="18" fill="#475569">each. Notes show the share of guesses accepted.</text>
+</svg>
