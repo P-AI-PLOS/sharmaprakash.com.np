@@ -113,7 +113,7 @@ That first clean run wasn't a fair fight: Strata ran greedy at temperature 0, on
 
 Writing is a tie: the per-prompt numbers overlap, and the 3% gap is inside the noise of sampling at temperature 1.0. Reading is not. Strata reads prompts 40 to 55% faster than llama.cpp, and it needs about 4 GiB less GPU-mapped memory, though about 6 GB more ordinary RAM. That would matter for agents that send long prompts, which is most of what Shuri serves. Two settings the [780M owners in Strata's issue tracker](https://github.com/Niko1221/Strata/issues/8019) use, `STRATA_HC_Q8=1` and `STRATA_HIP_WMMA=1`, added a few percent more in a single pass, too little to call.
 
-llama.cpp still runs the service, for now. It serves two requests at once, which Strata on AMD doesn't do by default, and Strata's 780M port is experimental, needs a kernel setting to stay up, and has had two clean runs on this machine. The prompt-reading gap is the reason I'll keep trying it.
+llama.cpp still runs the service, for now. Strata's [780M port](https://github.com/Niko1221/Strata/blob/v0.2.29/docs/RADEON_780M.md) is marked experimental and opt-in, needs a kernel setting to stay up, and has had two clean runs on this machine. The prompt-reading gap is the reason I'll keep trying it.
 
 I also built llama.cpp's current source, with a fix for slow prompt reading on this exact driver, and a pull request that adds DFlash2 drafting for Qwen4. Neither beat the b13098 release: the source build wrote about 7% slower, and DFlash2 with 3-token drafts matched b13098 for one request (27.52 against 27.64 tok/s) but lost 13% with two at once.
 
