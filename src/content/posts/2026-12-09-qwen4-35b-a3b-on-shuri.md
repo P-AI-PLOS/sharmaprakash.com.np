@@ -101,16 +101,21 @@ Last time [Strata](https://github.com/Niko1221/Strata/releases/tag/v0.2.29) read
 
 The first attempt crashed on the first real prompt. The GPU's command queue stopped responding, and the kernel reset the GPU twice. Strata's 780M guide names the fix, a kernel setting that turns off compute wave save and restore (`amdgpu.cwsr_enable=0`). After setting it and rebooting, the whole benchmark ran without a single reset.
 
-| Strata 0.2.29 vs llama.cpp | Strata, MTP off | llama.cpp b13098, MTP off | Strata, MTP on | llama.cpp b13098, MTP on |
-| --- | ---: | ---: | ---: | ---: |
-| Read a ~512-token prompt | 278–342 tok/s | 385 tok/s | 344–385 tok/s | — |
-| Write, short context | 17.7 tok/s | 20.64 tok/s | 19.8–20.5 tok/s | — |
-| Write at 4–7K tokens of context | 17.4–17.5 tok/s | 20.02 tok/s | 22.9–24.5 tok/s | — |
-| 512-token answers | 17.7 tok/s | — | 28.3–28.5 tok/s | 27.64 tok/s |
+That first clean run wasn't a fair fight: Strata ran greedy at temperature 0, one request at a time, while llama.cpp sampled at temperature 1.0. So I ran both again in the same window with the same client, temperature 1.0, thinking on, MTP with 2-token guesses, one request at a time, and prompts of the same token lengths.
 
-Without drafting, Strata writes about 14% slower than llama.cpp. With MTP, its 512-token answers came out about 3% faster, but that isn't a fair match. Strata ran greedy at temperature 0 and served one request at a time, while llama.cpp sampled at temperature 1.0 with two slots, and greedy decoding accepts more guesses. Strata's prompt lengths also varied around the targets. It read a 4,000-token prompt at about 500 tok/s, which looks good, but I don't have a matched llama.cpp number for that.
+| Matched, temperature 1.0 | Strata 0.2.29 | llama.cpp b13098 |
+| --- | ---: | ---: |
+| 512-token answers, mean of 6 | 25.8 tok/s | 25.0 tok/s |
+| Read a 508–531-token prompt | **379–380 tok/s** | 265–274 tok/s |
+| Read a 4,064–4,076-token prompt | **496–509 tok/s** | 320–328 tok/s |
+| Guesses accepted | 70.6% | 66.7% |
+| GPU-mapped memory | 24.5 GiB | 28.2 GiB |
 
-So llama.cpp stays. The difference is small either way, and Strata's 780M port is experimental and has had one clean ten-minute run on this machine.
+Writing is a tie: the per-prompt numbers overlap, and the 3% gap is inside the noise of sampling at temperature 1.0. Reading is not. Strata reads prompts 40 to 55% faster than llama.cpp, and it needs about 4 GiB less GPU-mapped memory, though about 6 GB more ordinary RAM. That would matter for agents that send long prompts, which is most of what Shuri serves. Two settings the [780M owners in Strata's issue tracker](https://github.com/Niko1221/Strata/issues/8019) use, `STRATA_HC_Q8=1` and `STRATA_HIP_WMMA=1`, added a few percent more in a single pass, too little to call.
+
+llama.cpp still runs the service, for now. It serves two requests at once, which Strata on AMD doesn't do by default, and Strata's 780M port is experimental, needs a kernel setting to stay up, and has had two clean runs on this machine. The prompt-reading gap is the reason I'll keep trying it.
+
+I also built llama.cpp's current source, with a fix for slow prompt reading on this exact driver, and a pull request that adds DFlash2 drafting for Qwen4. Neither beat the b13098 release: the source build wrote about 7% slower, and DFlash2 with 3-token drafts matched b13098 for one request (27.52 against 27.64 tok/s) but lost 13% with two at once.
 
 ## How much model that buys
 
