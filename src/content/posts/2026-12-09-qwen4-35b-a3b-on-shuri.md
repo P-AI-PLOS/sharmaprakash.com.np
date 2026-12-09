@@ -4,7 +4,7 @@ date: "2026-12-09T20:00:00+05:45"
 directory: ai
 category: ["AI"]
 categories: ["ai"]
-excerpt: "Two weeks after Inkling 2 Mini won Shuri, a model twice its size took the slot. It writes about 40% faster, and its updated MTP layer adds more than a third again. The price is memory."
+excerpt: "Two weeks after Inkling 2 Mini won Shuri, a model twice its size took the slot. It writes about 40% faster, and its updated MTP layer adds almost a third again. The price is memory."
 tags: ["local AI", "homelab", "Qwen4-35B-A3B", "Inkling", "Qwen3.8-27B", "llama.cpp", "Vulkan", "MoE"]
 series: local-model-benchmarks
 seriesOrder: 2
@@ -66,13 +66,21 @@ With MTP off, the update changed nothing that matters: the new file benchmarks w
 
 The new layer guesses better at both lengths. With 2-token guesses it writes **37% faster than MTP off**. What I asked for mattered as much as the file. The train problem reached 30.5 tok/s with 3-token guesses, and the story managed 19.1, barely more than with MTP off. A story has fewer predictable next words than a sum. With the old layer, longer guesses were a loss: 3 tokens per guess was slower than 2.
 
-These were single requests with greedy sampling. The service runs two slots and samples at temperature 1.0, which usually accepts fewer guesses. So MTP is still off on Shuri until I've tested it in that setup.
+Those were single requests with greedy sampling. The service runs two slots and samples at temperature 1.0, which usually accepts fewer guesses, so I tested that setup too: 262,144 tokens of context across two slots, the same three prompts and 512-token answers.
+
+| Service settings, temperature 1.0 | MTP off | MTP, 2-token guesses |
+| --- | ---: | ---: |
+| One request | 18.87 tok/s | **24.32 tok/s** (60% accepted) |
+| Two requests at once, each | 14.71 tok/s | **15.81 tok/s** |
+| GPU-mapped memory | 25.6 GiB | 27.5 GiB |
+
+The gain shrinks when two requests share the GPU, because both are already competing for its compute and drafting needs more. It's still a gain, and the extra 1.9 GiB still leaves about 2 GiB under the cap, so MTP is now on for Shuri's service with `--spec-type draft-mtp --spec-draft-n-max 2`.
 
 ## The price is memory
 
-Inkling left room for other models. Qwen4-35B-A3B doesn't. With two request slots, 131,072 tokens each and Q8_0 KV caches, the service uses about 25.1 GB of GPU-addressable memory, out of a cap of 30.5 GB. That cap is the kernel's default for GTT, the system memory the GPU can map: half of RAM. Another 11.7 GB of system RAM holds the n-gram table and CPU buffers. Shuri also runs a CI virtual machine of about 14 GB, which leaves about 8 GB of headroom.
+Inkling left room for other models. Qwen4-35B-A3B doesn't. With two request slots, 131,072 tokens each, Q8_0 KV caches and MTP, the service uses about 27.5 GiB of GPU-addressable memory, out of a cap of 29.8 GiB. That cap is the kernel's default for GTT, the system memory the GPU can map: half of RAM. Another 11.7 GB of system RAM holds the n-gram table and CPU buffers. Shuri also runs a CI virtual machine of about 14 GB, which leaves about 8 GB of headroom.
 
-So Qwen4-35B-A3B is the only model Shuri runs now. Bonsai 2 and Inkling 2 Mini are switched off, and Ollama's larger models can't load beside it. Their files are still on disk for a rollback. Two requests at once each get about 15.7 tok/s. A third request waits in line.
+So Qwen4-35B-A3B is the only model Shuri runs now. Bonsai 2 and Inkling 2 Mini are switched off, and Ollama's larger models can't load beside it. Their files are still on disk for a rollback. Two requests at once each get about 15.8 tok/s. A third request waits in line.
 
 ## What a dedicated GPU would do
 
@@ -95,4 +103,4 @@ Drafting numbers are the hardest to compare. Mine come from greedy 512-token cha
 
 Qwen4-35B-A3B starts with Shuri on the port Bonsai 2 used. Open WebUI, my LiteLLM gateway and the model relay on my homelab server all point at it, and each was checked with a live completion when I switched. A tool-call request came back correct at 20.4 tok/s.
 
-I haven't tested vision, because I didn't download the projector files, I haven't tested long-context quality at 131,072 tokens per slot, and I haven't yet checked that my Hermes agents start cleanly on it. The stopwatch says this is the fastest model Shuri has run, and MTP could make it faster still. Whether it's the best one needs a test the stopwatch can't run.
+I haven't tested vision, because I didn't download the projector files, I haven't tested long-context quality at 131,072 tokens per slot, and I haven't yet checked that my Hermes agents start cleanly on it. The stopwatch says this is the fastest model Shuri has run, and with MTP on, a single answer now arrives at about 24 tok/s. Whether it's the best one needs a test the stopwatch can't run.
