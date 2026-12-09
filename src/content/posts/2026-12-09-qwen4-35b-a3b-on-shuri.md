@@ -75,8 +75,6 @@ Those were single requests with greedy sampling. The service runs two slots and 
 
 The gain shrinks when two requests share the GPU, because both are already competing for its compute and drafting needs more. It's still a gain, and the extra 1.9 GiB still leaves about 2 GiB under the cap, so MTP is now on for Shuri's service with `--spec-type draft-mtp --spec-draft-n-max 2`.
 
-<!-- New paragraph and chart: review before publishing. -->
-
 [![MTP with one request and with two, tokens per second, with how busy the GPU was, from a one-prompt diagnostic run (the story prompt) on llama.cpp b13098. One request: MTP off 19.05 (GPU 95.8% busy), MTP on 23.14 (21% faster, GPU 93.5%). Two requests at once, both streams added together: MTP off 29.45 (14.65 + 14.80, GPU 95.0%), MTP on 29.52 (14.70 + 14.82, 0.2% faster, GPU 95.5%).](/images/blog/ai/qwen4-mtp-gpu-busy-2026-12-09.svg)](/images/blog/ai/qwen4-mtp-gpu-busy-2026-12-09.svg)
 
 The GPU explains why. A single request already keeps it about 95% busy. Later, on b13098, I ran a one-prompt check with the story, the prompt that drafts worst: MTP made one request 21% faster, but two requests at once wrote 29.45 tok/s together without it and 29.52 with it, 0.2% more. Its guesses were accepted 57% of the time alone and 49% in the pair. Drafting only pays while the GPU has spare compute, so with two requests it helps only on prompts where most guesses land.
