@@ -75,6 +75,12 @@ isn't listed rather than estimating its score. Their scores come from hosted
 endpoints, not the local quantized file, so say that too. See
 `src/content/posts/2026-12-09-qwen4-35b-a3b-on-shuri.md` for the pattern.
 
+**Local Model Benchmarks posts** (`series: local-model-benchmarks`) also need
+a speed-progression chart, a context-depth chart and a memory-budget visual,
+drawn with `scripts/images/render-model-index-chart.mjs` and
+`scripts/images/render-benchmark-visuals.mjs`. The checklist is the
+"Local Model Benchmarks post" row in `docs/agents/recipes.md`.
+
 ## Things to NOT do
 
 - No CSS-in-JS, no runtime UI framework, no `framer-motion`.

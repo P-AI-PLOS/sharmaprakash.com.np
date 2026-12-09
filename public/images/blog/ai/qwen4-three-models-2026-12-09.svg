@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 364" width="1200" height="364" font-family="Inter, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Same llama-bench command, three models on the Radeon 780M (tok/s)</title>
+  <desc id="d">Qwen4-35B-A3B, Read 512 tokens: 343.08; Inkling 2 Mini, Read 512 tokens: 160.49; Qwen3.8-27B, Read 512 tokens: 94.86; Qwen4-35B-A3B, Write 128 tokens: 18.95; Inkling 2 Mini, Write 128 tokens: 13.48; Qwen3.8-27B, Write 128 tokens: 4.14; Qwen4-35B-A3B, Write after 4,096: 18.18; Inkling 2 Mini, Write after 4,096: 11.35; Qwen3.8-27B, Write after 4,096: not run.</desc>
+  <rect x="1" y="1" width="1198" height="362" rx="24" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="40" y="56" font-size="28" font-weight="700" fill="#1E293B">Same llama-bench command, three models on the Radeon 780M (tok/s)</text>
+  <text x="250" y="163" text-anchor="end" font-size="21" fill="#1E293B" font-weight="700">Qwen4-35B-A3B</text>
+  <text x="250" y="217" text-anchor="end" font-size="21" fill="#1E293B">Inkling 2 Mini</text>
+  <text x="250" y="271" text-anchor="end" font-size="21" fill="#1E293B">Qwen3.8-27B</text>
+  <text x="286" y="116" font-size="19" font-weight="700" fill="#475569">Read 512 tokens</text>
+  <rect x="286" y="144" width="183.33333333333331" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="286" y="144" width="157.2" height="26" rx="13" fill="#F59E0B"/>
+  <text x="453.2" y="164" font-size="20" font-weight="700" fill="#1E293B">343.08</text>
+  <rect x="286" y="198" width="183.33333333333331" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="286" y="198" width="73.6" height="26" rx="13" fill="#64748B"/>
+  <text x="369.6" y="218" font-size="20" font-weight="700" fill="#1E293B">160.49</text>
+  <rect x="286" y="252" width="183.33333333333331" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="286" y="252" width="43.5" height="26" rx="13" fill="#64748B"/>
+  <text x="339.5" y="272" font-size="20" font-weight="700" fill="#1E293B">94.86</text>
+  <text x="589.3333333333333" y="116" font-size="19" font-weight="700" fill="#475569">Write 128 tokens</text>
+  <rect x="589.3333333333333" y="144" width="183.33333333333331" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="589.3333333333333" y="144" width="157.9" height="26" rx="13" fill="#F59E0B"/>
+  <text x="757.2" y="164" font-size="20" font-weight="700" fill="#1E293B">18.95</text>
+  <rect x="589.3333333333333" y="198" width="183.33333333333331" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="589.3333333333333" y="198" width="112.3" height="26" rx="13" fill="#64748B"/>
+  <text x="711.7" y="218" font-size="20" font-weight="700" fill="#1E293B">13.48</text>
+  <rect x="589.3333333333333" y="252" width="183.33333333333331" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="589.3333333333333" y="252" width="34.5" height="26" rx="13" fill="#64748B"/>
+  <text x="633.8" y="272" font-size="20" font-weight="700" fill="#1E293B">4.14</text>
+  <text x="892.6666666666666" y="116" font-size="19" font-weight="700" fill="#475569">Write after 4,096</text>
+  <rect x="892.6666666666666" y="144" width="183.33333333333331" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="892.6666666666666" y="144" width="151.5" height="26" rx="13" fill="#F59E0B"/>
+  <text x="1054.2" y="164" font-size="20" font-weight="700" fill="#1E293B">18.18</text>
+  <rect x="892.6666666666666" y="198" width="183.33333333333331" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="892.6666666666666" y="198" width="94.6" height="26" rx="13" fill="#64748B"/>
+  <text x="997.3" y="218" font-size="20" font-weight="700" fill="#1E293B">11.35</text>
+  <rect x="892.6666666666666" y="252" width="183.33333333333331" height="26" rx="13" fill="#F1F5F9"/>
+  <text x="906.6666666666666" y="271" font-size="18" fill="#475569">not run</text>
+  <text x="40" y="336" font-size="17" fill="#475569">llama.cpp Vulkan, full offload, Flash Attention, 8 threads, mean of 3 runs. Qwen4: b12973, 9 Dec 2026; others: b12651, Nov 2026.</text>
+</svg>
