@@ -4,7 +4,7 @@ date: "2026-12-09T20:00:00+05:45"
 directory: ai
 category: ["AI"]
 categories: ["ai"]
-excerpt: "Two weeks after Inkling 2 Mini won Shuri, a model twice its size took the slot. It writes about 40% faster, and its updated MTP layer adds almost a third again. The price is memory."
+excerpt: "Two weeks after Inkling 2 Mini won Shuri, a model twice its size took the slot. It writes about 40% faster, and a day of tuning added nearly half again. The price is memory."
 tags: ["local AI", "homelab", "Qwen4-35B-A3B", "Inkling", "Qwen3.8-27B", "llama.cpp", "Vulkan", "MoE"]
 series: local-model-benchmarks
 seriesOrder: 2
@@ -76,6 +76,25 @@ Those were single requests with greedy sampling. The service runs two slots and 
 
 The gain shrinks when two requests share the GPU, because both are already competing for its compute and drafting needs more. It's still a gain, and the extra 1.9 GiB still leaves about 2 GiB under the cap, so MTP is now on for Shuri's service with `--spec-type draft-mtp --spec-draft-n-max 2`.
 
+## Faster again by the evening
+
+The model file was only part of it. On the same day, a newer llama.cpp build and one more drafting flag took Shuri's answers from 18.9 to 27.6 tokens a second, without touching the hardware or the weights.
+
+[![Qwen4-35B-A3B on Shuri, one request, tokens per second, 9 December 2026: install day with MTP off on llama.cpp b12973, 18.87; with the updated MTP layer, 24.32 (+29%); on llama.cpp b13098, 26.80 (+10%); with probabilistic drafting, 27.64 (+3%), which is what runs now.](/images/blog/ai/qwen4-shuri-tuning-2026-12-09.svg)](/images/blog/ai/qwen4-shuri-tuning-2026-12-09.svg)
+
+| Step · service settings, temperature 1.0 | One request | Two at once, each |
+| --- | ---: | ---: |
+| Install day: llama.cpp b12973, MTP off | 18.87 tok/s | 14.71 tok/s |
+| + the updated MTP layer, 2-token guesses | 24.32 tok/s | 15.81 tok/s |
+| + llama.cpp b13098 | 26.80 tok/s | 17.59 tok/s |
+| + `--spec-draft-sampling probabilistic` | **27.64 tok/s** | **18.04 tok/s** |
+
+The newer build is faster on its own, too. The same llama-bench command on b13098 reads 512 tokens at 385.01 tok/s, writes 128 at 20.64, and writes after a 4,096-token prefix at 20.02, up from 343.08, 18.95 and 18.18. Its release notes include an MTP fix for Qwen4 and Vulkan shader changes for AMD's RDNA3 and RDNA4 GPUs, the family the 780M belongs to. I didn't test which change did what.
+
+Probabilistic drafting samples the guesses instead of always taking the most likely one, then checks them by rejection sampling. Answers come from the same distribution as without drafting, and more of the guesses were accepted: 65% instead of 63%. It's a small gain, about the size of the run-to-run noise for one request, and 5% with two requests at once. I measured that last step on b13099, which benchmarked the same as b13098.
+
+Some things didn't help. Keeping the n-gram table resident in memory changed nothing, because Linux had already cached the file. Neither did the two Vulkan matrix-vector switches I tried, `GGML_VK_FORCE_MMVQ` and `GGML_VK_DISABLE_MMVQ`. Three-token guesses were still slower than two with the fixed MTP code. And reading a 12,046-token prompt took about 326 tokens a second with or without any of it.
+
 ## How much model that buys
 
 Speed is only half of the question. The other half is how capable the local model is next to the ones I pay for. For that I use the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/qwen4-35b-a3b), which runs each model through the same set of reasoning, coding, agentic and knowledge tests and reports one score.
@@ -94,9 +113,9 @@ These scores come from hosted endpoints; Qwen4-35B-A3B's was measured at its Xhi
 
 ## The price is memory
 
-Inkling left room for other models. Qwen4-35B-A3B doesn't. With two request slots, 131,072 tokens each, Q8_0 KV caches and MTP, the service uses about 27.5 GiB of GPU-addressable memory, out of a cap of 29.8 GiB. That cap is the kernel's default for GTT, the system memory the GPU can map: half of RAM. Another 11.7 GB of system RAM holds the n-gram table and CPU buffers. Shuri also runs a CI virtual machine of about 14 GB, which leaves about 8 GB of headroom.
+Inkling left room for other models. Qwen4-35B-A3B doesn't. With two request slots, 131,072 tokens each, Q8_0 KV caches and MTP, the service on b13098 uses about 26.8 GiB of GPU-addressable memory, out of a cap of 29.8 GiB. That cap is the kernel's default for GTT, the system memory the GPU can map: half of RAM. Another 11.7 GB of system RAM holds the n-gram table and CPU buffers. Shuri also runs a CI virtual machine of about 14 GB, which leaves about 8 GB of headroom.
 
-So Qwen4-35B-A3B is the only model Shuri runs now. Bonsai 2 and Inkling 2 Mini are switched off, and Ollama's larger models can't load beside it. Their files are still on disk for a rollback. Two requests at once each get about 15.8 tok/s. A third request waits in line.
+So Qwen4-35B-A3B is the only model Shuri runs now. Bonsai 2 and Inkling 2 Mini are switched off, and Ollama's larger models can't load beside it. Their files are still on disk for a rollback. Two requests at once each get about 18 tok/s. A third request waits in line.
 
 ## What a dedicated GPU would do
 
@@ -119,4 +138,4 @@ Drafting numbers are the hardest to compare. Mine come from greedy 512-token cha
 
 Qwen4-35B-A3B starts with Shuri on the port Bonsai 2 used. Open WebUI, my LiteLLM gateway and the model relay on my homelab server all point at it, and each was checked with a live completion when I switched. A tool-call request came back correct at 20.4 tok/s.
 
-I haven't tested vision, because I didn't download the projector files, I haven't tested long-context quality at 131,072 tokens per slot, and I haven't yet checked that my Hermes agents start cleanly on it. The stopwatch says this is the fastest model Shuri has run, and with MTP on, a single answer now arrives at about 24 tok/s. Whether it's the best one needs a test the stopwatch can't run.
+I haven't tested vision, because I didn't download the projector files, I haven't tested long-context quality at 131,072 tokens per slot, and I haven't yet checked that my Hermes agents start cleanly on it. The stopwatch says this is the fastest model Shuri has run, and after a day of tuning, a single answer now arrives at about 27 tok/s. Whether it's the best one needs a test the stopwatch can't run.

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 374" width="1200" height="374" font-family="Inter, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Qwen4-35B-A3B on Shuri · one request, tok/s: Install day, MTP off 18.87, + updated MTP layer 24.32, + llama.cpp b13098 26.8, + probabilistic drafting 27.64</title>
+  <rect width="1200" height="374" rx="24" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="40" y="56" font-size="28" font-weight="700" fill="#1E293B">Qwen4-35B-A3B on Shuri · one request, tok/s</text>
+  <text x="330" y="123" text-anchor="end" font-size="21" fill="#1E293B">Install day, MTP off</text>
+  <rect x="354" y="104" width="636" height="26" rx="13" fill="#E2E8F0"/>
+  <rect x="354" y="104" width="300.0" height="26" rx="13" fill="#64748B"/>
+  <text x="666.033" y="124" font-size="21" font-weight="700" fill="#1E293B">18.87</text>
+  <text x="749.033" y="123" font-size="18" fill="#475569">llama.cpp b12973</text>
+  <text x="330" y="175" text-anchor="end" font-size="21" fill="#1E293B">+ updated MTP layer</text>
+  <rect x="354" y="156" width="636" height="26" rx="13" fill="#E2E8F0"/>
+  <rect x="354" y="156" width="386.7" height="26" rx="13" fill="#64748B"/>
+  <text x="752.688" y="176" font-size="21" font-weight="700" fill="#1E293B">24.32</text>
+  <text x="835.688" y="175" font-size="18" fill="#475569">+29%</text>
+  <text x="330" y="227" text-anchor="end" font-size="21" fill="#1E293B">+ llama.cpp b13098</text>
+  <rect x="354" y="208" width="636" height="26" rx="13" fill="#E2E8F0"/>
+  <rect x="354" y="208" width="426.1" height="26" rx="13" fill="#64748B"/>
+  <text x="792.12" y="228" font-size="21" font-weight="700" fill="#1E293B">26.80</text>
+  <text x="875.12" y="227" font-size="18" fill="#475569">+10%</text>
+  <text x="330" y="279" text-anchor="end" font-size="21" fill="#1E293B" font-weight="700">+ probabilistic drafting</text>
+  <rect x="354" y="260" width="636" height="26" rx="13" fill="#E2E8F0"/>
+  <rect x="354" y="260" width="439.5" height="26" rx="13" fill="#F59E0B"/>
+  <text x="805.4760000000001" y="280" font-size="21" font-weight="700" fill="#1E293B">27.64</text>
+  <text x="888.4760000000001" y="279" font-size="18" fill="#B45309" font-weight="700">+3% · runs on Shuri now</text>
+  <text x="40" y="346" font-size="17" fill="#475569">Measured on Shuri, 9 December 2026: service settings, temperature 1.0, three prompts, two runs each.</text>
+</svg>

@@ -46,11 +46,11 @@
   <rect x="354" y="520" width="636" height="26" rx="13" fill="#E2E8F0"/>
   <rect x="354" y="520" width="227.1" height="26" rx="13" fill="#F59E0B"/>
   <text x="593.1428571428571" y="540" font-size="21" font-weight="700" fill="#1E293B">25</text>
-  <text x="643.1428571428571" y="539" font-size="18" fill="#B45309" font-weight="700">runs on Shuri now</text>
+  <text x="637.1428571428571" y="539" font-size="18" fill="#B45309" font-weight="700">runs on Shuri now</text>
   <text x="330" y="591" text-anchor="end" font-size="21" fill="#1E293B" font-weight="700">Inkling 2 Mini</text>
   <rect x="354" y="572" width="636" height="26" rx="13" fill="#E2E8F0"/>
   <rect x="354" y="572" width="181.7" height="26" rx="13" fill="#F59E0B"/>
   <text x="547.7142857142857" y="592" font-size="21" font-weight="700" fill="#1E293B">20</text>
-  <text x="597.7142857142857" y="591" font-size="18" fill="#B45309" font-weight="700">ran on Shuri before</text>
+  <text x="591.7142857142857" y="591" font-size="18" fill="#B45309" font-weight="700">ran on Shuri before</text>
   <text x="40" y="658" font-size="17" fill="#475569">Source: artificialanalysis.ai, read 9 December 2026. Hosted endpoints, at the reasoning settings shown.</text>
 </svg>

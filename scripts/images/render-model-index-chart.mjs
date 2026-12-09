@@ -41,6 +41,19 @@ const CHARTS = {
       { label: "Inkling 2 Mini", value: 20, local: "ran on Shuri before" },
     ],
   },
+  "qwen4-shuri-tuning-2026-12-09": {
+    title: "Qwen4-35B-A3B on Shuri · one request, tok/s",
+    source: "Measured on Shuri, 9 December 2026: service settings, temperature 1.0, three prompts, two runs each.",
+    out: "public/images/blog/ai/qwen4-shuri-tuning-2026-12-09.svg",
+    max: 40,
+    decimals: 2,
+    rows: [
+      { label: "Install day, MTP off", value: 18.87, note: "llama.cpp b12973" },
+      { label: "+ updated MTP layer", value: 24.32, note: "+29%" },
+      { label: "+ llama.cpp b13098", value: 26.8, note: "+10%" },
+      { label: "+ probabilistic drafting", value: 27.64, local: "+3% · runs on Shuri now" },
+    ],
+  },
   "aa-open-weights-index-2026-12-09": {
     title: "Open-weights models · Intelligence Index v5.0.2",
     source: "Source: artificialanalysis.ai/models/open-source, read 9 December 2026. Labels show total / active parameters.",
@@ -70,20 +83,22 @@ for (const chart of Object.values(CHARTS)) {
   const labelW = 330;
   const barX = labelW + 24;
   const barMax = width - barX - 210;
-  const max = 70;
+  const max = chart.max ?? 70;
   const height = top + chart.rows.length * rowH + 70;
   const rows = chart.rows.map((r, i) => {
     const y = top + i * rowH;
     const w = (r.value / max) * barMax;
     const fill = r.local ? palette.amber500 : palette.ink400;
+    const shown = chart.decimals ? r.value.toFixed(chart.decimals) : String(r.value);
+    const noteX = barX + w + 12 + shown.length * 13 + 18;
     const noteText = r.local ?? r.note;
     const note = noteText
-      ? `<text x="${barX + w + 62}" y="${y + 27}" font-size="18" fill="${r.local ? palette.amber700 : palette.ink500}"${r.local ? ' font-weight="700"' : ""}>${esc(noteText)}</text>`
+      ? `<text x="${noteX}" y="${y + 27}" font-size="18" fill="${r.local ? palette.amber700 : palette.ink500}"${r.local ? ' font-weight="700"' : ""}>${esc(noteText)}</text>`
       : "";
     return `<text x="${labelW}" y="${y + 27}" text-anchor="end" font-size="21" fill="${palette.navy}"${r.local ? ' font-weight="700"' : ""}>${esc(r.label)}</text>
   <rect x="${barX}" y="${y + 8}" width="${barMax}" height="26" rx="13" fill="${palette.ink100}"/>
   <rect x="${barX}" y="${y + 8}" width="${w.toFixed(1)}" height="26" rx="13" fill="${fill}"/>
-  <text x="${barX + w + 12}" y="${y + 28}" font-size="21" font-weight="700" fill="${palette.navy}">${r.value}</text>
+  <text x="${barX + w + 12}" y="${y + 28}" font-size="21" font-weight="700" fill="${palette.navy}">${shown}</text>
   ${note}`;
   }).join("\n  ");
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" font-family="Inter, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t">
