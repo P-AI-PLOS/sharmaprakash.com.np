@@ -93,7 +93,7 @@ The newer build is faster on its own, too. The same llama-bench command on b1309
 
 Probabilistic drafting samples the guesses instead of always taking the most likely one, then checks them by rejection sampling. Answers come from the same distribution as without drafting, and more of the guesses were accepted: 65% instead of 63%. It's a small gain, about the size of the run-to-run noise for one request, and 5% with two requests at once. I measured that last step on b13099, which benchmarked the same as b13098.
 
-Some things didn't help. Keeping the n-gram table resident in memory changed nothing, because Linux had already cached the file. Neither did the two Vulkan matrix-vector switches I tried, `GGML_VK_FORCE_MMVQ` and `GGML_VK_DISABLE_MMVQ`. Three-token guesses were still slower than two with the fixed MTP code. And reading a 12,046-token prompt took about 326 tokens a second with or without any of it.
+Some things didn't help. Keeping the n-gram table resident in memory changed nothing, probably because Linux keeps most of the file cached anyway: right after a restart, 79% of it was already in the page cache. Neither did the two Vulkan matrix-vector switches I tried, `GGML_VK_FORCE_MMVQ` and `GGML_VK_DISABLE_MMVQ`. Three-token guesses were still slower than two with the fixed MTP code. And reading a 12,046-token prompt took about 326 tokens a second with or without any of it.
 
 ## Strata, second try
 
@@ -111,7 +111,7 @@ That first clean run wasn't a fair fight: Strata ran greedy at temperature 0, on
 | Guesses accepted | 70.6% | 66.7% |
 | GPU-mapped memory | 24.5 GiB | 28.2 GiB |
 
-Writing is a tie: the per-prompt numbers overlap, and the 3% gap is inside the noise of sampling at temperature 1.0. Reading is not. Strata reads prompts 40 to 55% faster than llama.cpp, and it needs about 4 GiB less GPU-mapped memory, though about 6 GB more ordinary RAM. That would matter for agents that send long prompts, which is most of what Shuri serves. Two settings the [780M owners in Strata's issue tracker](https://github.com/Niko1221/Strata/issues/8019) use, `STRATA_HC_Q8=1` and `STRATA_HIP_WMMA=1`, added a few percent more in a single pass, too little to call.
+Writing is a tie: the per-prompt numbers overlap, and the 3% gap is inside the noise of sampling at temperature 1.0. Reading is not. Strata reads prompts 40 to 55% faster than llama.cpp, and it needs about 4 GiB less GPU-mapped memory, though about 6 GB more ordinary RAM. How much that matters depends on the traffic. llama.cpp keeps the start of a conversation cached, so it only reads what's new: across the 198 requests Shuri served in the two days before this test, the median needed 388 new prompt tokens, and 23% needed 2,000 or more. Faster reading would help that quarter of the traffic. Two settings the [780M owners in Strata's issue tracker](https://github.com/Niko1221/Strata/issues/8019) use, `STRATA_HC_Q8=1` and `STRATA_HIP_WMMA=1`, added a few percent more in a single pass, too little to call.
 
 llama.cpp still runs the service, for now. Strata's [780M port](https://github.com/Niko1221/Strata/blob/v0.2.29/docs/RADEON_780M.md) is marked experimental and opt-in, needs a kernel setting to stay up, and has had two clean runs on this machine. The prompt-reading gap is the reason I'll keep trying it.
 
