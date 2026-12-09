@@ -54,6 +54,7 @@ export const homelabGlossary = [
       ["Network", "2.5GbE"],
       ["OS", "Ubuntu on bare metal, outside both XCP-ng pools"],
       ["Runs", "Local inference with llama.cpp (Vulkan), K3s workers and other services in Incus"],
+      ["Model", "Qwen4-35B-A3B since December 2026, about 27 tok/s with MTP"],
     ],
     href: HARDWARE_POST,
     sources: [
@@ -62,6 +63,7 @@ export const homelabGlossary = [
       "2026-09-26-i-tuned-local-inference-then-tried-ollama",
       "2026-11-01-audiomuse-ai-sonic-recommendations",
       "2026-11-23-inkling-2-mini-vs-qwen-on-shuri",
+      "2026-12-09-qwen4-35b-a3b-on-shuri",
     ],
   },
   {
