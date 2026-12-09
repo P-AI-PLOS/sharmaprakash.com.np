@@ -8,7 +8,7 @@ import { aiGlossary } from "~/data/ai-glossary.mjs";
     <p class="eyebrow mb-4">AI · Reference</p>
     <h1 class="text-display-lg text-strong">AI glossary</h1>
     <p class="text-body-lg text-default mt-6 max-w-prose">Plain-language definitions for the terms that appear in these articles. Start here when the machinery behind a coding assistant is unfamiliar.</p>
-    <p class="text-body text-default mt-4">For worked explanations, start with <a class="underline text-accent-700" href="/ai/beyond-transformers-model-architecture-families/">model architectures</a> or the <a class="underline text-accent-700" href="/series/local-ai-toolkit/">Local AI Toolkit</a>.</p>
+    <p class="text-body text-default mt-4">For worked explanations, start with <a class="underline text-accent-700" href="/ai/beyond-transformers-model-architecture-families/">model architectures</a> or the <a class="underline text-accent-700" href="/series/local-ai-toolkit/">Local AI Toolkit</a>. The machines named in homelab posts are in the <a class="underline text-accent-700" href="/homelab/glossary/">homelab glossary</a>.</p>
     <nav aria-label="Glossary terms" class="flex flex-wrap gap-3 my-8">
       {aiGlossary.map(({ id, term }) => <a class="text-accent-700 underline py-2" href={`#${id}`}>{term}</a>)}
     </nav>

@@ -8,7 +8,7 @@ import RelatedPosts from "~/components/blog/RelatedPosts.astro";
 import CodeBlockEnhancements from "~/components/blog/CodeBlockEnhancements.astro";
 import ImageZoom from "~/components/blog/ImageZoom.astro";
 import AiDiagrams from "~/components/blog/AiDiagrams.astro";
-import AiGlossaryHints from "~/components/blog/AiGlossaryHints.astro";
+import GlossaryHints from "~/components/blog/GlossaryHints.astro";
 import SeriesNavStrip from "~/components/blog/SeriesNavStrip.astro";
 import SeriesContinueBlock from "~/components/blog/SeriesContinueBlock.astro";
 import AuthorBioCard from "~/components/blog/AuthorBioCard.astro";
@@ -38,7 +38,12 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { post } = Astro.props as { post: Awaited<ReturnType<typeof getAllPostsSorted>>[number] };
-const { Content } = await render(post);
+const { Content, remarkPluginFrontmatter } = await render(post);
+// Load the glossary hover card only where the post links a glossary term:
+// hand-written AI glossary links, or homelab names linked at build time.
+const hasGlossaryLinks =
+  (post.body ?? "").includes("/ai/glossary/#") ||
+  (remarkPluginFrontmatter?.homelabGlossaryLinks ?? 0) > 0;
 const series = await getPostSeries(post);
 const adjacent = await getAdjacentPosts(post);
 const readingMinutes = estimateReadMinutes(post.body);
@@ -82,7 +87,7 @@ const absoluteUrl = new URL(postUrl(post), Astro.site ?? "http://localhost/").to
     <CodeBlockEnhancements />
     <ImageZoom />
     {post.data.series === "running-ai-yourself" && <AiDiagrams />}
-    {post.data.directory === "ai" && <AiGlossaryHints />}
+    {hasGlossaryLinks && <GlossaryHints />}
 
     <div class="mx-auto max-w-5xl px-6 lg:px-8 pt-12 pb-20 space-y-12">
       <AuthorBioCard />

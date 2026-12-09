@@ -8,6 +8,7 @@ tags: ["homelab", "10GbE", "2.5GbE", "Minisforum", "XCP-ng", "Synology", "AI age
 excerpt: "Why I moved my homelab to a 10G server backbone: an always-on AI shed on my tailnet, where agents, builders and local models share fast storage. Includes measured throughput."
 series: building-my-homelab
 seriesOrder: 2
+homelabTerms: ["titan", "cosmo", "friday"]
 cover: "/images/blog/building-my-homelab/ai-shed-10g.png"
 thumb: "/images/blog/building-my-homelab/ai-shed-10g.png"
 use_featured_image: true
