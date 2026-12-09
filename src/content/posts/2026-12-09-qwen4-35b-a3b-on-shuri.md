@@ -95,6 +95,23 @@ Probabilistic drafting samples the guesses instead of always taking the most lik
 
 Some things didn't help. Keeping the n-gram table resident in memory changed nothing, because Linux had already cached the file. Neither did the two Vulkan matrix-vector switches I tried, `GGML_VK_FORCE_MMVQ` and `GGML_VK_DISABLE_MMVQ`. Three-token guesses were still slower than two with the fixed MTP code. And reading a 12,046-token prompt took about 326 tokens a second with or without any of it.
 
+## Strata, second try
+
+Last time [Strata](https://github.com/Niko1221/Strata/releases/tag/v0.2.29) read Inkling's prompts faster and wrote its answers slower. Its v0.2.29 release has a Qwen4 engine that can use the same Unsloth files, so I built it from source for the 780M, which Strata supports only as an [experimental, opt-in port](https://github.com/Niko1221/Strata/blob/v0.2.29/docs/RADEON_780M.md).
+
+The first attempt crashed on the first real prompt. The GPU's command queue stopped responding, and the kernel reset the GPU twice. Strata's 780M guide names the fix, a kernel setting that turns off compute wave save and restore (`amdgpu.cwsr_enable=0`). After setting it and rebooting, the whole benchmark ran without a single reset.
+
+| Strata 0.2.29 vs llama.cpp | Strata, MTP off | llama.cpp b13098, MTP off | Strata, MTP on | llama.cpp b13098, MTP on |
+| --- | ---: | ---: | ---: | ---: |
+| Read a ~512-token prompt | 278–342 tok/s | 385 tok/s | 344–385 tok/s | — |
+| Write, short context | 17.7 tok/s | 20.64 tok/s | 19.8–20.5 tok/s | — |
+| Write at 4–7K tokens of context | 17.4–17.5 tok/s | 20.02 tok/s | 22.9–24.5 tok/s | — |
+| 512-token answers | 17.7 tok/s | — | 28.3–28.5 tok/s | 27.64 tok/s |
+
+Without drafting, Strata writes about 14% slower than llama.cpp. With MTP, its 512-token answers came out about 3% faster, but that isn't a fair match. Strata ran greedy at temperature 0 and served one request at a time, while llama.cpp sampled at temperature 1.0 with two slots, and greedy decoding accepts more guesses. Strata's prompt lengths also varied around the targets. It read a 4,000-token prompt at about 500 tok/s, which looks good, but I don't have a matched llama.cpp number for that.
+
+So llama.cpp stays. The difference is small either way, and Strata's 780M port is experimental and has had one clean ten-minute run on this machine.
+
 ## How much model that buys
 
 Speed is only half of the question. The other half is how capable the local model is next to the ones I pay for. For that I use the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/qwen4-35b-a3b), which runs each model through the same set of reasoning, coding, agentic and knowledge tests and reports one score.
