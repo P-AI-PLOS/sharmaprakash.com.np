@@ -40,7 +40,7 @@ Qwen4-35B-A3B reads a prompt more than twice as fast as Inkling did. Context mat
 
 ## The numbers, if you want to rerun it
 
-The Qwen4-35B-A3B rows come from llama.cpp b12973 on 9 December. The other two rows are from b12651 in November, because Qwen4 support landed after that build. Some of the difference may be the newer build. Everything else matched: full GPU offload, Flash Attention, eight CPU threads, three runs each, and the averages shown. I stopped the live service for the benchmark, so nothing else was using the GPU. Earlier that day, before the update described below, the older copy of the weights measured 350.81 and 19.37. On install day it measured 379 tok/s reading and 20.3 writing, so expect some noise between sessions. [llama.cpp b12973](https://github.com/ggml-org/llama.cpp/releases/tag/b12973)
+The Qwen4-35B-A3B rows come from llama.cpp [b12973](https://github.com/ggml-org/llama.cpp/releases/tag/b12973) on 9 December. The other two rows are from [b12651](https://github.com/ggml-org/llama.cpp/releases/tag/b12651) in November, because Qwen4 support landed after that build. Some of the difference may be the newer build. Everything else matched: full GPU offload, Flash Attention, eight CPU threads, three runs each, and the averages shown. I stopped the live service for the benchmark, so nothing else was using the GPU. Earlier that day, before the update described below, the older copy of the weights measured 350.81 and 19.37. On install day it measured 379 tok/s reading and 20.3 writing, so expect some noise between sessions.
 
 ```sh
 llama-bench -m "$model" -p 512 -n 128 -ngl 99 -t 8 -fa on -r 3 \
@@ -86,12 +86,12 @@ The model file was only part of it. On the same day, a newer llama.cpp build and
 | --- | ---: | ---: |
 | Install day: llama.cpp b12973, MTP off | 18.87 tok/s | 14.71 tok/s |
 | + the updated MTP layer, 2-token guesses | 24.32 tok/s | 15.81 tok/s |
-| + llama.cpp b13098 | 26.80 tok/s | 17.59 tok/s |
+| + llama.cpp [b13098](https://github.com/ggml-org/llama.cpp/releases/tag/b13098) | 26.80 tok/s | 17.59 tok/s |
 | + `--spec-draft-sampling probabilistic` | **27.64 tok/s** | **18.04 tok/s** |
 
-The newer build is faster on its own, too. The same llama-bench command on b13098 reads 512 tokens at 385.01 tok/s, writes 128 at 20.64, and writes after a 4,096-token prefix at 20.02, up from 343.08, 18.95 and 18.18. Its release notes include an MTP fix for Qwen4 and Vulkan shader changes for AMD's RDNA3 and RDNA4 GPUs, the family the 780M belongs to. I didn't test which change did what.
+The newer build is faster on its own, too. The same llama-bench command on [b13098](https://github.com/ggml-org/llama.cpp/releases/tag/b13098) reads 512 tokens at 385.01 tok/s, writes 128 at 20.64, and writes after a 4,096-token prefix at 20.02, up from 343.08, 18.95 and 18.18. Its release notes include an MTP fix for Qwen4 and Vulkan shader changes for AMD's RDNA3 and RDNA4 GPUs, the family the 780M belongs to. I didn't test which change did what.
 
-Probabilistic drafting samples the guesses instead of always taking the most likely one, then checks them by rejection sampling. Answers come from the same distribution as without drafting, and more of the guesses were accepted: 65% instead of 63%. It's a small gain, about the size of the run-to-run noise for one request, and 5% with two requests at once. I measured that last step on b13099, which benchmarked the same as b13098.
+Probabilistic drafting samples the guesses instead of always taking the most likely one, then checks them by rejection sampling. Answers come from the same distribution as without drafting, and more of the guesses were accepted: 65% instead of 63%. It's a small gain, about the size of the run-to-run noise for one request, and 5% with two requests at once. I measured that last step on [b13099](https://github.com/ggml-org/llama.cpp/releases/tag/b13099), which benchmarked the same as b13098.
 
 Some things didn't help. Keeping the n-gram table resident in memory changed nothing, probably because Linux keeps most of the file cached anyway: right after a restart, 79% of it was already in the page cache. Neither did the two Vulkan matrix-vector switches I tried, `GGML_VK_FORCE_MMVQ` and `GGML_VK_DISABLE_MMVQ`. Three-token guesses were still slower than two with the fixed MTP code. And reading a 12,046-token prompt took about 326 tokens a second with or without any of it.
 
@@ -117,7 +117,7 @@ Shuri's service answers two requests at once, so I tested that too. Strata on AM
 
 So llama.cpp still runs the service. It's ahead where Shuri's traffic is shared, while Strata's [780M port](https://github.com/Niko1221/Strata/blob/v0.2.29/docs/RADEON_780M.md) is marked experimental and opt-in, needs a kernel setting to stay up, and has had three clean runs on this machine. The prompt-reading gap is the reason I'll keep trying it.
 
-I also built llama.cpp's current source, with a fix for slow prompt reading on this exact driver, and a pull request that adds DFlash2 drafting for Qwen4. Neither beat the b13098 release: the source build wrote about 7% slower, and DFlash2 with 3-token drafts matched b13098 for one request (27.52 against 27.64 tok/s) but lost 13% with two at once.
+I also built llama.cpp's current source, with a [fix for slow prompt reading](https://github.com/ggml-org/llama.cpp/pull/33651) on this exact driver, and a [pull request that adds DFlash2 drafting](https://github.com/ggml-org/llama.cpp/pull/33695) for Qwen4. Neither beat the b13098 release: the source build wrote about 7% slower, and DFlash2 with 3-token drafts matched b13098 for one request (27.52 against 27.64 tok/s) but lost 13% with two at once.
 
 ## How much model that buys
 
