@@ -5,9 +5,14 @@
 // chart entry rather than editing a published one.
 //
 //   node scripts/images/render-model-index-chart.mjs
+//
+// Each chart is written twice: `<name>.svg` for wide screens and
+// `<name>.mobile.svg` for phones (see the phone-variant notes in
+// render-benchmark-visuals.mjs). Both carry the same <title>.
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { frameMobile, mobileBarRow, mobileOut } from "./render-benchmark-visuals.mjs";
 
 const repoRoot = fileURLToPath(new URL("../..", import.meta.url));
 
@@ -23,7 +28,7 @@ const palette = {
   amber700: "#B45309",
 };
 
-const CHARTS = {
+export const CHARTS = {
   "aa-intelligence-index-2026-12-09": {
     title: "Artificial Analysis Intelligence Index v5.0.2",
     source: "Source: artificialanalysis.ai, read 9 December 2026. Hosted endpoints, at the reasoning settings shown.",
@@ -76,7 +81,9 @@ const CHARTS = {
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-for (const chart of Object.values(CHARTS)) {
+const titleOf = (chart) => `${esc(chart.title)}: ${chart.rows.map((r) => `${r.label} ${r.value}`).join(", ")}`;
+
+export function renderChart(chart) {
   const width = 1200;
   const top = 96;
   const rowH = 52;
@@ -102,13 +109,40 @@ for (const chart of Object.values(CHARTS)) {
   ${note}`;
   }).join("\n  ");
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" font-family="Inter, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t">
-  <title id="t">${esc(chart.title)}: ${chart.rows.map((r) => `${r.label} ${r.value}`).join(", ")}</title>
+  <title id="t">${titleOf(chart)}</title>
   <rect width="${width}" height="${height}" rx="24" fill="${palette.surface}" stroke="${palette.ink200}" stroke-width="2"/>
   <text x="40" y="56" font-size="28" font-weight="700" fill="${palette.navy}">${esc(chart.title)}</text>
   ${rows}
   <text x="40" y="${height - 28}" font-size="17" fill="${palette.ink500}">${esc(chart.source)}</text>
 </svg>
 `;
-  writeFileSync(join(repoRoot, chart.out), svg);
-  console.log(`Wrote ${chart.out}`);
+  return svg;
+}
+
+export function renderChartMobile(chart) {
+  const max = chart.max ?? 70;
+  const shown = (r) => (chart.decimals ? r.value.toFixed(chart.decimals) : String(r.value));
+  const valueRoom = Math.max(...chart.rows.map((r) => shown(r).length * 22 * 0.56)) + 24;
+  return frameMobile(chart.title, null, (y0) => {
+    const parts = [];
+    let y = y0;
+    for (const r of chart.rows) {
+      const row = mobileBarRow({
+        y, label: r.label, strong: Boolean(r.local), value: r.value, max, shown: shown(r),
+        fill: r.local ? palette.amber500 : palette.ink400,
+        note: r.local ?? r.note, noteFill: r.local ? palette.amber700 : palette.ink500, valueRoom,
+      });
+      parts.push(row.svg);
+      y = row.y;
+    }
+    return { svg: parts.join("\n"), y: y - 18 };
+  }, chart.source, titleOf(chart));
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  for (const chart of Object.values(CHARTS)) {
+    writeFileSync(join(repoRoot, chart.out), renderChart(chart));
+    writeFileSync(join(repoRoot, mobileOut(chart.out)), renderChartMobile(chart));
+    console.log(`Wrote ${chart.out} and ${mobileOut(chart.out)}`);
+  }
 }

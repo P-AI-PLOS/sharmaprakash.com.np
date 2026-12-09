@@ -52,7 +52,8 @@
           if (dialog.open) return;
           opener = trigger;
           overflow = document.documentElement.style.overflow;
-          preview.src = link?.href || image.currentSrc || image.src;
+          // A chart with a phone variant (<picture>) enlarges the variant shown.
+          preview.src = (image.closest('picture') && image.currentSrc) || link?.href || image.currentSrc || image.src;
           preview.alt = image.alt;
           dialog.showModal();
           document.documentElement.style.overflow = 'hidden';

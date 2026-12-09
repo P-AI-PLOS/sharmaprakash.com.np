@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 1092" width="540" height="1092" font-family="Inter, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Same llama-bench command, three models on the Radeon 780M (tok/s)</title>
+  <desc id="d">Qwen4-35B-A3B, Read 512 tokens: 343.08; Inkling 2 Mini, Read 512 tokens: 160.49; Qwen3.8-27B, Read 512 tokens: 94.86; Qwen4-35B-A3B, Write 128 tokens: 18.95; Inkling 2 Mini, Write 128 tokens: 13.48; Qwen3.8-27B, Write 128 tokens: 4.14; Qwen4-35B-A3B, Write after 4,096: 18.18; Inkling 2 Mini, Write after 4,096: 11.35; Qwen3.8-27B, Write after 4,096: not run.</desc>
+  <rect x="1" y="1" width="538" height="1090" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="28" y="50" font-size="27" font-weight="700" fill="#1E293B">Same llama-bench command, three</text>
+  <text x="28" y="84" font-size="27" font-weight="700" fill="#1E293B">models on the Radeon 780M</text>
+  <text x="28" y="118" font-size="27" font-weight="700" fill="#1E293B">(tok/s)</text>
+  <text x="28" y="162" font-size="20" font-weight="700" fill="#475569">Read 512 tokens</text>
+  <text x="28" y="200" font-size="21" fill="#1E293B" font-weight="700">Qwen4-35B-A3B</text>
+  <rect x="28" y="212" width="386.08" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="28" y="212" width="331.1" height="26" rx="13" fill="#F59E0B"/>
+  <text x="369.1" y="233" font-size="22" font-weight="700" fill="#1E293B">343.08</text>
+  <text x="28" y="276" font-size="21" fill="#1E293B">Inkling 2 Mini</text>
+  <rect x="28" y="288" width="386.08" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="28" y="288" width="154.9" height="26" rx="13" fill="#64748B"/>
+  <text x="192.9" y="309" font-size="22" font-weight="700" fill="#1E293B">160.49</text>
+  <text x="28" y="352" font-size="21" fill="#1E293B">Qwen3.8-27B</text>
+  <rect x="28" y="364" width="386.08" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="28" y="364" width="91.6" height="26" rx="13" fill="#64748B"/>
+  <text x="129.6" y="385" font-size="22" font-weight="700" fill="#1E293B">94.86</text>
+  <text x="28" y="440" font-size="20" font-weight="700" fill="#475569">Write 128 tokens</text>
+  <text x="28" y="478" font-size="21" fill="#1E293B" font-weight="700">Qwen4-35B-A3B</text>
+  <rect x="28" y="490" width="398.4" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="28" y="490" width="343.2" height="26" rx="13" fill="#F59E0B"/>
+  <text x="381.2" y="511" font-size="22" font-weight="700" fill="#1E293B">18.95</text>
+  <text x="28" y="554" font-size="21" fill="#1E293B">Inkling 2 Mini</text>
+  <rect x="28" y="566" width="398.4" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="28" y="566" width="244.1" height="26" rx="13" fill="#64748B"/>
+  <text x="282.1" y="587" font-size="22" font-weight="700" fill="#1E293B">13.48</text>
+  <text x="28" y="630" font-size="21" fill="#1E293B">Qwen3.8-27B</text>
+  <rect x="28" y="642" width="398.4" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="28" y="642" width="75.0" height="26" rx="13" fill="#64748B"/>
+  <text x="113.0" y="663" font-size="22" font-weight="700" fill="#1E293B">4.14</text>
+  <text x="28" y="718" font-size="20" font-weight="700" fill="#475569">Write after 4,096</text>
+  <text x="28" y="756" font-size="21" fill="#1E293B" font-weight="700">Qwen4-35B-A3B</text>
+  <rect x="28" y="768" width="398.4" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="28" y="768" width="329.2" height="26" rx="13" fill="#F59E0B"/>
+  <text x="367.2" y="789" font-size="22" font-weight="700" fill="#1E293B">18.18</text>
+  <text x="28" y="832" font-size="21" fill="#1E293B">Inkling 2 Mini</text>
+  <rect x="28" y="844" width="398.4" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="28" y="844" width="205.5" height="26" rx="13" fill="#64748B"/>
+  <text x="243.5" y="865" font-size="22" font-weight="700" fill="#1E293B">11.35</text>
+  <text x="28" y="908" font-size="21" fill="#1E293B">Qwen3.8-27B</text>
+  <rect x="28" y="920" width="398.4" height="26" rx="13" fill="#F1F5F9"/>
+  <text x="42" y="939" font-size="19" fill="#475569">not run</text>
+  <text x="28" y="1014" font-size="18" fill="#475569">llama.cpp Vulkan, full offload, Flash Attention,</text>
+  <text x="28" y="1038" font-size="18" fill="#475569">8 threads, mean of 3 runs. Qwen4: b12973, 9 Dec</text>
+  <text x="28" y="1062" font-size="18" fill="#475569">2026; others: b12651, Nov 2026.</text>
+</svg>
