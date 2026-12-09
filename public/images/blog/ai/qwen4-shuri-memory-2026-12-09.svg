@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 512" width="1200" height="512" font-family="Inter, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">The price is memory: Qwen4-35B-A3B on Shuri</title>
+  <desc id="d">GPU-addressable memory (GTT), cap 29.8 GiB: service: weights, KV caches, MTP 26.8 GiB, free 3.0 GiB; System RAM, 64 GB of DDR5: GPU-mapped (26.8 GiB) 28.8 GB, n-gram, CPU buffers 11.7 GB, CI virtual machine ~14 GB, headroom ~8 GB.</desc>
+  <rect x="1" y="1" width="1198" height="510" rx="24" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="40" y="56" font-size="28" font-weight="700" fill="#1E293B">The price is memory: Qwen4-35B-A3B on Shuri</text>
+  <text x="40" y="118" font-size="21" font-weight="700" fill="#1E293B">GPU-addressable memory (GTT), cap 29.8 GiB</text>
+  <rect x="40" y="136" width="1120" height="56" rx="14" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="40.0" y="136" width="1007.2" height="56" fill="#F59E0B" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="54.0" y="172" font-size="20" font-weight="700" fill="#1E293B">26.8 GiB</text>
+  <line x1="42.0" x2="42.0" y1="196" y2="212" stroke="#64748B" stroke-width="2"/>
+  <text x="50.0" y="230" font-size="18" fill="#334155">service: weights, KV caches, MTP</text>
+  <text x="1061.2" y="172" font-size="20" font-weight="700" fill="#1E293B">3.0 GiB</text>
+  <line x1="1049.2" x2="1049.2" y1="196" y2="212" stroke="#64748B" stroke-width="2"/>
+  <text x="1057.2" y="230" font-size="18" fill="#334155">free</text>
+  <text x="40" y="308" font-size="21" font-weight="700" fill="#1E293B">System RAM, 64 GB of DDR5</text>
+  <rect x="40" y="326" width="1120" height="56" rx="14" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="40.0" y="326" width="504.0" height="56" fill="#F59E0B" stroke="#FFFFFF" stroke-width="3"/>
+  <rect x="544.0" y="326" width="204.8" height="56" fill="#1E293B" stroke="#FFFFFF" stroke-width="3"/>
+  <rect x="748.8" y="326" width="245.0" height="56" fill="#64748B" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="54.0" y="362" font-size="20" font-weight="700" fill="#1E293B">28.8 GB</text>
+  <line x1="42.0" x2="42.0" y1="386" y2="402" stroke="#64748B" stroke-width="2"/>
+  <text x="50.0" y="420" font-size="18" fill="#334155">GPU-mapped (26.8 GiB)</text>
+  <text x="558.0" y="362" font-size="20" font-weight="700" fill="#FFFFFF">11.7 GB</text>
+  <line x1="546.0" x2="546.0" y1="386" y2="402" stroke="#64748B" stroke-width="2"/>
+  <text x="554.0" y="420" font-size="18" fill="#334155">n-gram, CPU buffers</text>
+  <text x="762.8" y="362" font-size="20" font-weight="700" fill="#FFFFFF">~14 GB</text>
+  <line x1="750.8" x2="750.8" y1="386" y2="402" stroke="#64748B" stroke-width="2"/>
+  <text x="758.8" y="420" font-size="18" fill="#334155">CI virtual machine</text>
+  <text x="1007.8" y="362" font-size="20" font-weight="700" fill="#1E293B">~8 GB</text>
+  <line x1="995.8" x2="995.8" y1="386" y2="402" stroke="#64748B" stroke-width="2"/>
+  <text x="1003.8" y="420" font-size="18" fill="#334155">headroom</text>
+  <text x="40" y="484" font-size="17" fill="#475569">llama.cpp b13098, two slots of 131,072 tokens, Q8_0 KV caches, MTP on. The GTT cap is the kernel default: half of RAM.</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 530" width="1200" height="530" font-family="Inter, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Qwen4-35B-A3B on Shuri: two files, two places</title>
+  <desc id="d">Weights file, 24.7 GB, 35B parameters, 3B active per token, MTP layer (2B) lives inside: goes to Radeon 780M (through GTT, system memory the GPU maps); N-gram table (engram), 11.5 GB, 10 million bigrams and trigrams, looked up at the second layer: goes to System RAM, for the CPU (-ot per_layer_token_embd=CPU); Both places are Shuri's 64 GB of DDR5: the 780M has no memory of its own.</desc>
+  <rect x="1" y="1" width="1198" height="528" rx="24" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="40" y="56" font-size="28" font-weight="700" fill="#1E293B">Qwen4-35B-A3B on Shuri: two files, two places</text>
+  <rect x="700" y="100" width="460" height="136" rx="18" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+  <text x="728" y="152" font-size="24" font-weight="700" fill="#1E293B">Radeon 780M</text>
+  <text x="728" y="188" font-size="18" fill="#334155">through GTT, system memory the GPU maps</text>
+  <rect x="700" y="270" width="460" height="136" rx="18" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="728" y="322" font-size="24" font-weight="700" fill="#1E293B">System RAM, for the CPU</text>
+  <text x="728" y="358" font-size="18" fill="#334155">-ot per_layer_token_embd=CPU</text>
+  <rect x="40" y="100" width="470" height="136" rx="18" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+  <text x="68" y="144" font-size="23" font-weight="700" fill="#1E293B">Weights file</text>
+  <text x="482" y="144" text-anchor="end" font-size="23" font-weight="700" fill="#1E293B">24.7 GB</text>
+  <text x="68" y="176" font-size="18" fill="#334155">35B parameters, 3B active per token</text>
+  <rect x="68" y="192" width="414" height="30" rx="15" fill="#F1F5F9"/>
+  <text x="84" y="213" font-size="17" fill="#334155">MTP layer (2B) lives inside</text>
+  <path d="M516 168 L682 168" stroke="#475569" stroke-width="3"/>
+  <path d="M676 159 L690 168 L676 177 Z" fill="#475569"/>
+  <rect x="40" y="270" width="470" height="136" rx="18" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+  <text x="68" y="314" font-size="23" font-weight="700" fill="#1E293B">N-gram table (engram)</text>
+  <text x="482" y="314" text-anchor="end" font-size="23" font-weight="700" fill="#1E293B">11.5 GB</text>
+  <text x="68" y="346" font-size="18" fill="#334155">10 million bigrams and trigrams</text>
+  <rect x="68" y="362" width="414" height="30" rx="15" fill="#F1F5F9"/>
+  <text x="84" y="383" font-size="17" fill="#334155">looked up at the second layer</text>
+  <path d="M516 338 L682 338" stroke="#475569" stroke-width="3"/>
+  <path d="M676 329 L690 338 L676 347 Z" fill="#475569"/>
+  <text x="40" y="464" font-size="19" fill="#334155">Both places are Shuri's 64 GB of DDR5: the 780M has no memory of its own.</text>
+  <text x="40" y="502" font-size="17" fill="#475569">Unsloth UD-Q4_K_XL GGUF. llama-bench reports the pair as 33.74 GiB; Inkling 2 Mini's single file was 16.41 GiB.</text>
+</svg>

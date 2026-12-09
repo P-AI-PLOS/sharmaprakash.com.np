@@ -26,17 +26,19 @@ Like Inkling, Qwen4-35B-A3B is a mixture-of-experts model. Qwen lists 35 billion
 
 The n-gram table doesn't need the GPU. The service keeps it in system RAM with `--override-tensor per_layer_token_embd=CPU` and puts everything else on the 780M.
 
+[![Where Qwen4-35B-A3B's two files live on Shuri. The 24.7 GB weights file (35 billion parameters, 3 billion active per token, with the 2-billion-parameter MTP layer inside it) goes to the Radeon 780M through GTT, the system memory the GPU maps. The 11.5 GB n-gram table, ten million bigrams and trigrams looked up at the second layer, stays in system RAM for the CPU via -ot per_layer_token_embd=CPU. Both places are Shuri's 64 GB of DDR5. llama-bench reports the pair as 33.74 GiB; Inkling 2 Mini's single file was 16.41 GiB.](/images/blog/ai/qwen4-shuri-files-2026-12-09.svg)](/images/blog/ai/qwen4-shuri-files-2026-12-09.svg)
+
 ## Same command, third model
 
 I ran the same llama-bench command as last time and added only that override. Writing 128 tokens now takes **under 7 seconds** with MTP off, down from under 10 with Inkling and about 31 with Qwen3.8-27B.
 
-| Model · llama.cpp Vulkan | Read 512 tokens | Write 128 tokens at short context | Write after a 4,096-token prefix |
-| --- | ---: | ---: | ---: |
-| **Qwen4-35B-A3B** `UD-Q4_K_XL` | **343.08 tok/s** | **18.95 tok/s** | **18.18 tok/s** |
-| Inkling 2 Mini `IQ4_NL` | 160.49 tok/s | 13.48 tok/s | 11.35 tok/s |
-| Qwen3.8-27B `Q4_K_M` | 94.86 tok/s | 4.14 tok/s | — |
+[![The same llama-bench command on the Radeon 780M, tokens per second. Reading 512 tokens: Qwen4-35B-A3B UD-Q4_K_XL 343.08, Inkling 2 Mini IQ4_NL 160.49, Qwen3.8-27B Q4_K_M 94.86. Writing 128 tokens at short context: 18.95, 13.48 and 4.14. Writing after a 4,096-token prefix: 18.18 and 11.35; Qwen3.8-27B was not run.](/images/blog/ai/qwen4-three-models-2026-12-09.svg)](/images/blog/ai/qwen4-three-models-2026-12-09.svg)
 
-Qwen4-35B-A3B reads a prompt more than twice as fast as Inkling did. Context matters less to it, too. After a 4,096-token prefix it loses 4% of its writing speed, where Inkling lost 16%. Further out it depends on the cache format. On install day, with llama-bench's default f16 cache, a run after a 16,384-token prefix still wrote at 19.4 tok/s. With the Q8_0 cache the service uses, writing dropped to 16.1 tok/s after 16,384 tokens and recovered to 17.0 after 32,768, probably because llama.cpp's sparse-attention path for a Q8_0 cache only switches on at about 32,000 cached tokens. Three layers in four use Gated DeltaNet, a linear-attention design with a fixed-size state; the fourth uses Qwen's sparse attention. That fits what I saw, but I haven't tested it on its own.
+Qwen4-35B-A3B reads a prompt more than twice as fast as Inkling did. Context matters less to it, too. After a 4,096-token prefix it loses 4% of its writing speed, where Inkling lost 16%. Further out it depends on the cache format. With llama-bench's default f16 cache it had barely slowed by 16,384 tokens. With the Q8_0 cache the service uses, it slowed more and then recovered a little by 32,768, probably because llama.cpp's sparse-attention path for a Q8_0 cache only switches on at about 32,000 cached tokens.
+
+[![Qwen4-35B-A3B writing speed against tokens already in context, llama-bench on Shuri, tokens per second. f16 cache on install day: 20.3 at 0 and 19.4 at 16,384. Q8_0 cache, as the service uses: 19.13 at 0, 16.12 at 16,384 and 16.98 at 32,768. A marker at about 32,000 tokens shows where llama.cpp's sparse-attention path for a Q8_0 cache switches on.](/images/blog/ai/qwen4-context-depth-2026-12-09.svg)](/images/blog/ai/qwen4-context-depth-2026-12-09.svg)
+
+Three layers in four use Gated DeltaNet, a linear-attention design with a fixed-size state; the fourth uses Qwen's sparse attention. That fits what I saw, but I haven't tested it on its own.
 
 ## The numbers, if you want to rerun it
 
@@ -59,10 +61,7 @@ MTP lets the model guess a few tokens ahead and then check them all in one pass.
 
 With MTP off, the update changed nothing that matters: the new file benchmarks within about 2% of the old one. With MTP on, I gave both files the same three prompts, two runs each: a Python function with tests, a short story and a word problem about two trains. Each answer was 512 tokens, written greedily at temperature 0, one request at a time.
 
-| Writing 512 tokens · tok/s (guesses accepted) | MTP off | MTP, 2-token guesses | MTP, 3-token guesses |
-| --- | ---: | ---: | ---: |
-| Before the update | 18.48 | 23.81 (61%) | 21.17 (45%) |
-| **After the update** | 18.41 | **25.30 (66%)** | 25.03 (58%) |
+[![Writing 512 tokens, one request, greedy, tokens per second, with the share of guesses accepted. Before the update: MTP off 18.48; 2-token guesses 23.81 (61% accepted); 3-token guesses 21.17 (45%). After the update: MTP off 18.41; 2-token guesses 25.30 (66%, 37% faster than MTP off); 3-token guesses 25.03 (58%).](/images/blog/ai/qwen4-mtp-update-2026-12-09.svg)](/images/blog/ai/qwen4-mtp-update-2026-12-09.svg)
 
 The new layer guesses better at both lengths. With 2-token guesses it writes **37% faster than MTP off**. What I asked for mattered as much as the file. The train problem reached 30.5 tok/s with 3-token guesses, and the story managed 19.1, barely more than with MTP off. A story has fewer predictable next words than a sum. With the old layer, longer guesses were a loss: 3 tokens per guess was slower than 2.
 
@@ -75,6 +74,10 @@ Those were single requests with greedy sampling. The service runs two slots and 
 | GPU-mapped memory | 25.6 GiB | 27.5 GiB |
 
 The gain shrinks when two requests share the GPU, because both are already competing for its compute and drafting needs more. It's still a gain, and the extra 1.9 GiB still leaves about 2 GiB under the cap, so MTP is now on for Shuri's service with `--spec-type draft-mtp --spec-draft-n-max 2`.
+
+[![MTP with one request and with two, tokens per second, with how busy the GPU was, from a one-prompt diagnostic run (the story prompt) on llama.cpp b13098. One request: MTP off 19.05 (GPU 95.8% busy), MTP on 23.14 (21% faster, GPU 93.5%). Two requests at once, both streams added together: MTP off 29.45 (14.65 + 14.80, GPU 95.0%), MTP on 29.52 (14.70 + 14.82, 0.2% faster, GPU 95.5%).](/images/blog/ai/qwen4-mtp-gpu-busy-2026-12-09.svg)](/images/blog/ai/qwen4-mtp-gpu-busy-2026-12-09.svg)
+
+The GPU explains why. A single request already keeps it about 95% busy. Later, on b13098, I ran a one-prompt check with the story, the prompt that drafts worst: MTP made one request 21% faster, but two requests at once wrote 29.45 tok/s together without it and 29.52 with it, 0.2% more. Its guesses were accepted 57% of the time alone and 49% in the pair. Drafting only pays while the GPU has spare compute, so with two requests it helps only on prompts where most guesses land.
 
 ## Faster again by the evening
 
@@ -103,13 +106,7 @@ The first attempt crashed on the first real prompt. The GPU's command queue stop
 
 That first clean run wasn't a fair fight: Strata ran greedy at temperature 0, one request at a time, while llama.cpp sampled at temperature 1.0. So I ran both again in the same window with the same client, temperature 1.0, thinking on, MTP with 2-token guesses, one request at a time, and prompts of the same token lengths.
 
-| Matched, temperature 1.0 | Strata 0.2.29 | llama.cpp b13098 |
-| --- | ---: | ---: |
-| 512-token answers, mean of 6 | 25.8 tok/s | 25.0 tok/s |
-| Read a 508–531-token prompt | **379–380 tok/s** | 265–274 tok/s |
-| Read a 4,064–4,076-token prompt | **496–509 tok/s** | 320–328 tok/s |
-| Guesses accepted | 70.6% | 66.7% |
-| GPU-mapped memory | 24.5 GiB | 28.2 GiB |
+[![Strata 0.2.29 against llama.cpp b13098 in matched runs at temperature 1.0, each row on its own scale. Writing 512-token answers, mean of 6: Strata 25.8 tok/s, llama.cpp 25.0. Reading a 508–531-token prompt: 379–380 against 265–274 tok/s. Reading a 4,064–4,076-token prompt: 496–509 against 320–328 tok/s. Two requests at once, each stream: Strata 15.2 tok/s with 8K context, llama.cpp 18.04 with 256K. Guesses accepted: 70.6% against 66.7%. GPU-mapped memory, lower is better: 24.5 against 28.2 GiB.](/images/blog/ai/qwen4-strata-vs-llamacpp-2026-12-09.svg)](/images/blog/ai/qwen4-strata-vs-llamacpp-2026-12-09.svg)
 
 Writing is a tie: the per-prompt numbers overlap, and the 3% gap is inside the noise of sampling at temperature 1.0. Reading is not. Strata reads prompts 40 to 55% faster than llama.cpp, and it needs about 4 GiB less GPU-mapped memory, though about 6 GB more ordinary RAM. How much that matters depends on the traffic. llama.cpp keeps the start of a conversation cached, so it only reads what's new: across the 198 requests Shuri served in the two days before this test, the median needed 388 new prompt tokens, and 23% needed 2,000 or more. Faster reading would help that quarter of the traffic. Two settings the [780M owners in Strata's issue tracker](https://github.com/Niko1221/Strata/issues/8019) use, `STRATA_HC_Q8=1` and `STRATA_HIP_WMMA=1`, added a few percent more in a single pass, too little to call.
 
@@ -139,11 +136,15 @@ These scores come from hosted endpoints; Qwen4-35B-A3B's was measured at its Xhi
 
 Inkling left room for other models. Qwen4-35B-A3B doesn't. With two request slots, 131,072 tokens each, Q8_0 KV caches and MTP, the service on b13098 uses about 26.8 GiB of GPU-addressable memory, out of a cap of 29.8 GiB. That cap is the kernel's default for GTT, the system memory the GPU can map: half of RAM. Another 11.7 GB of system RAM holds the n-gram table and CPU buffers. Shuri also runs a CI virtual machine of about 14 GB, which leaves about 8 GB of headroom.
 
+[![Shuri's memory with Qwen4-35B-A3B running. GPU-addressable memory (GTT), capped at 29.8 GiB: the service uses 26.8 GiB for weights, KV caches and MTP, leaving 3.0 GiB free. System RAM, 64 GB of DDR5: the GPU-mapped 26.8 GiB (28.8 GB), 11.7 GB for the n-gram table and CPU buffers, about 14 GB for the CI virtual machine and about 8 GB of headroom.](/images/blog/ai/qwen4-shuri-memory-2026-12-09.svg)](/images/blog/ai/qwen4-shuri-memory-2026-12-09.svg)
+
 So Qwen4-35B-A3B is the only model Shuri runs now. Bonsai 2 and Inkling 2 Mini are switched off, and Ollama's larger models can't load beside it. Their files are still on disk for a rollback. Two requests at once each get about 18 tok/s. A third request waits in line.
 
 ## What a dedicated GPU would do
 
 In October I wrote that an Intel Arc Pro B70 was [on its way to sit beside Shuri](/homelab/my-homelab-10g-minisforum-upgrade/), so I looked up what other people get from this model on a discrete card. These are their numbers, not mine, from the first week of December. Builds, quantizations and drafting settings vary, so treat them as rough reference points, not a matched benchmark.
+
+[![Qwen4-35B-A3B writing speed with MTP off, tokens per second. Other people's numbers from the first week of December 2026, except the 780M: RTX 3090 (936 GB/s) 122.3 on CUDA and 102.7 on Vulkan; Arc Pro B70 (608 GB/s) 83.6 on Vulkan and 77.5 on Strata; Radeon AI PRO R9700 (640 GB/s) 75.9 on Vulkan; Radeon 780M in Shuri (about 90 GB/s shared) 18.95 on Vulkan.](/images/blog/ai/qwen4-dedicated-gpus-2026-12-09.svg)](/images/blog/ai/qwen4-dedicated-gpus-2026-12-09.svg)
 
 | GPU · memory bandwidth | Write, MTP off | Write, with drafting | Read 512 tokens | Setup |
 | --- | ---: | ---: | ---: | --- |
