@@ -74,6 +74,23 @@ Inkling left room for other models. Qwen4-35B-A3B doesn't. With two request slot
 
 So Qwen4-35B-A3B is the only model Shuri runs now. Bonsai 2 and Inkling 2 Mini are switched off, and Ollama's larger models can't load beside it. Their files are still on disk for a rollback. Two requests at once each get about 15.7 tok/s. A third request waits in line.
 
+## What a dedicated GPU would do
+
+In October I wrote that an Intel Arc Pro B70 was [on its way to sit beside Shuri](/homelab/my-homelab-10g-minisforum-upgrade/), so I looked up what other people get from this model on a discrete card. These are their numbers, not mine, from the first week of December. Builds, quantizations and drafting settings vary, so treat them as rough reference points, not a matched benchmark.
+
+| GPU · memory bandwidth | Write, MTP off | Write, with drafting | Read 512 tokens | Setup |
+| --- | ---: | ---: | ---: | --- |
+| **Radeon 780M (Shuri)** · ~90 GB/s shared | **18.95 tok/s** | **25.3 tok/s** | **343 tok/s** | llama.cpp Vulkan, `UD-Q4_K_XL`, this post |
+| RTX 3090 · 936 GB/s | 102.7 tok/s | — | 2,596 tok/s | llama.cpp Vulkan, `UD-Q4_K_M` · [kimono-oyaji](https://kimono-oyaji.com/en/qwen4-35b-a3b-rtx3090-vs-qwen38-27b-en/) |
+| RTX 3090 · 936 GB/s | 122.3 tok/s | 177.7 tok/s (MTP, 2 tokens) | 3,051 tok/s | llama.cpp CUDA, `UD-IQ4_XS` · [sudoingX](https://github.com/sudoingX/qwen4-35b-mtp) |
+| Radeon AI PRO R9700 · 640 GB/s | 75.9 tok/s | 85 tok/s (MTP, 1 token) | — | llama.cpp Vulkan, `UD-Q4_K_XL` · [llamaperf](https://llamaperf.com/gpu/radeon-ai-pro-r9700-32gb) |
+| Arc Pro B70 · 608 GB/s | 83.6 tok/s | — | 1,855 tok/s | llama.cpp Vulkan, `Q4_K_M` · [Hugging Face](https://huggingface.co/foobarbif/Qwen4-35B-A3B-B70-GGUF) |
+| Arc Pro B70 · 608 GB/s | 77.5 tok/s | 115.8 tok/s (MTP, `UD-IQ4_XS`) | — | Strata, `UD-Q4_K_XL` · [Strata #7973](https://github.com/Niko1221/Strata/issues/7973) |
+
+On llama.cpp, each card writes four to six and a half times as fast as the 780M, and reads a prompt five to nine times as fast. Their memory moves data seven to ten times as fast as Shuri's shared DDR5, so the cards don't turn all of that bandwidth into tokens yet. Every one of these setups keeps the n-gram table in system RAM, as Shuri does, so the 32 GB cards need about 20 GB of card memory for the weights and the rest for context.
+
+Drafting numbers are the hardest to compare. Mine come from greedy 512-token chat answers, and the others use their own prompts and draft lengths. On the Arc B70, llama.cpp's SYCL backend [fell back to the CPU for this model](https://huggingface.co/foobarbif/Qwen4-35B-A3B-B70-GGUF) at 2.35 tok/s, which is why both B70 rows use Vulkan or Strata.
+
 ## What's plugged in now
 
 Qwen4-35B-A3B starts with Shuri on the port Bonsai 2 used. Open WebUI, my LiteLLM gateway and the model relay on my homelab server all point at it, and each was checked with a live completion when I switched. A tool-call request came back correct at 20.4 tok/s.
