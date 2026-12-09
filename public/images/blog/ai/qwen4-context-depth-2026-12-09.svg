@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" font-family="Inter, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
   <title id="t">Qwen4-35B-A3B writing speed as the context fills (tok/s)</title>
-  <desc id="d">Q8_0 sparse attention switches on at about 32,000; f16 cache (llama-bench default) at 0 tokens: 20.3; f16 cache (llama-bench default) at 16,384 tokens: 19.4; Q8_0 cache (the service) at 0 tokens: 19.13; Q8_0 cache (the service) at 16,384 tokens: 16.12; Q8_0 cache (the service) at 32,768 tokens: 16.98.</desc>
+  <desc id="d">Q8_0 sparse attention likely starts near 32,000; f16 cache (llama-bench default) at 0 tokens: 20.3; f16 cache (llama-bench default) at 16,384 tokens: 19.4; Q8_0 cache (the service) at 0 tokens: 19.13; Q8_0 cache (the service) at 16,384 tokens: 16.12; Q8_0 cache (the service) at 32,768 tokens: 16.98.</desc>
   <rect x="1" y="1" width="1198" height="638" rx="24" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
   <text x="40" y="56" font-size="28" font-weight="700" fill="#1E293B">Qwen4-35B-A3B writing speed as the context fills (tok/s)</text>
   <line x1="110" x2="1130" y1="520" y2="520" stroke="#CBD5E1" stroke-width="2"/>
@@ -24,7 +24,7 @@
   <text x="1130" y="550" text-anchor="middle" font-size="18" fill="#475569">32K</text>
   <text x="620" y="580" text-anchor="middle" font-size="18" fill="#475569">tokens already in context</text>
   <line x1="1106.09375" x2="1106.09375" y1="160" y2="520" stroke="#B45309" stroke-width="2" stroke-dasharray="6 6"/>
-  <text x="1094.09375" y="182" text-anchor="end" font-size="18" fill="#B45309">Q8_0 sparse attention switches on at about 32,000</text>
+  <text x="1094.09375" y="182" text-anchor="end" font-size="18" fill="#B45309">Q8_0 sparse attention likely starts near 32,000</text>
   <rect x="112" y="102" width="16" height="16" rx="3" fill="#1E293B"/>
   <text x="140" y="116" font-size="19" fill="#1E293B">f16 cache (llama-bench default)</text>
   <path d="M110.0 215.5 L620.0 229.0" fill="none" stroke="#1E293B" stroke-width="4" stroke-linejoin="round" stroke-dasharray="10 8"/>

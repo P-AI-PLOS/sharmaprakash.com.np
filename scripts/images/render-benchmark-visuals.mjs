@@ -101,7 +101,7 @@ export const VISUALS = {
       { label: "f16 cache (llama-bench default)", fill: "a", points: [[0, 20.3], [16384, 19.4]], decimals: 1 },
       { label: "Q8_0 cache (the service)", fill: "now", points: [[0, 19.13], [16384, 16.12], [32768, 16.98]], decimals: 2 },
     ],
-    marker: { x: 32000, label: "Q8_0 sparse attention switches on at about 32,000" },
+    marker: { x: 32000, label: "Q8_0 sparse attention likely starts near 32,000" },
   },
   "qwen4-mtp-update-2026-12-09": {
     kind: "bars",
@@ -132,7 +132,7 @@ export const VISUALS = {
   "qwen4-mtp-gpu-busy-2026-12-09": {
     kind: "bars",
     title: "MTP with one request and with two (tok/s)",
-    source: "Measured on Shuri, 2-token guesses. Two at once: both streams added together; notes show each stream.",
+    source: "One-prompt diagnostic run (the story prompt, 512 tokens), llama.cpp b13098, 2-token guesses. Two at once: both streams added.",
     out: "public/images/blog/ai/qwen4-mtp-gpu-busy-2026-12-09.svg",
     max: 32,
     decimals: 2,
