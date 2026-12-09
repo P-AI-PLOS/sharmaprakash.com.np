@@ -1,0 +1,62 @@
+---
+import SiteShell from "~/layouts/SiteShell.astro";
+import { homelabGlossary, homelabKinds } from "~/data/homelab-glossary.mjs";
+
+const groups = Object.entries(homelabKinds)
+  .map(([kind, label]) => ({ kind, label, entries: homelabGlossary.filter(entry => entry.kind === kind) }))
+  .filter(group => group.entries.length);
+---
+
+<SiteShell title="Homelab Glossary" description="What each named machine, virtual machine and XCP-ng pool in my homelab posts is: hardware, memory, network and what it runs.">
+  <main class="mx-auto max-w-4xl px-6 pt-40 pb-24">
+    <p class="eyebrow mb-4">Homelab · Reference</p>
+    <h1 class="text-display-lg text-strong">Homelab glossary</h1>
+    <p class="text-body-lg text-default mt-6 max-w-prose">My homelab posts call machines by name. This page says what each name is: the hardware, what it runs, and where it sits.</p>
+    <p class="text-body text-default mt-4">For the whole picture, start with <a class="underline text-accent-700" href="/homelab/my-homelab-hardware-and-network/">the hardware and what runs where</a>. Model and runtime terms are in the <a class="underline text-accent-700" href="/ai/glossary/">AI glossary</a>.</p>
+    <nav aria-label="Glossary terms" class="my-8 space-y-3">
+      {groups.map(({ label, entries }) => (
+        <div class="flex flex-wrap items-baseline gap-x-3">
+          <span class="eyebrow text-muted w-full sm:w-auto">{label}s</span>
+          {entries.map(({ id, term }) => <a class="text-accent-700 underline py-2" href={`#${id}`}>{term}</a>)}
+        </div>
+      ))}
+    </nav>
+    {groups.map(({ kind, label, entries }) => (
+      <section aria-labelledby={`kind-${kind}`} class="mt-12">
+        <h2 id={`kind-${kind}`} class="text-h2 text-strong mb-2">{label}s</h2>
+        <dl>
+          {entries.map(({ id, term, summary, specs, href }) => (
+            <div id={id} class="glossary-entry border-t border-default py-6">
+              <dt class="text-h3 text-strong"><a href={`#${id}`}>{term}</a> <span class="eyebrow text-muted ml-2">{label}</span></dt>
+              <dd class="mt-3">
+                <p class="text-body-lg text-default">{summary}</p>
+                <dl class="homelab-specs mt-4 text-body">
+                  {specs.map(([name, value]) => (
+                    <div class="contents">
+                      <dt class="text-muted">{name}</dt>
+                      <dd class="text-default">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                {href && <p class="text-body mt-4"><a class="underline text-accent-700" href={href}>Read more about {term}</a></p>}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))}
+    <aside class="mt-8 text-body text-muted">
+      <p>These entries record what the posts describe. Workloads move between hosts over time; the hardware is the stable part.</p>
+    </aside>
+  </main>
+</SiteShell>
+
+<style>
+  .glossary-entry { scroll-margin-top: var(--space-32); }
+  .glossary-entry:target { background: var(--accent-50); }
+  .homelab-specs {
+    display: grid;
+    grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+    gap: var(--space-1) var(--space-4);
+  }
+</style>

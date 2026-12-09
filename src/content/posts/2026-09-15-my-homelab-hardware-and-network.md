@@ -8,6 +8,7 @@ tags: ["homelab", "XCP-ng", "Synology", "UniFi", "networking", "Tailscale"]
 excerpt: "Two Minisforum hosts, two Intel hosts, a Synology NAS and a 10G server switch run my apps, builds, agents, local AI and media. What runs where, and how it connects."
 series: building-my-homelab
 seriesOrder: 1
+homelabTerms: ["titan", "cosmo", "friday"]
 cover: "/images/blog/building-my-homelab/network.png"
 thumb: "/images/blog/building-my-homelab/network.png"
 use_featured_image: true

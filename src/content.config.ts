@@ -43,6 +43,9 @@ const posts = defineCollection({
     series: z.string().optional(),
     seriesOrder: z.number().int().positive().optional(),
     draft: z.boolean().optional().default(false),
+    // Homelab glossary ids with an ordinary meaning (friday, titan, cosmo)
+    // that this post opts in to auto-linking. See src/data/homelab-glossary.mjs.
+    homelabTerms: z.array(z.string()).optional(),
   }),
 });
 

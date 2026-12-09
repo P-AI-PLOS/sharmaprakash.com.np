@@ -7,6 +7,7 @@ import { rehypeGithubAlerts } from "rehype-github-alerts";
 import tailwindcss from "@tailwindcss/vite";
 import { unified } from "@astrojs/markdown-remark";
 import { podcastFeeds } from "./src/integrations/podcast-feeds.ts";
+import rehypeHomelabGlossary from "./src/plugins/rehype-homelab-glossary.mjs";
 
 const site = (process.env.WEBSITE_URL?.trim()) || "https://www.sharmaprakash.com.np/";
 
@@ -35,7 +36,7 @@ export default defineConfig({
   markdown: {
     syntaxHighlight: false,
     processor: unified({
-      rehypePlugins: [rehypeGithubAlerts, [rehypePrettyCode, prettyCodeOptions]],
+      rehypePlugins: [rehypeGithubAlerts, rehypeHomelabGlossary, [rehypePrettyCode, prettyCodeOptions]],
     }),
   },
   redirects: {

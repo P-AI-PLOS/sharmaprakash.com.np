@@ -359,7 +359,7 @@ anything the visitor is working in.
 | **Reading progress** | 3px bar scaled with `scaleX`, driven by a scroll timeline where supported. |
 | **Carousels** | Swiper, tablet and up only; phones get a plain list. Autoplay stops for visitors who prefer reduced motion. |
 | **AI diagrams** | Reader-controlled SVG steps (Step, Play/Pause, Reset). Never autoplay, stop off-screen, static fallback without JavaScript. |
-| **Glossary hints** | Definition popover on hover or focus of a `/ai/glossary/#term` link; Escape dismisses. |
+| **Glossary hints** | Card on hover or focus of a `/ai/glossary/#term` or `/homelab/glossary/#term` link in a post: a definition for AI terms; name, kind and a short spec list for homelab names. No animation; Escape dismisses; on touch the link just navigates. |
 
 ### 6.5 Phones and touch
 
