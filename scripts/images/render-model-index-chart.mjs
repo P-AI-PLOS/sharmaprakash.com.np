@@ -41,6 +41,24 @@ const CHARTS = {
       { label: "Inkling 2 Mini", value: 20, local: "ran on Shuri before" },
     ],
   },
+  "aa-open-weights-index-2026-12-09": {
+    title: "Open-weights models · Intelligence Index v5.0.2",
+    source: "Source: artificialanalysis.ai/models/open-source, read 9 December 2026. Labels show total / active parameters.",
+    out: "public/images/blog/ai/aa-open-weights-index-2026-12-09.svg",
+    rows: [
+      { label: "Kimi K3.1 Pro", value: 47, note: "2.8T / 104B" },
+      { label: "Amazon Ergo", value: 38, note: "1.1T / 55B" },
+      { label: "Tencent Hy4", value: 35, note: "774B / 50.2B" },
+      { label: "Ling 3.2 Flash", value: 33, note: "560B / 25B" },
+      { label: "DeepSeek V4.1 Flash (Max)", value: 32, note: "552B / 16B" },
+      { label: "Inkling 2 Small", value: 31, note: "594B / 17B" },
+      { label: "Mistral Large 4 (High)", value: 26, note: "1.1T / 52B" },
+      { label: "Qwen4-35B-A3B Xhigh", value: 25, local: "35B / 3B · runs on Shuri" },
+      { label: "K2 Horizon 375B A23B", value: 18, note: "375B / 23B" },
+      { label: "Beam 1.0", value: 18, note: "501B / 23B" },
+      { label: "Nemotron 3.5 Super VL", value: 14, note: "120B / 12B" },
+    ],
+  },
 };
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -58,8 +76,9 @@ for (const chart of Object.values(CHARTS)) {
     const y = top + i * rowH;
     const w = (r.value / max) * barMax;
     const fill = r.local ? palette.amber500 : palette.ink400;
-    const note = r.local
-      ? `<text x="${barX + w + 62}" y="${y + 27}" font-size="18" fill="${palette.amber700}" font-weight="700">${esc(r.local)}</text>`
+    const noteText = r.local ?? r.note;
+    const note = noteText
+      ? `<text x="${barX + w + 62}" y="${y + 27}" font-size="18" fill="${r.local ? palette.amber700 : palette.ink500}"${r.local ? ' font-weight="700"' : ""}>${esc(noteText)}</text>`
       : "";
     return `<text x="${labelW}" y="${y + 27}" text-anchor="end" font-size="21" fill="${palette.navy}"${r.local ? ' font-weight="700"' : ""}>${esc(r.label)}</text>
   <rect x="${barX}" y="${y + 8}" width="${barMax}" height="26" rx="13" fill="${palette.ink100}"/>

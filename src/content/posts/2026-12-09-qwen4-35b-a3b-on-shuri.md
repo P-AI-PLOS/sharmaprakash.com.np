@@ -84,6 +84,12 @@ Speed is only half of the question. The other half is how capable the local mode
 
 Qwen4-35B-A3B scores **25**, up from Inkling 2 Mini's 20. Artificial Analysis puts that well above the median of 11 for open-weights models between 4 and 40 billion parameters. The frontier models in my subscriptions score 55 to 65, more than twice as much, and even Claude Haiku 5.5 scores 37. So Shuri runs a capable model, and it still isn't close to what I'd hand a hard problem.
 
+The comparison that matters more for a homelab is against other open-weights models, the ones I could download. Artificial Analysis keeps a [separate open-weights leaderboard](https://artificialanalysis.ai/models/open-source?openness=openness-vs-intelligence), with each model's size beside its score.
+
+[![Open-weights models on the Artificial Analysis Intelligence Index v5.0.2, read 9 December 2026, with total and active parameters: Kimi K3.1 Pro 47 (2.8T / 104B), Amazon Ergo 38 (1.1T / 55B), Tencent Hy4 35 (774B / 50.2B), Ling 3.2 Flash 33 (560B / 25B), DeepSeek V4.1 Flash Max 32 (552B / 16B), Inkling 2 Small 31 (594B / 17B), Mistral Large 4 High 26 (1.1T / 52B), Qwen4-35B-A3B Xhigh 25 (35B / 3B), K2 Horizon 375B A23B 18, Beam 1.0 18 (501B / 23B), Nemotron 3.5 Super VL 14 (120B / 12B).](/images/blog/ai/aa-open-weights-index-2026-12-09.svg)](/images/blog/ai/aa-open-weights-index-2026-12-09.svg)
+
+Every open model that scores higher has between 552 billion and 2.8 trillion parameters. Qwen4-35B-A3B has 35 billion, and it's the only model on the list small enough to run on Shuri. Within 22 points of the best open model and a fraction of its size is a good place to be for a mini PC.
+
 These scores come from hosted endpoints; Qwen4-35B-A3B's was measured at its Xhigh reasoning effort. Shuri runs a 4-bit file with Qwen's default thinking settings, so its score could be lower. I haven't measured that.
 
 ## The price is memory
