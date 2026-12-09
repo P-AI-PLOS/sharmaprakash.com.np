@@ -7,14 +7,14 @@ categories: ["ai"]
 tags: ["local AI", "DGX Spark", "inference", "concurrency", "Inkling", "GLM"]
 excerpt: "Mia's AI Lab publishes more than model recommendations for DGX Spark. Its per-stream results and request-slot behaviour show what matters when people share an endpoint."
 series: local-ai-toolkit
-seriesOrder: 5
+seriesOrder: 4
 ---
 
 [Mia's “Best models to run on your DGX Spark(s)” table](https://x.com/MiaAI_lab/status/2125975423964082600) is a useful starting point for choosing a model. For a shared endpoint, I would start with a different question: what happens when someone else sends a request while yours is still running?
 
 The distinction matters for a small team, and for agents sharing a service. A machine can produce more tokens in total while each reply arrives more slowly. It can also refuse the next request altogether. Mia's AI Lab's recipes contain the per-stream measurements and serving details needed to read beyond the headline rate.
 
-These are Mia's measurements, not a DGX Spark test from my homelab. My [Inkling 2 Mini versus Qwen run on Shuri](/ai/inkling-2-mini-vs-qwen-on-shuri/) is a separate, non-Spark experiment—not a hardware comparison with these results.
+These are Mia's measurements, not a DGX Spark test from my homelab. My [Inkling 2 Mini versus Qwen3.8-27B run on Shuri](/ai/inkling-2-mini-vs-qwen-on-shuri/) is a separate, non-Spark experiment—not a hardware comparison with these results.
 
 ## More output does not mean a faster reply
 

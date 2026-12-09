@@ -1,0 +1,141 @@
+---
+title: "A Bigger File, Faster Again: Qwen4-35B-A3B on Shuri"
+date: "2026-12-09T20:00:00+05:45"
+directory: ai
+category: ["AI"]
+categories: ["ai"]
+excerpt: "Two weeks after Inkling 2 Mini won Shuri, a model twice its size took the slot. It writes about 40% faster, and a day of tuning added nearly half again. The price is memory."
+tags: ["local AI", "homelab", "Qwen4-35B-A3B", "Inkling", "Qwen3.8-27B", "llama.cpp", "Vulkan", "MoE"]
+series: local-model-benchmarks
+seriesOrder: 2
+cover: "/images/blog/ai/qwen4-35b-a3b-on-shuri.png"
+thumb: "/images/blog/ai/qwen4-35b-a3b-on-shuri.png"
+use_featured_image: true
+draft: false
+---
+
+I asked Qwen4-35B-A3B the same first question I'd asked Inkling 2 Mini: the sum of 17 and 25. It also said **42**, from a pair of files that together take up twice the room Inkling did.
+
+Two weeks ago I [compared Inkling 2 Mini with Qwen3.8-27B on Shuri](/ai/inkling-2-mini-vs-qwen-on-shuri/) and kept Inkling, because the slightly bigger file answered three times as fast. On 4 December I replaced it with Qwen4-35B-A3B, and the pattern repeated. The file grew again and the answers got quicker again.
+
+## Twice the shelf space
+
+Shuri is still the Minisforum UM880 Plus: a Ryzen 7 8845HS, 64 GB of DDR5, and a Radeon 780M that borrows from that memory. I run the [Unsloth `UD-Q4_K_XL` GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF), which comes as two files. The first holds the model's weights, 24.7 GB. The second is an 11.5 GB n-gram embedding table, which Qwen calls the engram: ten million bigrams and trigrams that the model looks up at its second layer. llama-bench reports the pair as 33.74 GiB. Inkling's single file was 16.41 GiB.
+
+Like Inkling, Qwen4-35B-A3B is a mixture-of-experts model. Qwen lists 35 billion parameters with 3 billion active per token, plus 20 billion in the n-gram table and 2 billion in a multi-token prediction (MTP) layer. That's why llama-bench counts about 56 billion parameters in total. Like last time, I measured the whole setup, so I can't assign the speed to any one of those numbers. [A primer on model files and mixture of experts](/ai/gguf-quantization-dense-moe-model-files/)
+
+The n-gram table doesn't need the GPU. The service keeps it in system RAM with `--override-tensor per_layer_token_embd=CPU` and puts everything else on the 780M.
+
+## Same command, third model
+
+I ran the same llama-bench command as last time and added only that override. Writing 128 tokens now takes **under 7 seconds** with MTP off, down from under 10 with Inkling and about 31 with Qwen3.8-27B.
+
+| Model · llama.cpp Vulkan | Read 512 tokens | Write 128 tokens at short context | Write after a 4,096-token prefix |
+| --- | ---: | ---: | ---: |
+| **Qwen4-35B-A3B** `UD-Q4_K_XL` | **343.08 tok/s** | **18.95 tok/s** | **18.18 tok/s** |
+| Inkling 2 Mini `IQ4_NL` | 160.49 tok/s | 13.48 tok/s | 11.35 tok/s |
+| Qwen3.8-27B `Q4_K_M` | 94.86 tok/s | 4.14 tok/s | — |
+
+Qwen4-35B-A3B reads a prompt more than twice as fast as Inkling did. Context matters less to it, too. After a 4,096-token prefix it loses 4% of its writing speed, where Inkling lost 16%. On install day a run after a 16,384-token prefix still wrote at 19.4 tok/s. Three layers in four use Gated DeltaNet, a linear-attention design with a fixed-size state; the fourth uses Qwen's sparse attention. That fits what I saw, but I haven't tested it on its own.
+
+## The numbers, if you want to rerun it
+
+The Qwen4-35B-A3B rows come from llama.cpp b12973 on 9 December. The other two rows are from b12651 in November, because Qwen4 support landed after that build. Some of the difference may be the newer build. Everything else matched: full GPU offload, Flash Attention, eight CPU threads, three runs each, and the averages shown. I stopped the live service for the benchmark, so nothing else was using the GPU. Earlier that day, before the update described below, the older copy of the weights measured 350.81 and 19.37. On install day it measured 379 tok/s reading and 20.3 writing, so expect some noise between sessions. [llama.cpp b12973](https://github.com/ggml-org/llama.cpp/releases/tag/b12973)
+
+```sh
+llama-bench -m "$model" -p 512 -n 128 -ngl 99 -t 8 -fa on -r 3 \
+  -ot per_layer_token_embd=CPU
+llama-bench -m "$model" -p 0 -n 128 -d 4096 -ngl 99 -t 8 -fa on -r 3 \
+  -ot per_layer_token_embd=CPU
+```
+
+Point `model` at the first of the two GGUF files. llama.cpp finds the second one beside it. These are throughput tests for text on one machine. Model quality would need a different experiment.
+
+## The update that made it faster again
+
+Three days after I installed it, Unsloth published an "official Qwen4 MTP update" for these GGUFs. The multi-token prediction layer lives inside the weights file, so I downloaded the new 24.7 GB file and kept the old one. The n-gram table didn't change. [Unsloth's MTP guide](https://unsloth.ai/docs/models/qwen4#mtp-speculative-decoding)
+
+MTP lets the model guess a few tokens ahead and then check them all in one pass. Every guess it accepts is a token it didn't have to write one at a time. On install day the old layer reached 21–21.5 tok/s with about 39% of its guesses accepted. That gain seemed too small for the extra moving part, so I left it off.
+
+With MTP off, the update changed nothing that matters: the new file benchmarks within about 2% of the old one. With MTP on, I gave both files the same three prompts, two runs each: a Python function with tests, a short story and a word problem about two trains. Each answer was 512 tokens, written greedily at temperature 0, one request at a time.
+
+| Writing 512 tokens · tok/s (guesses accepted) | MTP off | MTP, 2-token guesses | MTP, 3-token guesses |
+| --- | ---: | ---: | ---: |
+| Before the update | 18.48 | 23.81 (61%) | 21.17 (45%) |
+| **After the update** | 18.41 | **25.30 (66%)** | 25.03 (58%) |
+
+The new layer guesses better at both lengths. With 2-token guesses it writes **37% faster than MTP off**. What I asked for mattered as much as the file. The train problem reached 30.5 tok/s with 3-token guesses, and the story managed 19.1, barely more than with MTP off. A story has fewer predictable next words than a sum. With the old layer, longer guesses were a loss: 3 tokens per guess was slower than 2.
+
+Those were single requests with greedy sampling. The service runs two slots and samples at temperature 1.0, which usually accepts fewer guesses, so I tested that setup too: 262,144 tokens of context across two slots, the same three prompts and 512-token answers.
+
+| Service settings, temperature 1.0 | MTP off | MTP, 2-token guesses |
+| --- | ---: | ---: |
+| One request | 18.87 tok/s | **24.32 tok/s** (60% accepted) |
+| Two requests at once, each | 14.71 tok/s | **15.81 tok/s** |
+| GPU-mapped memory | 25.6 GiB | 27.5 GiB |
+
+The gain shrinks when two requests share the GPU, because both are already competing for its compute and drafting needs more. It's still a gain, and the extra 1.9 GiB still leaves about 2 GiB under the cap, so MTP is now on for Shuri's service with `--spec-type draft-mtp --spec-draft-n-max 2`.
+
+## Faster again by the evening
+
+The model file was only part of it. On the same day, a newer llama.cpp build and one more drafting flag took Shuri's answers from 18.9 to 27.6 tokens a second, without touching the hardware or the weights.
+
+[![Qwen4-35B-A3B on Shuri, one request, tokens per second, 9 December 2026: install day with MTP off on llama.cpp b12973, 18.87; with the updated MTP layer, 24.32 (+29%); on llama.cpp b13098, 26.80 (+10%); with probabilistic drafting, 27.64 (+3%), which is what runs now.](/images/blog/ai/qwen4-shuri-tuning-2026-12-09.svg)](/images/blog/ai/qwen4-shuri-tuning-2026-12-09.svg)
+
+| Step · service settings, temperature 1.0 | One request | Two at once, each |
+| --- | ---: | ---: |
+| Install day: llama.cpp b12973, MTP off | 18.87 tok/s | 14.71 tok/s |
+| + the updated MTP layer, 2-token guesses | 24.32 tok/s | 15.81 tok/s |
+| + llama.cpp b13098 | 26.80 tok/s | 17.59 tok/s |
+| + `--spec-draft-sampling probabilistic` | **27.64 tok/s** | **18.04 tok/s** |
+
+The newer build is faster on its own, too. The same llama-bench command on b13098 reads 512 tokens at 385.01 tok/s, writes 128 at 20.64, and writes after a 4,096-token prefix at 20.02, up from 343.08, 18.95 and 18.18. Its release notes include an MTP fix for Qwen4 and Vulkan shader changes for AMD's RDNA3 and RDNA4 GPUs, the family the 780M belongs to. I didn't test which change did what.
+
+Probabilistic drafting samples the guesses instead of always taking the most likely one, then checks them by rejection sampling. Answers come from the same distribution as without drafting, and more of the guesses were accepted: 65% instead of 63%. It's a small gain, about the size of the run-to-run noise for one request, and 5% with two requests at once. I measured that last step on b13099, which benchmarked the same as b13098.
+
+Some things didn't help. Keeping the n-gram table resident in memory changed nothing, because Linux had already cached the file. Neither did the two Vulkan matrix-vector switches I tried, `GGML_VK_FORCE_MMVQ` and `GGML_VK_DISABLE_MMVQ`. Three-token guesses were still slower than two with the fixed MTP code. And reading a 12,046-token prompt took about 326 tokens a second with or without any of it.
+
+## How much model that buys
+
+Speed is only half of the question. The other half is how capable the local model is next to the ones I pay for. For that I use the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/qwen4-35b-a3b), which runs each model through the same set of reasoning, coding, agentic and knowledge tests and reports one score.
+
+[![Artificial Analysis Intelligence Index v5.0.2, read 9 December 2026: Claude Fable 5.2 Max 65, GPT-6.2 Astra Max 62, Gemini 4 Neon Xhigh 62, Claude Opus 5.5 Max 59, GPT-6.2 Sol Max 57, Claude Sonnet 5.5 Max 55, Claude Haiku 5.5 Max 37, Grok 4.7 Xhigh 35, Qwen4-35B-A3B Xhigh 25, Inkling 2 Mini 20.](/images/blog/ai/aa-intelligence-index-2026-12-09.svg)](/images/blog/ai/aa-intelligence-index-2026-12-09.svg)
+
+Qwen4-35B-A3B scores **25**, up from Inkling 2 Mini's 20. Artificial Analysis puts that well above the median of 11 for open-weights models between 4 and 40 billion parameters. The frontier models in my subscriptions score 55 to 65, more than twice as much, and even Claude Haiku 5.5 scores 37. So Shuri runs a capable model, and it still isn't close to what I'd hand a hard problem.
+
+The comparison that matters more for a homelab is against other open-weights models, the ones I could download. Artificial Analysis keeps a [separate open-weights leaderboard](https://artificialanalysis.ai/models/open-source?openness=openness-vs-intelligence), with each model's size beside its score.
+
+[![Open-weights models on the Artificial Analysis Intelligence Index v5.0.2, read 9 December 2026, with total and active parameters: Kimi K3.1 Pro 47 (2.8T / 104B), Amazon Ergo 38 (1.1T / 55B), Tencent Hy4 35 (774B / 50.2B), Ling 3.2 Flash 33 (560B / 25B), DeepSeek V4.1 Flash Max 32 (552B / 16B), Inkling 2 Small 31 (594B / 17B), Mistral Large 4 High 26 (1.1T / 52B), Qwen4-35B-A3B Xhigh 25 (35B / 3B), K2 Horizon 375B A23B 18, Beam 1.0 18 (501B / 23B), Nemotron 3.5 Super VL 14 (120B / 12B).](/images/blog/ai/aa-open-weights-index-2026-12-09.svg)](/images/blog/ai/aa-open-weights-index-2026-12-09.svg)
+
+Every open model that scores higher has between 552 billion and 2.8 trillion parameters. Qwen4-35B-A3B has 35 billion, and it's the only model on the list small enough to run on Shuri. Within 22 points of the best open model and a fraction of its size is a good place to be for a mini PC.
+
+These scores come from hosted endpoints; Qwen4-35B-A3B's was measured at its Xhigh reasoning effort. Shuri runs a 4-bit file with Qwen's default thinking settings, so its score could be lower. I haven't measured that.
+
+## The price is memory
+
+Inkling left room for other models. Qwen4-35B-A3B doesn't. With two request slots, 131,072 tokens each, Q8_0 KV caches and MTP, the service on b13098 uses about 26.8 GiB of GPU-addressable memory, out of a cap of 29.8 GiB. That cap is the kernel's default for GTT, the system memory the GPU can map: half of RAM. Another 11.7 GB of system RAM holds the n-gram table and CPU buffers. Shuri also runs a CI virtual machine of about 14 GB, which leaves about 8 GB of headroom.
+
+So Qwen4-35B-A3B is the only model Shuri runs now. Bonsai 2 and Inkling 2 Mini are switched off, and Ollama's larger models can't load beside it. Their files are still on disk for a rollback. Two requests at once each get about 18 tok/s. A third request waits in line.
+
+## What a dedicated GPU would do
+
+In October I wrote that an Intel Arc Pro B70 was [on its way to sit beside Shuri](/homelab/my-homelab-10g-minisforum-upgrade/), so I looked up what other people get from this model on a discrete card. These are their numbers, not mine, from the first week of December. Builds, quantizations and drafting settings vary, so treat them as rough reference points, not a matched benchmark.
+
+| GPU · memory bandwidth | Write, MTP off | Write, with drafting | Read 512 tokens | Setup |
+| --- | ---: | ---: | ---: | --- |
+| **Radeon 780M (Shuri)** · ~90 GB/s shared | **18.95 tok/s** | **25.3 tok/s** | **343 tok/s** | llama.cpp Vulkan, `UD-Q4_K_XL`, this post |
+| RTX 3090 · 936 GB/s | 102.7 tok/s | — | 2,596 tok/s | llama.cpp Vulkan, `UD-Q4_K_M` · [kimono-oyaji](https://kimono-oyaji.com/en/qwen4-35b-a3b-rtx3090-vs-qwen38-27b-en/) |
+| RTX 3090 · 936 GB/s | 122.3 tok/s | 177.7 tok/s (MTP, 2 tokens) | 3,051 tok/s | llama.cpp CUDA, `UD-IQ4_XS` · [sudoingX](https://github.com/sudoingX/qwen4-35b-mtp) |
+| Radeon AI PRO R9700 · 640 GB/s | 75.9 tok/s | 85 tok/s (MTP, 1 token) | — | llama.cpp Vulkan, `UD-Q4_K_XL` · [llamaperf](https://llamaperf.com/gpu/radeon-ai-pro-r9700-32gb) |
+| Arc Pro B70 · 608 GB/s | 83.6 tok/s | — | 1,855 tok/s | llama.cpp Vulkan, `Q4_K_M` · [Hugging Face](https://huggingface.co/foobarbif/Qwen4-35B-A3B-B70-GGUF) |
+| Arc Pro B70 · 608 GB/s | 77.5 tok/s | 115.8 tok/s (MTP, `UD-IQ4_XS`) | — | Strata, `UD-Q4_K_XL` · [Strata #7973](https://github.com/Niko1221/Strata/issues/7973) |
+
+On llama.cpp, each card writes four to six and a half times as fast as the 780M, and reads a prompt five to nine times as fast. Their memory moves data seven to ten times as fast as Shuri's shared DDR5, so the cards don't turn all of that bandwidth into tokens yet. Every one of these setups keeps the n-gram table in system RAM, as Shuri does, so the 32 GB cards need about 20 GB of card memory for the weights and the rest for context.
+
+Drafting numbers are the hardest to compare. Mine come from greedy 512-token chat answers, and the others use their own prompts and draft lengths. On the Arc B70, llama.cpp's SYCL backend [fell back to the CPU for this model](https://huggingface.co/foobarbif/Qwen4-35B-A3B-B70-GGUF) at 2.35 tok/s, which is why both B70 rows use Vulkan or Strata.
+
+## What's plugged in now
+
+Qwen4-35B-A3B starts with Shuri on the port Bonsai 2 used. Open WebUI, my LiteLLM gateway and the model relay on my homelab server all point at it, and each was checked with a live completion when I switched. A tool-call request came back correct at 20.4 tok/s.
+
+I haven't tested vision, because I didn't download the projector files, I haven't tested long-context quality at 131,072 tokens per slot, and I haven't yet checked that my Hermes agents start cleanly on it. The stopwatch says this is the fastest model Shuri has run, and after a day of tuning, a single answer now arrives at about 27 tok/s. Whether it's the best one needs a test the stopwatch can't run.

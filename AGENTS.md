@@ -58,6 +58,23 @@ come from `--dur-*` / `--ease-*`. Respect `prefers-reduced-motion`.
 **URLs are locked** (`/blog/page/N/`, `/category/.../`, post URLs). Rename files
 freely, never change route paths — they're indexed.
 
+**Posts about open-weights models.** Any post that introduces, benchmarks or
+recommends an open-weights model must show where it stands on capability, not
+only speed. Use Artificial Analysis as the source:
+- the model's own page, `https://artificialanalysis.ai/models/<model-slug>`,
+  for its Intelligence Index against the frontier models people pay for;
+- the open-weights leaderboard,
+  `https://artificialanalysis.ai/models/open-source?openness=openness-vs-intelligence`,
+  for its rank among open models, with total and active parameters.
+
+Draw both as charts with `scripts/images/render-model-index-chart.mjs`: add a
+new dated entry, and never edit a published one. Link both pages in the post. In
+the text, state the index version, the date read and the reasoning setting
+measured. Copy numbers exactly as the pages show them, and say when a model
+isn't listed rather than estimating its score. Their scores come from hosted
+endpoints, not the local quantized file, so say that too. See
+`src/content/posts/2026-12-09-qwen4-35b-a3b-on-shuri.md` for the pattern.
+
 ## Things to NOT do
 
 - No CSS-in-JS, no runtime UI framework, no `framer-motion`.
