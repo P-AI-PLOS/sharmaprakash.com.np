@@ -548,15 +548,16 @@ function shuriDecode() {
 
 function shuriQwen4Decode() {
   return decodeBars([
-    { label: "Qwen4-35B-A3B", rate: 18.95, color: palette.amber500 },
-    { label: "Inkling 2 Mini", rate: 13.48, color: palette.ink400 },
-    { label: "Qwen3.8-27B", rate: 4.14, color: palette.ink400 },
-  ], 22);
+    { label: "Qwen4-35B-A3B · tuned, MTP", rate: 27.64, color: palette.amber500 },
+    { label: "Qwen4-35B-A3B · llama-bench", rate: 18.95, color: palette.amber300 },
+    { label: "Inkling 2 Mini · llama-bench", rate: 13.48, color: palette.ink400 },
+    { label: "Qwen3.8-27B · llama-bench", rate: 4.14, color: palette.ink400 },
+  ], 30, { title: "Writing speed on Shuri · tok/s", rowGap: 92, top: 248 });
 }
 
-function decodeBars(results, scale) {
+function decodeBars(results, scale, { title = "Short-context generation · tok/s", rowGap = 115, top = 263 } = {}) {
   const rows = results.map(({ label, rate, color }, index) => {
-    const y = 263 + index * 115;
+    const y = top + index * rowGap;
     const width = rate / scale * 585;
     return `<text x="986" y="${y}" font-family="Arial" font-size="29" font-weight="700" fill="${palette.navy}">${escapeXml(label)}</text>
       <rect x="986" y="${y + 20}" width="585" height="27" rx="13" fill="${palette.ink100}"/>
@@ -564,7 +565,7 @@ function decodeBars(results, scale) {
       <text x="1660" y="${y + 45}" text-anchor="end" font-family="Arial" font-size="32" font-weight="700" fill="${palette.navy}">${rate.toFixed(2)}</text>`;
   }).join("");
   return `<rect x="928" y="137" width="795" height="475" rx="30" fill="${palette.surface}" stroke="${palette.ink200}" stroke-width="2" filter="url(#mini-shadow)"/>
-    <text x="986" y="205" font-family="Arial" font-size="31" font-weight="700" fill="${palette.navy}">Short-context generation · tok/s</text>
+    <text x="986" y="205" font-family="Arial" font-size="31" font-weight="700" fill="${palette.navy}">${escapeXml(title)}</text>
     ${rows}`;
 }
 
