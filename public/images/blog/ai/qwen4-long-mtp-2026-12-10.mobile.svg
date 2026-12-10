@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 638" width="540" height="638" font-family="Inter, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Long reasoning answers on Shuri · one request, tok/s: MTP off · whole answer 17.83, MTP on · whole answer 25.7, MTP off · 8K–16K tokens in 17.43, MTP on · 8K–16K tokens in 25.55</title>
+  <rect x="1" y="1" width="538" height="636" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="28" y="50" font-size="27" font-weight="700" fill="#1E293B">Long reasoning answers on Shuri</text>
+  <text x="28" y="84" font-size="27" font-weight="700" fill="#1E293B">· one request, tok/s</text>
+  <text x="28" y="126" font-size="21" fill="#1E293B">MTP off · whole answer</text>
+  <rect x="28" y="138" width="398.4" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="28" y="138" width="236.8" height="26" rx="13" fill="#64748B"/>
+  <text x="274.8" y="159" font-size="22" font-weight="700" fill="#1E293B">17.83</text>
+  <text x="28" y="190" font-size="19" fill="#475569">17.80–17.88</text>
+  <text x="28" y="234" font-size="21" fill="#1E293B" font-weight="700">MTP on · whole answer</text>
+  <rect x="28" y="246" width="398.4" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="28" y="246" width="341.3" height="26" rx="13" fill="#F59E0B"/>
+  <text x="379.3" y="267" font-size="22" font-weight="700" fill="#1E293B">25.70</text>
+  <text x="28" y="298" font-size="19" fill="#B45309" font-weight="700">+44%</text>
+  <text x="28" y="342" font-size="21" fill="#1E293B">MTP off · 8K–16K tokens in</text>
+  <rect x="28" y="354" width="398.4" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="28" y="354" width="231.5" height="26" rx="13" fill="#64748B"/>
+  <text x="269.5" y="375" font-size="22" font-weight="700" fill="#1E293B">17.43</text>
+  <text x="28" y="406" font-size="19" fill="#475569">17.34–17.59</text>
+  <text x="28" y="450" font-size="21" fill="#1E293B" font-weight="700">MTP on · 8K–16K tokens in</text>
+  <rect x="28" y="462" width="398.4" height="26" rx="13" fill="#F1F5F9"/>
+  <rect x="28" y="462" width="339.3" height="26" rx="13" fill="#F59E0B"/>
+  <text x="377.3" y="483" font-size="22" font-weight="700" fill="#1E293B">25.55</text>
+  <text x="28" y="514" font-size="19" fill="#B45309" font-weight="700">+47%, no fade</text>
+  <text x="28" y="560" font-size="18" fill="#475569">Shuri, 10 December 2026: llama.cpp b13098,</text>
+  <text x="28" y="584" font-size="18" fill="#475569">thinking on, temperature 1.0, three</text>
+  <text x="28" y="608" font-size="18" fill="#475569">14.6K–16.4K-token answers.</text>
+</svg>

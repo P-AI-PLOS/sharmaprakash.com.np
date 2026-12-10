@@ -1,6 +1,7 @@
 ---
 title: "A Bigger File, Faster Again: Qwen4-35B-A3B on Shuri"
 date: "2026-12-09T20:00:00+05:45"
+last_modified_at: "2026-12-10T12:50:00+05:45"
 directory: ai
 category: ["AI"]
 categories: ["ai"]
@@ -98,6 +99,23 @@ Probabilistic drafting samples the guesses instead of always taking the most lik
 
 Some things didn't help. Keeping the n-gram table resident in memory changed nothing, probably because Linux keeps most of the file cached anyway: right after a restart, 79% of it was already in the page cache. Neither did the two Vulkan matrix-vector switches I tried, `GGML_VK_FORCE_MMVQ` and `GGML_VK_DISABLE_MMVQ`. Three-token guesses were still slower than two with the fixed MTP code. And reading a 12,046-token prompt took about 326 tokens a second with or without any of it.
 
+## Does it hold on long answers?
+
+*Added 10 December 2026.* Every MTP number above comes from 512-token answers. A reader asked about long outputs: on their 9070 XT, MTP looked great in a short test, but over a full run with long reasoning chains it made no difference at all. So I checked on Shuri. I wrote three hard prompts of my own, in maths, physics and algorithms, and let the model think. The answers ran to 14,600–16,400 tokens. I ran each prompt once with the service as it runs now and once with the three MTP flags removed, one request at a time, at temperature 1.0 on b13098.
+
+[![Long reasoning answers on Shuri, one request, tokens per second, llama.cpp b13098, thinking on, temperature 1.0, three answers of 14.6K–16.4K tokens. MTP off over the whole answer 17.83 (17.80–17.88); MTP on 25.70, 44% faster. MTP off between 8K and 16K tokens in 17.43 (17.34–17.59); MTP on 25.55, 47% faster.](/images/blog/ai/qwen4-long-mtp-2026-12-10.svg)](/images/blog/ai/qwen4-long-mtp-2026-12-10.svg)
+
+| Long answer, one request | MTP off | MTP on |
+| --- | ---: | ---: |
+| Maths | 17.82 tok/s | 27.11 tok/s (84% accepted) |
+| Physics | 17.88 tok/s | 25.45 tok/s (74% accepted) |
+| Algorithms | 17.80 tok/s | 24.54 tok/s (70% accepted) |
+| From 8K to 16K tokens in, mean | 17.43 tok/s | **25.55 tok/s** |
+
+On Shuri the gain holds: about 44% over the whole answer, and it doesn't fade with depth. Both arms slow by about 1 tok/s as the context fills, but between 8K and 16K tokens in, MTP is still 47% ahead. That's more than the 37% from short greedy answers, though the prompts and sampling differ. I also reran the physics prompt with MTP on after restoring the service, and it came in at 26.68. Another test request shared the GPU for 2 of the maths run's 10 minutes, and I've kept that run in: sharing could only have lowered its number. By this time the service also had a small coding adapter loaded, which I'll write about in the next post.
+
+I can only speak for this GPU. With about 90 GB/s of shared memory, the 780M spends most of each token waiting for weights, so checking two drafted tokens in the same pass costs little.
+
 ## Strata, second try
 
 Last time [Strata](https://github.com/Niko1221/Strata/releases/tag/v0.2.29) read Inkling's prompts faster and wrote its answers slower. Its v0.2.29 release has a Qwen4 engine that can use the same Unsloth files, so I built it from source for the 780M, which Strata supports only as an [experimental, opt-in port](https://github.com/Niko1221/Strata/blob/v0.2.29/docs/RADEON_780M.md).
@@ -167,4 +185,4 @@ The real workload is my Pi coding agents. Since the switch, the factory's coding
 
 Long context holds up, at least for finding things. I hid random codes in text from *Moby-Dick* at 10%, 50% and 90% of the way through prompts of 32,000, 64,000 and 116,500 tokens, and asked for each one back. It got all nine, plus a tenth question that needed two codes from opposite ends of a 64,000-token prompt. That's one try per question and a lookup, not reasoning over the whole text. It's also slow: reading a 116,500-token prompt took about ten and a half minutes, at roughly 183 tok/s. A full 131,072-token slot couldn't fit the prompt plus an answer, so I stopped just short of it.
 
-I haven't tested vision yet; the projector file is downloaded for the next round. The stopwatch says this is the fastest model Shuri has run, and after a day of tuning, a single answer now arrives at about 27 tok/s. Whether it's the best one needs a test the stopwatch can't run.
+Since 10 December it also reads images. The 858 MiB image encoder fits on the GPU beside everything else, with about half a GiB to spare. It got all 12 of my test questions right, from reading a code exactly to reading values off this post's charts, and text speed didn't change. The next post has the details. The stopwatch says this is the fastest model Shuri has run, and after a day of tuning, a single answer now arrives at about 27 tok/s. Whether it's the best one needs a test the stopwatch can't run.

@@ -59,6 +59,19 @@ export const CHARTS = {
       { label: "+ probabilistic drafting", value: 27.64, local: "+3% · runs on Shuri now" },
     ],
   },
+  "qwen4-long-mtp-2026-12-10": {
+    title: "Long reasoning answers on Shuri · one request, tok/s",
+    source: "Shuri, 10 December 2026: llama.cpp b13098, thinking on, temperature 1.0, three 14.6K–16.4K-token answers.",
+    out: "public/images/blog/ai/qwen4-long-mtp-2026-12-10.svg",
+    max: 30,
+    decimals: 2,
+    rows: [
+      { label: "MTP off · whole answer", value: 17.83, note: "17.80–17.88" },
+      { label: "MTP on · whole answer", value: 25.7, local: "+44%" },
+      { label: "MTP off · 8K–16K tokens in", value: 17.43, note: "17.34–17.59" },
+      { label: "MTP on · 8K–16K tokens in", value: 25.55, local: "+47%, no fade" },
+    ],
+  },
   "aa-open-weights-index-2026-12-09": {
     title: "Open-weights models · Intelligence Index v5.0.2",
     source: "Source: artificialanalysis.ai/models/open-source, read 9 December 2026. Labels show total / active parameters.",
