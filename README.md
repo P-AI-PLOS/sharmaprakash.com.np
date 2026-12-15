@@ -47,4 +47,4 @@ the writing in `src/content/`, the copy in `src/data/`, or any of the images and
 media. If you reuse the design, strip the content and replace it with your own.
 
 If you want to quote or adapt a post, short attributed quotations are fine under
-fair use; for anything beyond that, ask first: prakash@tremark.com.np.
+fair use; for anything beyond that, ask first: prakash@truemark.com.np.

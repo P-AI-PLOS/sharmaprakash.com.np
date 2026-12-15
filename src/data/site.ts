@@ -51,7 +51,7 @@ export const information = {
     linkedin: "https://linkedin.com/in/poudelprakash",
   },
   phoneNumbers: ["+977-9803572935"],
-  emailAddress: ["prakash@tremark.com.np"],
+  emailAddress: ["prakash@truemark.com.np"],
 } as const;
 
 export const professionalByline = [information.currentRole, information.currentCompany]
