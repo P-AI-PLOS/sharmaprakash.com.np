@@ -73,7 +73,9 @@ SWE-Bench Verified is a tie at 75.7 against 76.0, with Inkling 2 Mini still the 
 
 No suite in this set reports all three. Qwen4 is absent from the SWE and GPQA rows; Glimmer is absent from the agentic ones; Cascade-3 is the only model that appears on every row the other two touch. That is itself a finding: each lab publishes where it is strong, and a purchase decision has to be made from a matrix with holes in it.
 
-What the matrix also does not cover: matched runs on one card (that is what my running log is for), instruction-following and tool-calling suites beyond Tau3 and BrowseComp, and code quality past SWE — review, long-horizon maintenance, whether the agent leaves the tree tidy. Speed and memory are not in the matrix at all.
+Meta's card covers the agent side NVIDIA's does not, with the same rival columns at Xhigh: AA-Briefcase v1.1 Elo (Glimmer 1547, Qwen4 1485, Qwen3.8 1391, Inkling 1263), AutomationBench (65.0, 57.9, 48.2, 41.8), Agent's Last Exam v1.1 (39.7, 28.9, 24.8, 20.7) and DeepSearchQA (90.7, 88.6, 85.2, 87.2). Glimmer leads all four and Qwen4 beats both smaller rivals on each — the clearest ordering this post has, on the suites that most resemble an actual agent.
+
+What the matrix also does not cover: matched runs on one card (that is what my running log is for), instruction-following and tool-calling suites beyond Tau3, BrowseComp and the AA agent set, and code quality past SWE — review, long-horizon maintenance, whether the agent leaves the tree tidy. Speed and memory are not in the matrix at all.
 
 ## The capability index — and who is not on it
 
