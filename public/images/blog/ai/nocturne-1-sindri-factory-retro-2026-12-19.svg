@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Nocturne 1 Sindri factory retro</title>
+  <desc id="desc">Timeline showing three attempts, two failures from model backend errors, and one successful merged run.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <style>
+      .mono{font: 24px ui-monospace, SFMono-Regular, Menlo, monospace; fill:#cbd5e1}
+      .label{font: 28px Inter, Arial, sans-serif; fill:#e2e8f0}
+      .small{font: 22px Inter, Arial, sans-serif; fill:#94a3b8}
+      .title{font: 700 52px Inter, Arial, sans-serif; fill:#f8fafc}
+      .sub{font: 28px Inter, Arial, sans-serif; fill:#93c5fd}
+    </style>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="48" y="48" width="1104" height="534" rx="24" fill="none" stroke="#334155" stroke-width="2"/>
+  <text x="96" y="120" class="title">Nocturne 1: one change, three attempts</text>
+  <text x="96" y="165" class="sub">Sindri factory retro — add-achievements-and-stats (9 tasks)</text>
+
+  <line x1="120" y1="360" x2="1080" y2="360" stroke="#475569" stroke-width="4"/>
+  <circle cx="180" cy="360" r="14" fill="#f87171"/>
+  <circle cx="430" cy="360" r="14" fill="#fbbf24"/>
+  <circle cx="720" cy="360" r="14" fill="#fb7185"/>
+  <circle cx="980" cy="360" r="14" fill="#4ade80"/>
+
+  <text x="120" y="270" class="label">Attempt 1</text>
+  <text x="120" y="305" class="small">05:46–07:30 (+0545)</text>
+  <text x="120" y="420" class="mono">503 model loading</text>
+  <text x="120" y="452" class="small">0 commits saved</text>
+
+  <text x="370" y="270" class="label">Heal</text>
+  <text x="370" y="305" class="small">auto-continue</text>
+  <text x="370" y="420" class="mono">backend outage</text>
+  <text x="370" y="452" class="small">clean restart</text>
+
+  <text x="640" y="270" class="label">Attempt 2</text>
+  <text x="640" y="305" class="small">07:32–12:24</text>
+  <text x="640" y="420" class="mono">500 connection error</text>
+  <text x="640" y="452" class="small">5 task commits saved</text>
+
+  <text x="900" y="270" class="label">Attempt 3</text>
+  <text x="900" y="305" class="small">12:36–14:26 merge</text>
+  <text x="900" y="420" class="mono">PR #30 merged</text>
+  <text x="900" y="452" class="small">9/9 tasks, CI green</text>
+
+  <text x="96" y="545" class="small">Lesson: preflight the model, checkpoint progress, make OpenSpec ripples explicit.</text>
+</svg>
