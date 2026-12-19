@@ -56,6 +56,39 @@ const textWidth = (s, size) => String(s).length * size * 0.56;
 const fmt = (v, d) => (d == null ? String(v) : v.toFixed(d));
 
 export const VISUALS = {
+  "agentic-cascade-vs-qwen4-2026-12-19": {
+    kind: "pairs",
+    title: "Agentic coding: Cascade-3 30B-A3B vs Qwen4-35B-A3B",
+    source: "Compiled 19 December 2026 from the vendors' release benchmarks. Evaluation setups vary by model; scores are not fully comparable.",
+    out: "public/images/blog/ai/agentic-cascade-vs-qwen4-2026-12-19.svg",
+    series: [
+      { label: "Cascade-3 (30B-A3B)", fill: "a" },
+      { label: "Qwen4-35B-A3B", fill: "now" },
+    ],
+    rows: [
+      { label: "DeepSWE v1.1", shown: ["55.4", "61.8"], values: [55.4, 61.8] },
+      { label: "Terminal-Bench 2.1", shown: ["85.3", "85.7"], values: [85.3, 85.7] },
+      { label: "Terminal-Bench 4.0", shown: ["19.1", "19.9"], values: [19.1, 19.9] },
+      { label: "NL2RepoBench", shown: ["55.6", "51.7"], values: [55.6, 51.7] },
+    ],
+  },
+  "swe-cascade-vs-glimmer-2026-12-19": {
+    kind: "pairs",
+    title: "Software engineering and knowledge: Cascade-3 30B-A3B vs Muse Glimmer 1.5 30B",
+    source: "Compiled 19 December 2026 from vendor model cards; Glimmer's DeepSWE from its own card. Setups vary; scores are not fully comparable.",
+    out: "public/images/blog/ai/swe-cascade-vs-glimmer-2026-12-19.svg",
+    series: [
+      { label: "Cascade-3 (30B-A3B)", fill: "a" },
+      { label: "Muse Glimmer 1.5 30B", fill: "b" },
+    ],
+    rows: [
+      { label: "DeepSWE v1.1", shown: ["55.4", "74.1"], values: [55.4, 74.1] },
+      { label: "SWE-Bench Verified", shown: ["75.7", "76.0"], values: [75.7, 76.0] },
+      { label: "SWE-Bench Pro v1", shown: ["59.4", "51.2"], values: [59.4, 51.2] },
+      { label: "SWE-Bench Multilingual", shown: ["73.1", "66.9"], values: [73.1, 66.9] },
+      { label: "GPQA-Diamond", shown: ["84.8", "83.5"], values: [84.8, 83.5] },
+    ],
+  },
   "qwen4-shuri-files-2026-12-09": {
     kind: "files",
     title: "Qwen4-35B-A3B on Shuri: two files, two places",

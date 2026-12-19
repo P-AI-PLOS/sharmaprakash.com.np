@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 582" width="1200" height="582" font-family="Inter, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Artificial Analysis Intelligence Index v5.1: Claude Fable 5.2 Max 62, GPT-6.3 Astra Max 61, Gemini 4 Neon Xhigh 59, Claude Opus 5.5 Max 55, GPT-6.2 Sol Max 54, Grok 4.7 Xhigh 34, Muse Glimmer 1.5 Xhigh 31, Qwen4-35B-A3B Xhigh 24</title>
+  <rect width="1200" height="582" rx="24" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="40" y="56" font-size="28" font-weight="700" fill="#1E293B">Artificial Analysis Intelligence Index v5.1</text>
+  <text x="330" y="123" text-anchor="end" font-size="21" fill="#1E293B">Claude Fable 5.2 Max</text>
+  <rect x="354" y="104" width="636" height="26" rx="13" fill="#E2E8F0"/>
+  <rect x="354" y="104" width="563.3" height="26" rx="13" fill="#64748B"/>
+  <text x="929.3142857142857" y="124" font-size="21" font-weight="700" fill="#1E293B">62</text>
+  
+  <text x="330" y="175" text-anchor="end" font-size="21" fill="#1E293B">GPT-6.3 Astra Max</text>
+  <rect x="354" y="156" width="636" height="26" rx="13" fill="#E2E8F0"/>
+  <rect x="354" y="156" width="554.2" height="26" rx="13" fill="#64748B"/>
+  <text x="920.2285714285714" y="176" font-size="21" font-weight="700" fill="#1E293B">61</text>
+  
+  <text x="330" y="227" text-anchor="end" font-size="21" fill="#1E293B">Gemini 4 Neon Xhigh</text>
+  <rect x="354" y="208" width="636" height="26" rx="13" fill="#E2E8F0"/>
+  <rect x="354" y="208" width="536.1" height="26" rx="13" fill="#64748B"/>
+  <text x="902.0571428571428" y="228" font-size="21" font-weight="700" fill="#1E293B">59</text>
+  
+  <text x="330" y="279" text-anchor="end" font-size="21" fill="#1E293B">Claude Opus 5.5 Max</text>
+  <rect x="354" y="260" width="636" height="26" rx="13" fill="#E2E8F0"/>
+  <rect x="354" y="260" width="499.7" height="26" rx="13" fill="#64748B"/>
+  <text x="865.7142857142858" y="280" font-size="21" font-weight="700" fill="#1E293B">55</text>
+  
+  <text x="330" y="331" text-anchor="end" font-size="21" fill="#1E293B">GPT-6.2 Sol Max</text>
+  <rect x="354" y="312" width="636" height="26" rx="13" fill="#E2E8F0"/>
+  <rect x="354" y="312" width="490.6" height="26" rx="13" fill="#64748B"/>
+  <text x="856.6285714285714" y="332" font-size="21" font-weight="700" fill="#1E293B">54</text>
+  
+  <text x="330" y="383" text-anchor="end" font-size="21" fill="#1E293B">Grok 4.7 Xhigh</text>
+  <rect x="354" y="364" width="636" height="26" rx="13" fill="#E2E8F0"/>
+  <rect x="354" y="364" width="308.9" height="26" rx="13" fill="#64748B"/>
+  <text x="674.9142857142857" y="384" font-size="21" font-weight="700" fill="#1E293B">34</text>
+  
+  <text x="330" y="435" text-anchor="end" font-size="21" fill="#1E293B">Muse Glimmer 1.5 Xhigh</text>
+  <rect x="354" y="416" width="636" height="26" rx="13" fill="#E2E8F0"/>
+  <rect x="354" y="416" width="281.7" height="26" rx="13" fill="#64748B"/>
+  <text x="647.6571428571428" y="436" font-size="21" font-weight="700" fill="#1E293B">31</text>
+  
+  <text x="330" y="487" text-anchor="end" font-size="21" fill="#1E293B" font-weight="700">Qwen4-35B-A3B Xhigh</text>
+  <rect x="354" y="468" width="636" height="26" rx="13" fill="#E2E8F0"/>
+  <rect x="354" y="468" width="218.1" height="26" rx="13" fill="#F59E0B"/>
+  <text x="584.0571428571428" y="488" font-size="21" font-weight="700" fill="#1E293B">24</text>
+  <text x="628.0571428571428" y="487" font-size="18" fill="#B45309" font-weight="700">35B / 3B · runs on Shuri</text>
+  <text x="40" y="554" font-size="17" fill="#475569">Source: artificialanalysis.ai/models, read 19 December 2026. Hosted endpoints, at the reasoning settings shown.</text>
+</svg>

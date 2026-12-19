@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 828" width="540" height="828" font-family="Inter, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Agentic coding: Cascade-3 30B-A3B vs Qwen4-35B-A3B</title>
+  <desc id="d">DeepSWE v1.1: Cascade-3 (30B-A3B) 55.4, Qwen4-35B-A3B 61.8; Terminal-Bench 2.1: Cascade-3 (30B-A3B) 85.3, Qwen4-35B-A3B 85.7; Terminal-Bench 4.0: Cascade-3 (30B-A3B) 19.1, Qwen4-35B-A3B 19.9; NL2RepoBench: Cascade-3 (30B-A3B) 55.6, Qwen4-35B-A3B 51.7.</desc>
+  <rect x="1" y="1" width="538" height="826" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="28" y="50" font-size="27" font-weight="700" fill="#1E293B">Agentic coding: Cascade-3</text>
+  <text x="28" y="84" font-size="27" font-weight="700" fill="#1E293B">30B-A3B vs Qwen4-35B-A3B</text>
+  <rect x="28" y="110" width="22" height="22" rx="6" fill="#1E293B"/>
+  <text x="60" y="128" font-size="20" fill="#1E293B">Cascade-3 (30B-A3B)</text>
+  <rect x="28" y="144" width="22" height="22" rx="6" fill="#F59E0B"/>
+  <text x="60" y="162" font-size="20" fill="#1E293B">Qwen4-35B-A3B</text>
+  <line x1="28" x2="512" y1="182" y2="182" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="28" y="214" font-size="21" font-weight="700" fill="#1E293B">DeepSWE v1.1</text>
+  <rect x="28" y="228" width="372.2" height="28" rx="14" fill="#1E293B"/>
+  <text x="410.2" y="249" font-size="20" font-weight="700" fill="#1E293B">55.4</text>
+  <rect x="28" y="266" width="415.2" height="28" rx="14" fill="#F59E0B"/>
+  <text x="453.2" y="287" font-size="20" font-weight="700" fill="#1E293B">61.8</text>
+  <line x1="28" x2="512" y1="314" y2="314" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="28" y="346" font-size="21" font-weight="700" fill="#1E293B">Terminal-Bench 2.1</text>
+  <rect x="28" y="360" width="413.3" height="28" rx="14" fill="#1E293B"/>
+  <text x="451.3" y="381" font-size="20" font-weight="700" fill="#1E293B">85.3</text>
+  <rect x="28" y="398" width="415.2" height="28" rx="14" fill="#F59E0B"/>
+  <text x="453.2" y="419" font-size="20" font-weight="700" fill="#1E293B">85.7</text>
+  <line x1="28" x2="512" y1="446" y2="446" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="28" y="478" font-size="21" font-weight="700" fill="#1E293B">Terminal-Bench 4.0</text>
+  <rect x="28" y="492" width="398.5" height="28" rx="14" fill="#1E293B"/>
+  <text x="436.5" y="513" font-size="20" font-weight="700" fill="#1E293B">19.1</text>
+  <rect x="28" y="530" width="415.2" height="28" rx="14" fill="#F59E0B"/>
+  <text x="453.2" y="551" font-size="20" font-weight="700" fill="#1E293B">19.9</text>
+  <line x1="28" x2="512" y1="578" y2="578" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="28" y="610" font-size="21" font-weight="700" fill="#1E293B">NL2RepoBench</text>
+  <rect x="28" y="624" width="415.2" height="28" rx="14" fill="#1E293B"/>
+  <text x="453.2" y="645" font-size="20" font-weight="700" fill="#1E293B">55.6</text>
+  <rect x="28" y="662" width="386.1" height="28" rx="14" fill="#F59E0B"/>
+  <text x="424.1" y="683" font-size="20" font-weight="700" fill="#1E293B">51.7</text>
+  <text x="28" y="750" font-size="18" fill="#475569">Compiled 19 December 2026 from the vendors'</text>
+  <text x="28" y="774" font-size="18" fill="#475569">release benchmarks. Evaluation setups vary by</text>
+  <text x="28" y="798" font-size="18" fill="#475569">model; scores are not fully comparable.</text>
+</svg>

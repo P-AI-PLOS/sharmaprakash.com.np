@@ -90,6 +90,38 @@ export const CHARTS = {
       { label: "Nemotron 3.5 Super VL", value: 14, note: "120B / 12B" },
     ],
   },
+  "aa-intelligence-index-2026-12-19": {
+    title: "Artificial Analysis Intelligence Index v5.1",
+    source: "Source: artificialanalysis.ai/models, read 19 December 2026. Hosted endpoints, at the reasoning settings shown.",
+    out: "public/images/blog/ai/aa-intelligence-index-2026-12-19.svg",
+    rows: [
+      { label: "Claude Fable 5.2 Max", value: 62 },
+      { label: "GPT-6.3 Astra Max", value: 61 },
+      { label: "Gemini 4 Neon Xhigh", value: 59 },
+      { label: "Claude Opus 5.5 Max", value: 55 },
+      { label: "GPT-6.2 Sol Max", value: 54 },
+      { label: "Grok 4.7 Xhigh", value: 34 },
+      { label: "Muse Glimmer 1.5 Xhigh", value: 31 },
+      { label: "Qwen4-35B-A3B Xhigh", value: 24, local: "35B / 3B · runs on Shuri" },
+    ],
+  },
+  "aa-open-weights-index-2026-12-19": {
+    title: "Open-weights models · Intelligence Index v5.1",
+    source: "Source: artificialanalysis.ai/models/open-source, read 19 December 2026. Labels show total parameters; Cascade-3 was not listed.",
+    out: "public/images/blog/ai/aa-open-weights-index-2026-12-19.svg",
+    rows: [
+      { label: "Kimi K3.1 Pro", value: 43, note: "2.8T" },
+      { label: "DeepSeek V4.1 Flash 1214 (max)", value: 38, note: "552B" },
+      { label: "Mistral 5 Flash (max)", value: 37, note: "422B" },
+      { label: "Amazon Ergo", value: 35, note: "1.1T" },
+      { label: "Tencent Hy4", value: 32, note: "774B" },
+      { label: "Muse Glimmer 1.5 Xhigh", value: 31, note: "30B dense" },
+      { label: "Inkling 2 Small", value: 28, note: "594B" },
+      { label: "Qwen4-35B-A3B Xhigh", value: 24, local: "35B / 3B · runs on Shuri" },
+      { label: "Beam 1.0", value: 15, note: "501B" },
+      { label: "Nemotron 3.5 Super VL", value: 13, note: "120B" },
+    ],
+  },
 };
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

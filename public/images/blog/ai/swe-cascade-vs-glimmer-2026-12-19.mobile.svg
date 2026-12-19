@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 994" width="540" height="994" font-family="Inter, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Software engineering and knowledge: Cascade-3 30B-A3B vs Muse Glimmer 1.5 30B</title>
+  <desc id="d">DeepSWE v1.1: Cascade-3 (30B-A3B) 55.4, Muse Glimmer 1.5 30B 74.1; SWE-Bench Verified: Cascade-3 (30B-A3B) 75.7, Muse Glimmer 1.5 30B 76.0; SWE-Bench Pro v1: Cascade-3 (30B-A3B) 59.4, Muse Glimmer 1.5 30B 51.2; SWE-Bench Multilingual: Cascade-3 (30B-A3B) 73.1, Muse Glimmer 1.5 30B 66.9; GPQA-Diamond: Cascade-3 (30B-A3B) 84.8, Muse Glimmer 1.5 30B 83.5.</desc>
+  <rect x="1" y="1" width="538" height="992" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="28" y="50" font-size="27" font-weight="700" fill="#1E293B">Software engineering and</text>
+  <text x="28" y="84" font-size="27" font-weight="700" fill="#1E293B">knowledge: Cascade-3 30B-A3B vs</text>
+  <text x="28" y="118" font-size="27" font-weight="700" fill="#1E293B">Muse Glimmer 1.5 30B</text>
+  <rect x="28" y="144" width="22" height="22" rx="6" fill="#1E293B"/>
+  <text x="60" y="162" font-size="20" fill="#1E293B">Cascade-3 (30B-A3B)</text>
+  <rect x="28" y="178" width="22" height="22" rx="6" fill="#64748B"/>
+  <text x="60" y="196" font-size="20" fill="#1E293B">Muse Glimmer 1.5 30B</text>
+  <line x1="28" x2="512" y1="216" y2="216" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="28" y="248" font-size="21" font-weight="700" fill="#1E293B">DeepSWE v1.1</text>
+  <rect x="28" y="262" width="310.4" height="28" rx="14" fill="#1E293B"/>
+  <text x="348.4" y="283" font-size="20" font-weight="700" fill="#1E293B">55.4</text>
+  <rect x="28" y="300" width="415.2" height="28" rx="14" fill="#64748B"/>
+  <text x="453.2" y="321" font-size="20" font-weight="700" fill="#1E293B">74.1</text>
+  <line x1="28" x2="512" y1="348" y2="348" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="28" y="380" font-size="21" font-weight="700" fill="#1E293B">SWE-Bench Verified</text>
+  <rect x="28" y="394" width="413.6" height="28" rx="14" fill="#1E293B"/>
+  <text x="451.6" y="415" font-size="20" font-weight="700" fill="#1E293B">75.7</text>
+  <rect x="28" y="432" width="415.2" height="28" rx="14" fill="#64748B"/>
+  <text x="453.2" y="453" font-size="20" font-weight="700" fill="#1E293B">76.0</text>
+  <line x1="28" x2="512" y1="480" y2="480" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="28" y="512" font-size="21" font-weight="700" fill="#1E293B">SWE-Bench Pro v1</text>
+  <rect x="28" y="526" width="415.2" height="28" rx="14" fill="#1E293B"/>
+  <text x="453.2" y="547" font-size="20" font-weight="700" fill="#1E293B">59.4</text>
+  <rect x="28" y="564" width="357.9" height="28" rx="14" fill="#64748B"/>
+  <text x="395.9" y="585" font-size="20" font-weight="700" fill="#1E293B">51.2</text>
+  <line x1="28" x2="512" y1="612" y2="612" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="28" y="644" font-size="21" font-weight="700" fill="#1E293B">SWE-Bench Multilingual</text>
+  <rect x="28" y="658" width="415.2" height="28" rx="14" fill="#1E293B"/>
+  <text x="453.2" y="679" font-size="20" font-weight="700" fill="#1E293B">73.1</text>
+  <rect x="28" y="696" width="380.0" height="28" rx="14" fill="#64748B"/>
+  <text x="418.0" y="717" font-size="20" font-weight="700" fill="#1E293B">66.9</text>
+  <line x1="28" x2="512" y1="744" y2="744" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="28" y="776" font-size="21" font-weight="700" fill="#1E293B">GPQA-Diamond</text>
+  <rect x="28" y="790" width="415.2" height="28" rx="14" fill="#1E293B"/>
+  <text x="453.2" y="811" font-size="20" font-weight="700" fill="#1E293B">84.8</text>
+  <rect x="28" y="828" width="408.8" height="28" rx="14" fill="#64748B"/>
+  <text x="446.8" y="849" font-size="20" font-weight="700" fill="#1E293B">83.5</text>
+  <text x="28" y="916" font-size="18" fill="#475569">Compiled 19 December 2026 from vendor model</text>
+  <text x="28" y="940" font-size="18" fill="#475569">cards; Glimmer's DeepSWE from its own card.</text>
+  <text x="28" y="964" font-size="18" fill="#475569">Setups vary; scores are not fully comparable.</text>
+</svg>
