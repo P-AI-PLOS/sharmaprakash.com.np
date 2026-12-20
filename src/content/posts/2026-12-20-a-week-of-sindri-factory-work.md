@@ -55,7 +55,7 @@ The median is about 4 h 33 min. I computed that from the scoreboard rows; it is 
 
 That leaves five of the 13. Record #415 (PR #15, add-save-data) shows only loop invokers in its event log, so it also ran unattended, but the scoreboard has no row for it. I did not trace the record behind PR #14. #22 (add-onboarding, record #433) took five attempts across a day. Three of the attempts ended in a `factory-bug` alert, heal stopped twice, and the loop resumed the run until it finished at 07:56 on 16 December. #29 and #30 (records #560 and #564) are the two I come to next.
 
-What did not ship: #455 (add-tonight) failed three times on a model that could not be reached (`getaddrinfo ENOTFOUND litellm.home`, a request timeout, a 502), and I took it over by hand, and its draft pull request, #24, was closed unmerged. After two more failed starts (#548 and #549) the change landed as #555, the 4 h 22 min row above.
+What did not ship: #455 (add-tonight) failed three times on a model that could not be reached (`getaddrinfo ENOTFOUND litellm.home`, a request timeout, a 502), and its draft pull request, #24, was closed unmerged. After two more failed starts (#548 and #549) the change landed as #555, the 4 h 22 min row above.
 
 ## What I built into Sindri
 
@@ -65,7 +65,7 @@ This was the larger share of my time. The 76 releases and the 16 archived change
 
 **People talk to the factory.** `add-inbox` and two outbox stages were archived on 17 December. The inbox lets an allowed person start work with an issue assigned to a bot; urgent issues go first. The outbox is how the factory asks a person a question on the record and reads the answer back. In records #415 and #433 the judge asked a question on the record, and I answered `sindri: b` in a comment.
 
-**Hosts.** `add-host-status`, `host-updates-itself-at-launch`, `update-survives-unknown-config` and `make-releases-safe` all came from the same measurement: each host has to run the latest binary, and a host that is a person's laptop does not. On Sunday I found aakon, Prabin's MacBook, on v0.1.2 when v0.1.162 had been released. That became OD-86: a host is either always-on or on-demand, and an on-demand host has no inbox tick by design, updating when its person sends a signal.
+**Hosts.** `add-host-status`, `host-updates-itself-at-launch`, `update-survives-unknown-config` and `make-releases-safe` all came from the same measurement: each host has to run the latest binary, and a host that is a person's laptop does not. On Sunday I found aakon, a teammate's laptop that also hosts the factory, on v0.1.2 when v0.1.162 had been released. That became OD-86: a host is either always-on or on-demand, and an on-demand host has no inbox tick by design, updating when its person sends a signal.
 
 **Proof and scoring.** `add-scenario-harness` is for proving fault paths that I used to prove by hand on a host. `add-quality-score` and `compare-evals` are about grading and comparing the factory's work. Neither of those two had a failure on record that it removes, and their own proposals say so.
 
@@ -75,7 +75,7 @@ Some decisions changed how the factory behaves. OD-71 lets the factory close its
 
 ## What broke, and why
 
-Two Nocturne 1 records had their first attempt fail, and I asked Sindri's heal to continue each of them.
+Two Nocturne 1 records had their first attempt fail, and Sindri's heal agent continued each of them on its own.
 
 | Record | Change | First attempt failed | What my first retro said |
 |---|---|---|---|
@@ -90,7 +90,7 @@ I have since checked each failure against shuri's journal, its sudo log and Pi's
 |---|---|
 | #560, 01:04 | `llama-server` on shuri was killed by the kernel for running out of memory. |
 | #564 attempt 1, 07:30 | A session of mine restarted `shuri-qwen4` by hand at 07:29 to swap llama.cpp builds. It restarted three times in an hour. |
-| #564 attempt 2, 12:24 | I ran a hand `systemctl stop` on shuri for 13 minutes at 12:23 to load an Ollama model on the same GPU. |
+| #564 attempt 2, 12:24 | A session of mine ran a hand `systemctl stop` on shuri at 12:23 and kept it down for 13 minutes to load an Ollama model on the same GPU. |
 
 Nothing in those rows is the model being unstable. It was the estate under it being changed or starved while a run was in flight.
 
@@ -113,7 +113,7 @@ The rule I take from it is small. A retro takes its cause from the machine that 
 
 The estate repository has 36 commits for the week. The ones that bear on the factory:
 
-- **The gateway no longer hides an outage.** On 16 December I removed the `shuri/qwen4` router fallback from the LiteLLM gateway (`9e708f8`, from tokdio/sindri#359). The gateway had been answering from a cloud model within seconds of a Shuri restart, so Sindri's wait-and-resume never ran and its readiness probe said "ok" while Shuri was down. Sindri now owns the fallback, after its own wait, and records it as one attempt.
+- **The gateway no longer hides an outage.** On 16 December I removed the `shuri/qwen4` router fallback from the LiteLLM gateway (`9e708f8`, from tokdio/sindri#359). The gateway had been answering from a cloud model within seconds of a Shuri restart, so Sindri's wait-and-resume never ran and its readiness probe said "ok" while Shuri was down. Since then there is deliberately no fallback model for it: a run waits for Shuri and resumes, and the wait is on the record.
 - **Lens on the builder.** I run LiteLLM Lens 0.15.0 with its ClickHouse store on the builder host, and the factory Macs send Pi's traces and content to it with `pi-opentelemetry` (`6bd6bc0`, 16 December; the gateway joined it in `a407529`). That is what lets me read what an agent did between two replies.
 - **LiteLLM upgraded to v1.114.0** on 17 December.
 - **Mimir can act on Forgejo** for me when I ask in chat, through a Forgejo MCP server behind the gateway (OD-67, 14 December).
@@ -134,4 +134,4 @@ I considered two other ideas and dropped them.
 
 ## What is still open
 
-I can't yet say how much of the week's output was the factory working and how much was me being around to unstick it. The test is a week with the estate left alone. I want the unattended count back on the scoreboard with maintenance mode in place, and `docs/open-work.md` in the Sindri repository says what remains unproven.
+I can't yet say how much of the week's output was the factory working and how much was me being around to unstick it. The test is a week with the estate left alone. I want next week's unattended count measured with maintenance mode in place, and `docs/open-work.md` in the Sindri repository says what remains unproven.
