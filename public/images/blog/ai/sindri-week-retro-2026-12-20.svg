@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">A week of Sindri work, 14 to 20 December 2026</title>
+  <desc id="desc">Bar chart of Sindri commits per day, Monday to Sunday: 191, 81, 303, 151, 28, 4 and 54, with releases per day beneath: 9, 15, 19, 24, 3, 0 and 6. Commit counts are author dates on origin/main in Asia/Kathmandu time.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <style>
+      .title{font: 700 50px Inter, Arial, sans-serif; fill:#f8fafc}
+      .sub{font: 26px Inter, Arial, sans-serif; fill:#93c5fd}
+      .day{font: 22px Inter, Arial, sans-serif; fill:#94a3b8}
+      .num{font: 600 24px ui-monospace, SFMono-Regular, Menlo, monospace; fill:#e2e8f0}
+      .rel{font: 22px ui-monospace, SFMono-Regular, Menlo, monospace; fill:#fbbf24}
+      .note{font: 20px Inter, Arial, sans-serif; fill:#94a3b8}
+    </style>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="48" y="48" width="1104" height="534" rx="24" fill="none" stroke="#334155" stroke-width="2"/>
+  <text x="96" y="118" class="title">One week of Sindri</text>
+  <text x="96" y="160" class="sub">14 to 20 December 2026: commits per day, releases beneath</text>
+  <line x1="96" y1="470" x2="1104" y2="470" stroke="#475569" stroke-width="3"/>
+  <rect x="120" y="298" width="96" height="172" rx="6" fill="#60a5fa"/>
+  <text x="168" y="286" text-anchor="middle" class="num">191</text>
+  <text x="168" y="504" text-anchor="middle" class="day">Mon 14</text>
+  <text x="168" y="540" text-anchor="middle" class="rel">9 rel</text>
+  <rect x="262" y="397" width="96" height="73" rx="6" fill="#60a5fa"/>
+  <text x="310" y="385" text-anchor="middle" class="num">81</text>
+  <text x="310" y="504" text-anchor="middle" class="day">Tue 15</text>
+  <text x="310" y="540" text-anchor="middle" class="rel">15 rel</text>
+  <rect x="404" y="197" width="96" height="273" rx="6" fill="#60a5fa"/>
+  <text x="452" y="185" text-anchor="middle" class="num">303</text>
+  <text x="452" y="504" text-anchor="middle" class="day">Wed 16</text>
+  <text x="452" y="540" text-anchor="middle" class="rel">19 rel</text>
+  <rect x="546" y="334" width="96" height="136" rx="6" fill="#60a5fa"/>
+  <text x="594" y="322" text-anchor="middle" class="num">151</text>
+  <text x="594" y="504" text-anchor="middle" class="day">Thu 17</text>
+  <text x="594" y="540" text-anchor="middle" class="rel">24 rel</text>
+  <rect x="688" y="445" width="96" height="25" rx="6" fill="#60a5fa"/>
+  <text x="736" y="433" text-anchor="middle" class="num">28</text>
+  <text x="736" y="504" text-anchor="middle" class="day">Fri 18</text>
+  <text x="736" y="540" text-anchor="middle" class="rel">3 rel</text>
+  <rect x="830" y="466" width="96" height="4" rx="6" fill="#60a5fa"/>
+  <text x="878" y="454" text-anchor="middle" class="num">4</text>
+  <text x="878" y="504" text-anchor="middle" class="day">Sat 19</text>
+  <text x="878" y="540" text-anchor="middle" class="rel">0 rel</text>
+  <rect x="972" y="421" width="96" height="49" rx="6" fill="#60a5fa"/>
+  <text x="1020" y="409" text-anchor="middle" class="num">54</text>
+  <text x="1020" y="504" text-anchor="middle" class="day">Sun 20</text>
+  <text x="1020" y="540" text-anchor="middle" class="rel">6 rel</text>
+  <text x="1104" y="100" text-anchor="end" class="note">Source: sindri origin/main, +05:45</text>
+</svg>
