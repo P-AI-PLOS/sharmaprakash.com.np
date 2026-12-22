@@ -12,7 +12,7 @@ use_featured_image: true
 draft: false
 ---
 
-A friend told me our Nepali calendar gem could be a hundred times better and faster if DHH had written it. So I pasted the repo link into Claude Code and asked for exactly that. One line, no spec.
+I have been trying to modernize the libraries we depend on, to see which of them could be made to make better sense. Our Nepali calendar gem was an obvious candidate. So I pasted the repo link into Claude Code and asked how much better it would be if DHH had written it. One line, no spec.
 
 The gem is `nepali_calendar`. It turns Gregorian (AD) dates into Bikram Sambat (BS) ones, the calendar Nepal runs on, and back again. We maintain [a fork](https://github.com/TruemarkDev/nepali_calendar) of [the original](https://github.com/lalusaud/nepali_calendar), and two production apps depend on it. Claude Fable 5.2 did the rewrite and handed pieces to Opus and Sonnet subagents while I kept sending short follow-ups. One of those said the first version of this opening sounded like AI.
 
@@ -20,7 +20,7 @@ The gem is `nepali_calendar`. It turns Gregorian (AD) dates into Bikram Sambat (
 
 Here is what I typed, trimmed:
 
-> https://github.com/TruemarkDev/nepali_calendar ... My cracked engineer friend says this library can be written 100x better and faster if dhh would have written it, can you 100x the repo?
+> https://github.com/TruemarkDev/nepali_calendar ... this library can be written 100x better and faster if dhh would have written it, can you 100x the repo?
 
 That is not a careful prompt. It doesn't say what "better" means, or what has to keep working.
 
