@@ -14,13 +14,13 @@ draft: false
 
 I have been trying to modernize the libraries we depend on, to see which of them could be made to make better sense. Our Nepali calendar gem was an obvious candidate. So I pasted the repo link into Claude Code and asked how much better it would be if DHH had written it. One line, no spec.
 
-The gem is `nepali_calendar`. It turns Gregorian (AD) dates into Bikram Sambat (BS) ones, the calendar Nepal runs on, and back again. We maintain [a fork](https://github.com/TruemarkDev/nepali_calendar) of [the original](https://github.com/lalusaud/nepali_calendar), and two production apps depend on it. Claude Fable 5.2 did the rewrite and handed pieces to Opus and Sonnet subagents while I kept sending short follow-ups. One of those said the first version of this opening sounded like AI.
+The gem is `nepali_calendar`. It turns Gregorian (AD) dates into Bikram Sambat (BS) ones, the calendar Nepal runs on, and back again. We maintain [a fork](https://github.com/TruemarkDev/nepali_calendar) of [the original](https://github.com/lalusaud/nepali_calendar), and two production apps depend on it. Claude Fable 5.2 did the rewrite and handed pieces to Opus and Sonnet subagents while I kept sending short follow-ups.
 
 ## The prompt
 
 Here is what I typed, trimmed:
 
-> https://github.com/TruemarkDev/nepali_calendar ... this library can be written 100x better and faster if dhh would have written it, can you 100x the repo?
+> https://github.com/TruemarkDev/nepali_calendar ... My cracked engineer friend says this library can be written 100x better and faster if dhh would have written it, can you 100x the repo?
 
 That is not a careful prompt. It doesn't say what "better" means, or what has to keep working.
 
@@ -99,7 +99,7 @@ I would copy this step into any rewrite. The old code is a free test oracle if y
 
 ## The follow-ups
 
-These are the ones about the gem and this post, in order and paraphrased:
+These are the ones that shaped the gem, in order and paraphrased:
 
 | # | What I asked for | What it changed |
 | :---: | --- | --- |
@@ -108,21 +108,16 @@ These are the ones about the gem and this post, in order and paraphrased:
 | 3 | Shopify style is fine, keep going | One style choice, settled |
 | 4 | Use double quotes only when a string is interpolated, and make a rule for it | My taste, written down as a linter rule |
 | 5 | Keep going, and fix the calendar edges once the lint agent is done | Edge bugs queued behind the linting work |
-| 6 | Make those enhancements if it is better architecture, and update the README | Improvements and docs |
-| 7 | Commit, push, open the PR, and have Sonnet write this post | Delivery |
-| 8 | Will the gem release itself, the way another project of mine does? Have Sonnet build that into CI. | A release workflow |
-| 9 | Have Opus make the cover image and publish this post | The page you are reading |
-| 10 | What does `jd` mean here? Make it a rule that every name says what it is. | A rename to `julian_day`, plus linter rules that reject one- and two-letter names |
-| 11 | Merge the gem's pull request once that rename is pushed | Merged, and v2.0.0 released itself |
-| 12 | The opening of this post sounds like AI | The opening you read, and edits further down |
+| 6 | Will the gem release itself, the way another project of mine does? Have Sonnet build that into CI. | A release workflow |
+| 7 | What does `jd` mean here? Make it a rule that every name says what it is. | A rename to `julian_day`, plus linter rules that reject one- and two-letter names |
 
 None of these is long or clever. Mostly I was picking: which style guide, what next.
 
-Number 10 is my favourite. I was reading the lookup snippet above, which said `jd` at the time, and I did not know what it stood for. One question about one variable became a naming rule for the whole repo. Only `bs` and `ad` are exempt.
+Number 7 is my favourite. I was reading the lookup snippet above, which said `jd` at the time, and I did not know what it stood for. One question about one variable became a naming rule for the whole repo. Only `bs` and `ad` are exempt.
 
 ## Letting the gem release itself
 
-Because of number 8, nobody cuts a release by hand any more. A workflow runs on every push to the default branch. If a file that ships in the gem has changed, it works out the next version, builds the gem, stages a draft release, pushes the tag in one atomic push, and publishes last.
+Because of number 6, nobody cuts a release by hand any more. A workflow runs on every push to the default branch. If a file that ships in the gem has changed, it works out the next version, builds the gem, stages a draft release, pushes the tag in one atomic push, and publishes last.
 
 On the pull request it ran as a dry run and picked v2.0.0 as the first release. Then the pull request was merged, and the real run published [v2.0.0](https://github.com/TruemarkDev/nepali_calendar/releases/tag/v2.0.0) 50 seconds later.
 
