@@ -14,25 +14,19 @@ draft: false
 
 A friend told me our Nepali calendar gem could be a hundred times better and faster if DHH had written it. So I pasted the repo link into Claude Code and asked for exactly that. One line, no spec.
 
-The gem is `nepali_calendar`. Two production apps depend on [our fork](https://github.com/TruemarkDev/nepali_calendar) of [the original](https://github.com/lalusaud/nepali_calendar), which turns Gregorian (AD) dates into Bikram Sambat (BS) ones, the calendar Nepal runs on, and back again. Claude Fable 5.2 took the lead and handed pieces to Opus and Sonnet subagents, and I kept sending short follow-ups. One of them said the first version of this opening sounded like AI.
+The gem is `nepali_calendar`. It turns Gregorian (AD) dates into Bikram Sambat (BS) ones, the calendar Nepal runs on, and back again. We maintain [a fork](https://github.com/TruemarkDev/nepali_calendar) of [the original](https://github.com/lalusaud/nepali_calendar), and two production apps depend on it. Claude Fable 5.2 did the rewrite and handed pieces to Opus and Sonnet subagents while I kept sending short follow-ups. One of those said the first version of this opening sounded like AI.
 
-## The opening prompt
+## The prompt
 
-What I typed, trimmed:
+Here is what I typed, trimmed:
 
 > https://github.com/TruemarkDev/nepali_calendar ... My cracked engineer friend says this library can be written 100x better and faster if dhh would have written it, can you 100x the repo?
 
-Not a careful prompt. Nothing in it says what "better" means.
+That is not a careful prompt. It doesn't say what "better" means, or what has to keep working.
 
 ## What was wrong with the old code
 
-The old gem gave mostly right answers in a very expensive way.
-
-- **It walked one day at a time.** Every conversion counted forward from 1 January 1944. For a date in 2026, that is about 30,000 loop steps.
-- **It loaded all of Rails and Active Support**, even to convert a single date in a plain Ruby script.
-- **A normal `rescue` missed its invalid-date errors**, because they were instances of Ruby's `Exception` class. 4 of its 38 specs were also failing on `master`.
-
-The heart of it looked like this, trimmed:
+Mostly it got the right answer, slowly. To convert a date it started at 1 January 1944 and counted forward one day at a time, so a date in 2026 cost about 30,000 trips round this loop (trimmed):
 
 ```ruby
 while days != 0
@@ -47,30 +41,30 @@ while days != 0
 end
 ```
 
+It also loaded all of Rails and Active Support, even to convert one date in a plain Ruby script. And it raised its invalid-date errors as bare `Exception`, which a normal `rescue` does not catch. Four of its 38 specs were failing on `master` before anything was touched.
+
 ## What replaced it
 
-The new code builds a table of month start days once, then looks dates up in it.
-
-The table covers BS 2000 to 2090, which is 1,092 months. Finding a date is a binary search:
+A table. The gem already knew the length of every month from BS 2000 to 2090, all 1,092 of them. The new code adds those up once, when it loads, into a list of the day each month starts on. Converting a date is then a binary search in that list:
 
 ```ruby
 index = MONTH_STARTS.bsearch_index { |month_start| month_start > julian_day } - 1
 [FIRST_YEAR + (index / 12), (index % 12) + 1, julian_day - MONTH_STARTS[index] + 1]
 ```
 
-`julian_day` is the Julian Day number, a running count of days that gives every calendar date one integer (22 December 2026 is 2461397).
+`julian_day` is the Julian Day number, a running count of days that gives every date one integer. 22 December 2026 is 2461397.
 
-There is also a nicer API: an immutable `BsDate`, `Month` and `FiscalYear` objects, and `Date#to_bs`.
+The API on top got nicer too. There are immutable `BsDate`, `Month` and `FiscalYear` objects, and `Date#to_bs`:
 
 ```ruby
 Date.new(2025, 12, 22).to_bs   # => #<NepaliCalendar::BsDate 2082-09-07>
 ```
 
-The 1.x method calls still work, so existing callers should not have to rewrite their calls to upgrade. The new version has no runtime dependencies and needs Ruby 3.3 or later.
+The 1.x method calls still work, so existing callers should not have to rewrite anything to upgrade. The gem has no runtime dependencies now and needs Ruby 3.3 or later.
 
 ## The numbers
 
-Three of the four timed operations passed 100x, and one did not.
+So, 100x? Three of the four things I timed got there. BS to AD was already the cheap direction in the old gem, and it stopped at 63x.
 
 Time per call on Ruby 4.0.10, Apple Silicon:
 
@@ -81,23 +75,17 @@ Time per call on Ruby 4.0.10, Apple Silicon:
 | Fiscal year list | 10,506 µs | 32 µs | 325x faster |
 | `require` outside Rails | 523 ms | 2.5 ms | 210x faster |
 
-And the repository itself:
+The specs went from 38 examples with 4 failing to 155 with none failing, and RuboCop reports no offences.
 
-| | Before | After |
-| --- | --- | --- |
-| Specs | 38 examples, 4 failing | 155 examples, 0 failing |
-
-RuboCop now reports no offences.
-
-The rewrite itself is one commit: 52 files, 2,529 lines added and 1,046 removed. It is in [pull request #7](https://github.com/TruemarkDev/nepali_calendar/pull/7), along with the release workflow and the renames that came later. It was merged on 22 December 2026.
+The rewrite itself is one commit: 52 files, 2,529 lines added and 1,046 removed. It went in through [pull request #7](https://github.com/TruemarkDev/nepali_calendar/pull/7), together with the release workflow and the renames that came later, and was merged on 22 December 2026.
 
 ## How we knew it was right
 
-Before any new code was written, the old gem's answer for every day from April 1943 to April 2034 was recorded.
+Fast and wrong would have been worse than slow, so before any new code existed, the old gem was made to write down its answer for every day from April 1943 to April 2034.
 
 That is 33,258 AD dates and 33,238 BS dates. It took the old gem about 92 seconds. The rewrite was then compared against that record.
 
-Every in-range date matched, apart from differences at the edges. Each of those was an old bug:
+Every in-range date matched, except at the edges, and each difference there turned out to be an old bug:
 
 | Where | What the old gem did |
 | --- | --- |
@@ -107,11 +95,11 @@ Every in-range date matched, apart from differences at the edges. Each of those 
 
 The old API was also exercised the way downstream code calls it, old against new, and differed only on invalid or out-of-range input.
 
-This is the step I would copy into any rewrite. The old code is a free test oracle, as long as you capture its answers first. You still have to read each difference and decide which side is wrong.
+I would copy this step into any rewrite. The old code is a free test oracle if you capture its answers before you change anything. You still have to read every difference and decide which side is wrong.
 
-## What the follow-ups changed
+## The follow-ups
 
-These are the follow-ups about the gem and this post, in order and paraphrased:
+These are the ones about the gem and this post, in order and paraphrased:
 
 | # | What I asked for | What it changed |
 | :---: | --- | --- |
@@ -130,35 +118,31 @@ These are the follow-ups about the gem and this post, in order and paraphrased:
 
 None of these is long or clever. Mostly I was picking: which style guide, what next.
 
-Number 10 started with me reading the lookup snippet above, which said `jd` at the time, and asking what it meant. One question about one variable became a naming rule for the whole repo. Only `bs` and `ad` are exempt.
+Number 10 is my favourite. I was reading the lookup snippet above, which said `jd` at the time, and I did not know what it stood for. One question about one variable became a naming rule for the whole repo. Only `bs` and `ad` are exempt.
 
 ## Letting the gem release itself
 
-Nudge 8 means nobody has to cut a release by hand. A workflow runs on every push to the default branch, and if a file that ships in the gem has changed, it works out the next version and builds the gem. It stages a draft release, pushes the tag in one atomic push, and publishes last.
+Because of number 8, nobody cuts a release by hand any more. A workflow runs on every push to the default branch. If a file that ships in the gem has changed, it works out the next version, builds the gem, stages a draft release, pushes the tag in one atomic push, and publishes last.
 
-A dry run on the pull request picked v2.0.0 as the first release. Then I had the pull request merged, and the real run published [v2.0.0](https://github.com/TruemarkDev/nepali_calendar/releases/tag/v2.0.0) 50 seconds later.
+On the pull request it ran as a dry run and picked v2.0.0 as the first release. Then the pull request was merged, and the real run published [v2.0.0](https://github.com/TruemarkDev/nepali_calendar/releases/tag/v2.0.0) 50 seconds later.
 
 ## Who did what
 
-- **Fable** wrote the rewrite and the comparison harness.
-- **Opus** reviewed it independently. It also made the cover image and published this post.
-- **Sonnet subagents** wrote the README, running every example before including it. They set up RuboCop with the Shopify style, a lefthook config and a CI lint job. They wrote `AGENTS.md` and the Claude Code hooks, skills and subagents. Then they applied the review fixes, with specs, and built the release workflow.
+Fable wrote the rewrite and the comparison harness. Opus reviewed it without having written any of it, and later made the cover image and published this post.
 
-Opus found no wrong conversions. It did find these:
+Sonnet subagents got the jobs with clear edges. They wrote the README, running every example before it went in. They set up RuboCop with the Shopify style, a lefthook config and a CI lint job, and wrote `AGENTS.md` along with the Claude Code hooks, skills and subagents. After the review they applied the fixes, with specs, and built the release workflow.
 
-- **A CI break.** The linter gem needs Ruby 3.3, while CI still tested 3.2.
-- **A few edge cases.**
-
-Errors are now ordinary Ruby errors, so callers that rescue broadly should check they do not swallow a bad date.
+Opus's review found no wrong conversions. It did catch a CI break (the linter gem needs Ruby 3.3, and CI was still testing 3.2) and a handful of edge cases. If you are upgrading, one thing is worth knowing: errors are ordinary Ruby errors now, so code that rescues broadly should check it is not swallowing a bad date.
 
 ## What did not go smoothly
 
-- Two agents both added the same linter rule, and the duplicate had to be removed.
-- Ruby 3.3 and 3.4 were never tested locally. That gap stayed open until the pull request's CI ran on GitHub, where lint and the tests on Ruby 3.3, 3.4 and 4.0 passed.
+Two agents added the same linter rule, and the duplicate had to be taken out.
+
+Ruby 3.3 and 3.4 were never tested on my machine. That gap stayed open until the pull request's CI ran on GitHub, where lint and the tests on Ruby 3.3, 3.4 and 4.0 passed.
 
 ## What I would do the same way next time
 
 1. **Record the old behaviour first.** Compare every answer, then explain every difference.
-2. **Give each agent its own files.** The duplicate linter rule shows what overlap looks like.
+2. **Give each agent its own files.** The duplicate linter rule is what overlap looks like.
 3. **Get an independent review.** The author of a change is a poor judge of what it breaks.
 4. **Say what was not checked.** If a test was not run, write "not run".
