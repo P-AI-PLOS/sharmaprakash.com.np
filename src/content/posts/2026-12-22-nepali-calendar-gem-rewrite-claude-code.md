@@ -1,10 +1,10 @@
 ---
-title: "One Prompt, Fourteen Nudges: Rewriting a Ruby Gem From 2,656 µs to 1.7 µs"
+title: "One Prompt, Many Nudges: Rewriting a Ruby Gem From 2,656 µs to 1.7 µs"
 date: "2026-12-22T23:00:00+05:45"
 directory: ai
 category: ["AI"]
 categories: ["ai"]
-excerpt: "I asked Claude Code to 100x a small Nepali calendar gem. It took one prompt, fourteen short follow-ups, and a record of the old gem's answers to check the new one against."
+excerpt: "I asked Claude Code to 100x a small Nepali calendar gem. It took one prompt, a run of short follow-ups, and a record of the old gem's answers to check the new one against."
 tags: ["AI agents", "Claude Code", "Ruby", "Rails", "open source", "Nepali calendar", "performance"]
 cover: "/images/blog/ai/nepali-calendar-gem-rewrite-claude-code.png"
 thumb: "/images/blog/ai/nepali-calendar-gem-rewrite-claude-code.png"
@@ -14,13 +14,13 @@ draft: false
 
 A friend told me our Nepali calendar gem could be a hundred times better and faster if DHH had written it. So I pasted the repo link into Claude Code and asked for exactly that. One line, no spec.
 
-The gem is `nepali_calendar`. Our leave-management and payroll apps both use [our fork](https://github.com/TruemarkDev/nepali_calendar) of [the original](https://github.com/lalusaud/nepali_calendar) to turn Gregorian (AD) dates into Bikram Sambat (BS) ones, the calendar Nepal runs on, and back again. Claude Fable 5.2 took the lead and handed pieces to Opus and Sonnet subagents, and I kept sending short follow-ups. Fourteen so far, counting the one that said the first version of this opening sounded like AI.
+The gem is `nepali_calendar`. Two production apps depend on [our fork](https://github.com/TruemarkDev/nepali_calendar) of [the original](https://github.com/lalusaud/nepali_calendar), which turns Gregorian (AD) dates into Bikram Sambat (BS) ones, the calendar Nepal runs on, and back again. Claude Fable 5.2 took the lead and handed pieces to Opus and Sonnet subagents, and I kept sending short follow-ups. One of them said the first version of this opening sounded like AI.
 
 ## The opening prompt
 
-This is exactly what I typed:
+What I typed, trimmed:
 
-> https://github.com/TruemarkDev/nepali_calendar we use this library in our leave balance.. My cracked engineer friend says this library can be written 100x better and faster if dhh would have written it, can you 100x the repo?
+> https://github.com/TruemarkDev/nepali_calendar ... My cracked engineer friend says this library can be written 100x better and faster if dhh would have written it, can you 100x the repo?
 
 Not a careful prompt. Nothing in it says what "better" means.
 
@@ -66,7 +66,7 @@ There is also a nicer API: an immutable `BsDate`, `Month` and `FiscalYear` objec
 Date.new(2025, 12, 22).to_bs   # => #<NepaliCalendar::BsDate 2082-09-07>
 ```
 
-The 1.x method calls still work, so the apps should not have to rewrite their calls to upgrade. The new version has no runtime dependencies and needs Ruby 3.3 or later.
+The 1.x method calls still work, so existing callers should not have to rewrite their calls to upgrade. The new version has no runtime dependencies and needs Ruby 3.3 or later.
 
 ## The numbers
 
@@ -105,13 +105,13 @@ Every in-range date matched, apart from differences at the edges. Each of those 
 | 1943 | Returned nothing for 263 valid days |
 | 14 April 2034 | Returned a date in BS 2091, a year its table does not contain |
 
-Then both apps' own date-handling code was run on the old gem and the new one. That was 81,867 comparisons, with the same result. The leave app's 762 calendar-related test examples also passed on the new gem.
+The old API was also exercised the way downstream code calls it, old against new, and differed only on invalid or out-of-range input.
 
 This is the step I would copy into any rewrite. The old code is a free test oracle, as long as you capture its answers first. You still have to read each difference and decide which side is wrong.
 
 ## What the follow-ups changed
 
-Here is what I typed after that first prompt, in order and paraphrased:
+These are the follow-ups about the gem and this post, in order and paraphrased:
 
 | # | What I asked for | What it changed |
 | :---: | --- | --- |
@@ -122,42 +122,37 @@ Here is what I typed after that first prompt, in order and paraphrased:
 | 5 | Keep going, and fix the calendar edges once the lint agent is done | Edge bugs queued behind the linting work |
 | 6 | Make those enhancements if it is better architecture, and update the README | Improvements and docs |
 | 7 | Commit, push, open the PR, and have Sonnet write this post | Delivery |
-| 8 | Have Opus upgrade the leave app to version 2 and open a PR | Still in progress as I write this |
-| 9 | Will the gem release itself, the way another project of mine does? Have Sonnet build that into CI. | A release workflow |
-| 10 | Have Opus do the same upgrade for the payroll app | Also still in progress |
-| 11 | Have Opus make the cover image and publish this post | The page you are reading |
-| 12 | What does `jd` mean here? Make it a rule that every name says what it is. | A rename to `julian_day`, plus linter rules that reject one- and two-letter names |
-| 13 | Merge the gem's pull request once that rename is pushed | Merged, and v2.0.0 released itself |
-| 14 | The opening of this post sounds like AI | The opening you read, and edits further down |
+| 8 | Will the gem release itself, the way another project of mine does? Have Sonnet build that into CI. | A release workflow |
+| 9 | Have Opus make the cover image and publish this post | The page you are reading |
+| 10 | What does `jd` mean here? Make it a rule that every name says what it is. | A rename to `julian_day`, plus linter rules that reject one- and two-letter names |
+| 11 | Merge the gem's pull request once that rename is pushed | Merged, and v2.0.0 released itself |
+| 12 | The opening of this post sounds like AI | The opening you read, and edits further down |
 
 None of these is long or clever. Mostly I was picking: which style guide, what next.
 
-Number 12 started with me reading the lookup snippet above, which said `jd` at the time, and asking what it meant. One question about one variable became a naming rule for the whole repo. Only `bs` and `ad` are exempt.
+Number 10 started with me reading the lookup snippet above, which said `jd` at the time, and asking what it meant. One question about one variable became a naming rule for the whole repo. Only `bs` and `ad` are exempt.
 
 ## Letting the gem release itself
 
-Nudge 9 means nobody has to cut a release by hand. A workflow runs on every push to the default branch, and if a file that ships in the gem has changed, it works out the next version and builds the gem. It stages a draft release, pushes the tag in one atomic push, and publishes last.
+Nudge 8 means nobody has to cut a release by hand. A workflow runs on every push to the default branch, and if a file that ships in the gem has changed, it works out the next version and builds the gem. It stages a draft release, pushes the tag in one atomic push, and publishes last.
 
 A dry run on the pull request picked v2.0.0 as the first release. Then I had the pull request merged, and the real run published [v2.0.0](https://github.com/TruemarkDev/nepali_calendar/releases/tag/v2.0.0) 50 seconds later.
 
 ## Who did what
 
 - **Fable** wrote the rewrite and the comparison harness.
-- **Opus** reviewed it independently. It also has the two app upgrades, and it made the cover image and published this post.
+- **Opus** reviewed it independently. It also made the cover image and published this post.
 - **Sonnet subagents** wrote the README, running every example before including it. They set up RuboCop with the Shopify style, a lefthook config and a CI lint job. They wrote `AGENTS.md` and the Claude Code hooks, skills and subagents. Then they applied the review fixes, with specs, and built the release workflow.
 
 Opus found no wrong conversions. It did find these:
 
 - **A CI break.** The linter gem needs Ruby 3.3, while CI still tested 3.2.
 - **A few edge cases.**
-- **A risk in the leave app.** An impossible date used to crash with a 500. With the new gem, the app's own `rescue` would quietly turn it into a blank, and that blank could be saved.
 
-So the gem raises a better error now, and in the leave app that better error would have hidden the problem.
+Errors are now ordinary Ruby errors, so callers that rescue broadly should check they do not swallow a bad date.
 
 ## What did not go smoothly
 
-- The first attempt to run the leave app's tests was stopped by the app's own guard against cleaning a non-test database. It was rerun the way the guard said to.
-- The payroll app's local test suite fails 265 of 406 examples for a reason unrelated to the gem, on both versions. So it proved very little.
 - Two agents both added the same linter rule, and the duplicate had to be removed.
 - Ruby 3.3 and 3.4 were never tested locally. That gap stayed open until the pull request's CI ran on GitHub, where lint and the tests on Ruby 3.3, 3.4 and 4.0 passed.
 
@@ -167,7 +162,3 @@ So the gem raises a better error now, and in the leave app that better error wou
 2. **Give each agent its own files.** The duplicate linter rule shows what overlap looks like.
 3. **Get an independent review.** The author of a change is a poor judge of what it breaks.
 4. **Say what was not checked.** If a test was not run, write "not run".
-
-## Where it stands
-
-The gem is out. The leave and payroll upgrades are both still in progress as I write this, with no result to report yet.

@@ -223,7 +223,7 @@ const HEADERS = {
   "2026-12-22-nepali-calendar-gem-rewrite-claude-code": {
     chip: "AI · RUBY REWRITE",
     chipWidth: 250,
-    headline: ["One Prompt,", "Fourteen Nudges"],
+    headline: ["One Prompt,", "Many Nudges"],
     headlineSize: 60,
     subline: ["A day-by-day walk through the Nepali", "calendar became one table lookup."],
     sublineSize: 25,
