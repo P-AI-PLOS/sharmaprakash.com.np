@@ -220,6 +220,18 @@ const HEADERS = {
     glyph: "terminal",
     diagram: "classical-hop",
   },
+  "2026-12-22-nepali-calendar-gem-rewrite-claude-code": {
+    chip: "AI · RUBY REWRITE",
+    chipWidth: 250,
+    headline: ["One Prompt,", "Eight Nudges"],
+    headlineSize: 60,
+    subline: ["A day-by-day walk through the Nepali", "calendar became one table lookup."],
+    sublineSize: 25,
+    pill: "2,656 µs → 1.7 µs",
+    pillWidth: 380,
+    pillTextSize: 24,
+    diagram: "calendar-lookup",
+  },
 };
 
 const diagrams = {
@@ -240,6 +252,7 @@ const diagrams = {
   "codex-session-sharing": codexSessionSharing,
   "policy-stack": policyStack,
   "classical-hop": classicalHop,
+  "calendar-lookup": calendarLookup,
   none: () => "",
 };
 
@@ -703,6 +716,66 @@ function classicalHop() {
     ${label(1281, 191, "ML-KEM", palette.amber700)}
     <rect x="1262" y="518" width="150" height="34" rx="17" fill="${palette.surface}" stroke="${palette.ink300}" stroke-width="2"/>
     ${label(1278, 541, "x25519", palette.ink500)}
+  </g>`;
+}
+
+/**
+ * Asar 2082 BS, a real 32-day month that starts on a Sunday. The dashed trail
+ * steps through every day to reach the 29th; the amber arrow goes straight there.
+ */
+function calendarLookup() {
+  const card = { x: 928, y: 100, width: 795, height: 520 };
+  const cell = { width: 101, height: 80 };
+  const grid = { x: 972, y: 194 };
+  const days = 32;
+  const target = 29;
+  const centre = (day) => ({
+    x: grid.x + ((day - 1) % 7) * cell.width + cell.width / 2,
+    y: grid.y + Math.floor((day - 1) / 7) * cell.height + 52,
+  });
+
+  const cells = Array.from({ length: days }, (_, index) => {
+    const day = index + 1;
+    const { x, y } = centre(day);
+    const isTarget = day === target;
+    const isSaturday = day % 7 === 0;
+    const fill = isTarget ? palette.amber500 : isSaturday ? palette.amber100 : palette.paper;
+    const text = isTarget ? palette.midnight : isSaturday ? palette.amber700 : palette.ink500;
+
+    return `<rect x="${x - 46}" y="${y - 48}" width="92" height="70" rx="12" fill="${fill}" stroke="${isTarget ? palette.amber600 : palette.ink100}" stroke-width="2"/>
+    <text x="${x}" y="${isTarget ? y - 3 : y - 19}" text-anchor="middle" fill="${text}" font-family="Arial, Helvetica, sans-serif" font-size="${isTarget ? 32 : 20}" font-weight="700">${day}</text>`;
+  }).join("\n    ");
+
+  const rows = [1, 8, 15, 22].map((first) => {
+    const start = centre(first);
+    const end = centre(first + 6);
+    const gutter = start.y + 26;
+    const drop = first === 22
+      ? `H${start.x} V${centre(target).y - 48}`
+      : `H${start.x - 32} V${start.y + cell.height} H${start.x}`;
+
+    return `M${start.x} ${start.y} H${end.x} V${gutter} ${drop}`;
+  }).join(" ");
+
+  const steps = Array.from({ length: target - 1 }, (_, index) => {
+    const { x, y } = centre(index + 1);
+
+    return `<circle cx="${x}" cy="${y}" r="6" fill="${palette.surface}" stroke="${palette.ink400}" stroke-width="3"/>`;
+  }).join("");
+
+  const arrowY = centre(target).y - 13;
+  const arrowEnd = centre(target).x - 50;
+
+  return `
+  <g>
+    <rect x="${card.x}" y="${card.y}" width="${card.width}" height="${card.height}" rx="30" fill="${palette.surface}" stroke="${palette.ink200}" stroke-width="2" filter="url(#mini-shadow)"/>
+    <text x="976" y="160" fill="${palette.navy}" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700">Asar 2082 BS</text>
+    ${cells}
+    <path d="${rows}" fill="none" stroke="${palette.ink300}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 8"/>
+    ${steps}
+    <path d="M812 ${arrowY} H${arrowEnd - 14}" fill="none" stroke="${palette.amber500}" stroke-width="8" stroke-linecap="round"/>
+    <path d="M${arrowEnd - 24} ${arrowY - 16} L${arrowEnd - 4} ${arrowY} L${arrowEnd - 24} ${arrowY + 16}" fill="none" stroke="${palette.amber500}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="812" cy="${arrowY}" r="11" fill="${palette.surface}" stroke="${palette.amber500}" stroke-width="6"/>
   </g>`;
 }
 
