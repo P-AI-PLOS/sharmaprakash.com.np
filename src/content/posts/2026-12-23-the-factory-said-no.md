@@ -6,10 +6,10 @@ category: ["AI"]
 categories: ["ai"]
 excerpt: "A production error, an agent run of under 13 minutes, and no commit. Why my factory is allowed to answer with a report instead of a pull request, and what it has to measure first."
 tags: ["AI agents", "software factory", "sindri", "debugging"]
-cover: "/images/blog/ai/how-i-ended-up-with-a-software-factory.png"
-thumb: "/images/blog/ai/how-i-ended-up-with-a-software-factory.png"
+cover: "/images/blog/generated/covers/2026-12-23-the-factory-said-no.png"
+thumb: "/images/blog/generated/thumbs/2026-12-23-the-factory-said-no.png"
 use_featured_image: true
-draft: true
+draft: false
 ---
 
 At 00:34:02 on 23 December 2026, Nepal time, a Google sign-in callback in Leave Balance returned a 500. Leave Balance is my own leave management product, and this was production. The error happened once.
