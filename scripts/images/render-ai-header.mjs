@@ -67,7 +67,7 @@ const HEADERS = {
     chip: "AI · THE JOURNEY", chipWidth: 260,
     headline: ["The First Run", "Lasted 45 Seconds"], headlineSize: 57,
     subline: ["How I stopped carrying work between", "tools and ended up with a factory."],
-    sublineSize: 25, pill: "45 seconds → 301 merged changes", pillWidth: 700,
+    sublineSize: 25, pill: "45 seconds → 260+ merged changes", pillWidth: 700,
     diagram: "sindri-journey",
   },
   "2026-09-05-from-prompts-to-harness-engineering": {

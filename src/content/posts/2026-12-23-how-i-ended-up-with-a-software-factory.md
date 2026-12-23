@@ -14,7 +14,7 @@ draft: false
 
 On 1 December I sent the first job to a program I had written to run a coding agent without me. It failed after 45 seconds and left nothing behind to look at.
 
-In the 23 days since, the same program, which is called Sindri, has put 301 merged changes into 12 of our own codebases. This morning it also spent four hours waiting for something that was never going to happen. Both of those are true, and I don't think either one makes sense without the other.
+In the 23 days since, the same program, which is called Sindri, has put more than 260 merged changes into 14 of our own codebases. About 100 of those went into Sindri itself, so discount them as you like. This morning it also spent four hours waiting for something that was never going to happen. Both of those are true, and I don't think either one makes sense without the other.
 
 This is how I got here.
 
@@ -48,7 +48,7 @@ That program is Sindri. It is written in Rust and it has very little personality
 
 Hermes kept the part it was good at. The two of them now talk only through the git server: Hermes files an issue, Sindri leaves a note. Neither one reaches inside the other. Claude Code went back to being the place where I think, with me in front of it. Nothing got thrown away. I had just been using each tool for its neighbour's job.
 
-If you want the tour of what it does today, [that is on the Tokdio site](https://www.tokdio.com/blog/welcome-to-sindri/). Here I would rather talk about the rules, because the rules are where most of the work went.
+If you want the tour of what it does today, [that is on the Tokdio site](https://www.tokdio.com/blog/how-sindri-works/). Here I would rather talk about the rules, because the rules are where most of the work went.
 
 ## What the rules cost
 
