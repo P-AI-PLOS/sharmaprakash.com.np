@@ -122,6 +122,8 @@ The estate repository has 36 commits for the week. The ones that bear on the fac
 
 Nothing in this section is deployed. These are the fixes I am working on now.
 
+> **Update, 23 December 2026.** All four items below have since shipped. The retry window is live on the factory Macs, the guarded restart command is in place and the model server refuses a hand stop or restart, and the preflight fixes were merged on 20 December. Two limits: I have not yet seen the preflight act on a real run, and no real failure has yet landed inside a maintenance window.
+
 - **A longer Pi retry window on the factory Macs,** about 16 minutes instead of 14 seconds, so that a restart ends in a pause and not in a dead session.
 - **A guarded command to restart shuri,** and a written rule against restarting it by hand.
 - **Fixes to the new model preflight,** the check that runs before a signal starts.

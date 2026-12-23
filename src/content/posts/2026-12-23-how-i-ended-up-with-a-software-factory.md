@@ -34,7 +34,9 @@ So I wrote down a rule: **when a run fails, nobody finishes the work by hand.** 
 
 If you want a factory that runs without you, this rule is not optional. As long as you are allowed to rescue it, you are a part of the machine, and it will always stop at the part that is you.
 
-It feels slow for a week. Then it starts to pay. This morning is an example. Sindri waited four hours for test results that were never going to come, because our git server had lost the event that starts them. I did not nudge it along and move on. The gap went back to the factory as a job. It wrote its own fix, I reviewed it, and it was merged before noon. That particular hole is closed for every job after it, in every codebase.
+It feels slow for a week. Then it starts to pay. This morning is an example. Sindri waited four hours for test results that were never going to come, because our git server had lost the event that starts them. I got that one pull request moving with a comment that told the run to push an empty commit, so by my own scoreboard the run does not count. Then the gap went back to the factory as a job. It wrote its own fix, I reviewed it, and it was merged before noon. That particular hole is closed for every job after it, in every codebase.
+
+The hole was that the program could not tell "nothing yet" from "never", so an empty answer only ever meant "keep waiting". Now, if no check has reported after ten minutes, it pushes one empty commit to start the tests, once; that rule has been tested against a stand-in server but has not yet met a real lost event, so I cannot say it works in production.
 
 A rescue helps one job. A fix to the factory helps all of them.
 
@@ -76,6 +78,8 @@ The model works inside one step of that. It reads the code, finds the cause and 
 
 I want surprises in the solution. I do not want any in the process.
 
+I am not the only one drawing the line here. Stripe describes [blueprints](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2), where steps such as running linters and pushing changes are plain code that never calls a model. Spotify had [a model judging](https://engineering.atspotify.com/2025/12/feedback-loops-background-coding-agents-part-3) its agents' changes and, [as InfoQ reported](https://www.infoq.com/news/2026/03/spotify-honk-rewrite/) from a later talk, removed it for being too rigid as models improved. My own loops are now written down in the file format of Warp's [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec), a small part of it. The spec lets an agent choose the path; in mine, code picks the next step. It is new: the loops ran for the first time on my test repository on 23 December, and the first attempt failed.
+
 ## Newer models should mean less work for me
 
 This is the part I had backwards for most of the year.
@@ -109,9 +113,11 @@ Keeping them apart is what lets me experiment. I can break an agent on a Tuesday
 
 ## A factory that is not stuck on you
 
-What I have now is fairly quiet. I decide what should be built and write it down properly, usually with the strongest model I can get helping me think. Then the factory takes it. For Aegis, our code quality product, it built, tested and merged 15 planned features between the evening of 20 December and 11 in the morning on the 23rd. On 9 December it fixed five live errors in Leave Balance in one day, and nobody stepped in.
+What I have now is fairly quiet. I decide what should be built and write it down properly, usually with the strongest model I can get helping me think. Then the factory takes it. The results so far, from a run of planned features on one product to live errors fixed on another, are in [how Sindri works](https://www.tokdio.com/blog/how-sindri-works/).
 
 There is still one place where it waits for me. Last night a production error sat for about ten hours, because the setup needs a person to assign it and nobody had. Once I had assigned it, the answer took 13 minutes. So that step is the next one to go, and it is being built as I write this.
+
+That wait now has an ending. Later the same day, errors from Leave Balance began to start by themselves, at most three a day, and a person still merges whatever comes out. The first one to go that way was a second sign-in error that had been waiting since just after midnight. Nobody assigned it. The run reproduced the failure on the old code, showed it was already fixed, and said so in under ten minutes.
 
 [![One production error drawn to scale: about 10 hours waiting for me to assign it, then 13 minutes for the factory to answer it.](/images/blog/ai/factory-where-time-went.svg)](/images/blog/ai/factory-where-time-went.svg)
 
