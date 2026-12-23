@@ -479,7 +479,9 @@ underline is `.link-underline`.
 `SeriesNavStrip` (sunken band, current chip filled `--accent-700`) ·
 `CodeBlockEnhancements` · `ImageZoom` (native dialog, no animation) ·
 `AuthorBioCard` · `SeriesContinueBlock` · `PrevNextPosts` · `RelatedPosts`
-(suppressed on series posts) · `DisqusComments` · `PodcastPlayer`.
+(suppressed on series posts) · `DisqusComments` · `PodcastPlayer` ·
+`SindriEarlyAccess` (after the body, on posts tagged `sindri`; links to Tokdio's
+waiting list with this site and the post's path, so sign-ups are credited).
 
 ❌ `TableOfContents`, `Breadcrumbs` and `CompaniesStrip` exist as files but are not
 rendered anywhere (TD-10).

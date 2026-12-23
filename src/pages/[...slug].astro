@@ -15,6 +15,7 @@ import AuthorBioCard from "~/components/blog/AuthorBioCard.astro";
 import PrevNextPosts from "~/components/blog/PrevNextPosts.astro";
 import DisqusComments from "~/components/blog/DisqusComments.astro";
 import PodcastPlayer from "~/components/blog/PodcastPlayer.astro";
+import SindriEarlyAccess from "~/components/blog/SindriEarlyAccess.astro";
 import { findEpisode } from "~/data/podcast";
 import {
   getAllPostsSorted,
@@ -48,6 +49,7 @@ const series = await getPostSeries(post);
 const adjacent = await getAdjacentPosts(post);
 const readingMinutes = estimateReadMinutes(post.body);
 const episode = findEpisode(post.data.series, post.data.seriesOrder);
+const aboutSindri = post.data.tags.some((tag) => tag.toLowerCase() === "sindri");
 const absoluteUrl = new URL(postUrl(post), Astro.site ?? "http://localhost/").toString();
 ---
 
@@ -90,6 +92,7 @@ const absoluteUrl = new URL(postUrl(post), Astro.site ?? "http://localhost/").to
     {hasGlossaryLinks && <GlossaryHints />}
 
     <div class="mx-auto max-w-5xl px-6 lg:px-8 pt-12 pb-20 space-y-12">
+      {aboutSindri && <SindriEarlyAccess page={postUrl(post)} />}
       <AuthorBioCard />
       {series && <SeriesContinueBlock context={series} />}
       {!series && <PrevNextPosts adjacent={adjacent} />}

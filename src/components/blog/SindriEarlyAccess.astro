@@ -1,0 +1,27 @@
+---
+interface Props {
+  page: string;
+}
+
+const { page } = Astro.props;
+const link = new URL("https://www.tokdio.com/sindri/");
+link.search = new URLSearchParams({ from: "sharmaprakash.com.np", page }).toString();
+---
+
+<section class="early-access p-6 lg:p-8" aria-labelledby="sindri-early-access">
+  <p class="eyebrow mb-3">Sindri by Tokdio</p>
+  <h2 id="sindri-early-access" class="text-h3 text-strong mb-3">Want this factory working on your software?</h2>
+  <p class="text-body text-muted mb-6 max-w-prose">
+    Sindri takes bugs, security updates and planned features from problem to finished change, and you
+    approve what ships.
+  </p>
+  <a class="btn btn-primary" href={link.toString()}>Get early access</a>
+</section>
+
+<style>
+  .early-access {
+    background: var(--surface-raised);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+  }
+</style>

@@ -63,6 +63,13 @@ const palette = {
  * rather than overloading an existing one.
  */
 const HEADERS = {
+  "2026-12-23-how-i-ended-up-with-a-software-factory": {
+    chip: "AI · THE JOURNEY", chipWidth: 260,
+    headline: ["The First Run", "Lasted 45 Seconds"], headlineSize: 57,
+    subline: ["How I stopped carrying work between", "tools and ended up with a factory."],
+    sublineSize: 25, pill: "45 seconds → 301 merged changes", pillWidth: 700,
+    diagram: "sindri-journey",
+  },
   "2026-09-05-from-prompts-to-harness-engineering": {
     chip: "AI CODING SYSTEMS", chipWidth: 280,
     headline: ["From Prompts", "to Harnesses"], headlineSize: 60,
@@ -242,6 +249,7 @@ const diagrams = {
   "shuri-decode": shuriDecode,
   "shuri-qwen4-decode": shuriQwen4Decode,
   "harness-loop": harnessLoop,
+  "sindri-journey": sindriJourney,
   "inference-flow": inferenceFlow,
   "memory-budget": memoryBudget,
   "pcie-topology": pcieTopology,
@@ -513,6 +521,13 @@ function harnessLoop() {
     + diagramBox(1030, 120, 600, "task · context · boundaries")
     + diagramBox(1030, 285, 600, "harness ↔ model", true)
     + diagramBox(1030, 450, 600, "tools ↔ observed results");
+}
+
+function sindriJourney() {
+  return diagramLine(1320, 210, 1320, 530)
+    + diagramBox(1030, 120, 600, "me, holding the terminal")
+    + diagramBox(1030, 285, 600, "Hermes, and a lot of glue")
+    + diagramBox(1030, 450, 600, "a factory that runs itself", true);
 }
 
 function inferenceFlow() {
