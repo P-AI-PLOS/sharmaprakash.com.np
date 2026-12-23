@@ -1,119 +1,114 @@
 ---
-title: "The First Run Lasted 45 Seconds: How I Ended Up With a Software Factory"
+title: "Discipline Is What Makes a Software Factory Finish"
 date: "2026-12-23T13:00:00+05:45"
 directory: ai
 category: ["AI"]
 categories: ["ai"]
-excerpt: "I wanted my coding agent to work without me. First I became the glue, then I became the person who fixes Hermes, and then I wrote a small program with a lot of rules. This is what the rules cost and what they gave back."
-tags: ["AI agents", "software factory", "sindri", "Claude Code", "homelab"]
+excerpt: "I tinkered with agents for months and nothing reached the finish line on its own. Then I wrote thirteen rules, put them in ordinary software, and got out of the way. Here are the rules, and why newer models make them more useful."
+tags: ["AI agents", "software factory", "sindri", "Hermes", "Claude Code", "homelab"]
 cover: "/images/blog/ai/how-i-ended-up-with-a-software-factory.png"
 thumb: "/images/blog/ai/how-i-ended-up-with-a-software-factory.png"
 use_featured_image: true
 draft: false
 ---
 
-On 1 December I sent the first job to a program I had written to run a coding agent without me. It failed after 45 seconds and left nothing behind to look at.
+On 1 December I sent the first job to a program I had written to run a coding agent without me. It failed after 45 seconds.
 
-In the 23 days since, the same program, which is called Sindri, has put more than 260 merged changes into 14 of our own codebases. About 100 of those went into Sindri itself, so discount them as you like. This morning it also spent four hours waiting for something that was never going to happen. Both of those are true, and I don't think either one makes sense without the other.
+I could have done that job by hand. Instead I fixed the program and sent the job again.
 
-This is how I got here.
+In the 23 days since, that program, which is called Sindri, has put more than 260 merged changes into 14 of our own codebases. About 100 of those went into Sindri itself. The model writing the code was available to everyone the whole time. What changed was the discipline around it.
 
-## I was the glue
+## Months of tinkering, nothing finished
 
-It began with Claude Code, which I used all day and still do. Over time I had built up a pile of custom agents and skills for it, with hooks to hold them together. As a tool that I sat in front of, it was good. I would describe something, watch, correct it, and get working code.
+It began with Claude Code, my own pile of agents, skills and hooks, and me in the chair. That worked well for as long as I sat there. I started the session, noticed when it stalled, opened the pull request, read the CI failure, pasted it back and asked again. The agent wrote the code. I was the glue.
 
-Then I looked at what I was doing between the good parts. I started the session. I noticed when it had stalled. I opened the pull request, waited for CI, read the failure, pasted it back in and asked for another go. None of that needed me in particular. It needed somebody, and I was the one sitting there.
+So I connected it to Hermes, the open-source assistant in my homelab that takes messages and runs jobs. Now it could work at night.
 
-The agent wrote the code and I carried it from one place to the next. The faster the agent got, the more carrying there was.
+What it could not do was finish. A job would get most of the way and stop. I would step in, finish it by hand, adjust an agent, tweak a skill, and feel productive. The next job would stop somewhere else and I would step in again. I got very good at tinkering with Hermes, and the factory never once crossed the finish line by itself.
 
-What I wanted was modest. I wanted to write a message, go and do something else, and find a pull request when I came back. If it couldn't manage that, I wanted a sentence telling me why.
+It took me too long to see why. Every time I rescued a job, I hid the reason it had failed. The system never had to get better, because it had me.
 
-## Then I was the one fixing Hermes
+## The rule that changed it
 
-I already had Hermes in my homelab. It is an open-source assistant that takes messages, keeps schedules and runs jobs. I had a thing that could write code and a thing that was awake all night, so I connected them.
+So I wrote down a rule: **when a run fails, nobody finishes the work by hand.** The failure is a bug in the factory. Fix the factory, then run the same job again from the start.
 
-Sometimes it worked. The other times are the reason for this post.
+If you want a factory that runs without you, this rule is not optional. As long as you are allowed to rescue it, you are a part of the machine, and it will always stop at the part that is you.
 
-When an unattended job failed, there were three places to look. The assistant had its own state. The coding agent had its session. Between them was whatever I had written to join them up. A failure was usually a bit of each, and I had to pull the three apart before I could even say what had gone wrong. That regularly took longer than the job would have taken me by hand.
+It feels slow for a week. Then it starts to pay. This morning is an example. Sindri waited four hours for test results that were never going to come, because our git server had lost the event that starts them. I did not nudge it along and move on. The gap went back to the factory as a job. It wrote its own fix, I reviewed it, and it was merged before noon. That particular hole is closed for every job after it, in every codebase.
 
-So I had automated the coding and given myself a new occupation, which was mending the automation.
+A rescue helps one job. A fix to the factory helps all of them.
 
-It was not really Hermes's fault. Hermes is good at conversation, at deciding what should happen and at telling people about it. I had asked it to also be the machinery, and machinery should be dull. I like Hermes because it isn't.
+## The thirteen rules
 
-## A small dull program
+Here they are, in plain words. None of them is clever. The value is in having no exceptions on a bad day.
 
-The way out was to take the machinery away from the assistant and put it in a program of its own.
+| | Rule | What it protects |
+|---|---|---|
+| 1 | A request goes in, a pull request comes out | One job, done completely |
+| 2 | No human steers a run | It has to work without me |
+| 3 | A failed run is a factory bug | Every failure makes it better |
+| 4 | CI is the only judge | The agent's opinion of its own work counts for nothing |
+| 5 | Every run starts clean | Yesterday's mess cannot leak into today |
+| 6 | Runs keep no hidden state | Any run can be repeated or thrown away |
+| 7 | The agent and the model are settings | I can swap either one |
+| 8 | Fail loudly | A quiet failure is the expensive kind |
+| 9 | The factory merges only what it is allowed to | Trust is given per codebase, by me |
+| 10 | Measured by merged pull requests | Activity is not progress |
+| 11 | A new part must remove a failure I have measured | It stays small |
+| 12 | Look for an existing tool before building one | I maintain less |
+| 13 | Prove it locally first, and only until the factory is up | After that, it builds itself |
 
-That program is Sindri. It is written in Rust and it has very little personality. It takes an issue, makes a fresh clone, runs an agent in it, pushes the branch, opens the pull request, waits for CI and writes down what happened. The agent makes commits. It isn't given the push, and it doesn't decide what comes next.
+Rules 2 and 3 are the ones people want to bend, and I understand why. The branch is right there, nearly done. Rule 11 is the one that has saved me the most work, because every idea for a new part now has to bring evidence with it.
 
-Hermes kept the part it was good at. The two of them now talk only through the git server: Hermes files an issue, Sindri leaves a note. Neither one reaches inside the other. Claude Code went back to being the place where I think, with me in front of it. Nothing got thrown away. I had just been using each tool for its neighbour's job.
+## Boring software in charge, surprising software inside
 
-If you want the tour of what it does today, [that is on the Tokdio site](https://www.tokdio.com/blog/how-sindri-works/). Here I would rather talk about the rules, because the rules are where most of the work went.
+The second half of the discipline is about who makes the decisions.
 
-## What the rules cost
+A language model is brilliant and it is not repeatable. Ask it to run a process and it will run a slightly different one each time. That is fine in a conversation. In a factory it means that every failure is a new failure, and you can never fix the same thing once.
 
-There are thirteen of them. Two have cost me the most.
+So Sindri is ordinary software, written in Rust. It decides what happens next. It makes the fresh clone, starts the agent, pushes the branch, opens the pull request, reads the test results, counts the attempts and writes the record. It does this the same way on the first job of the day and the last.
 
-The first says that when a run fails, I may not finish the work myself. The failure is treated as a bug in the factory. I fix the factory, and the job goes again from the beginning.
+The model works inside one step of that. It reads the code, finds the cause and writes the change, which is the part that needs judgement. It commits. It cannot push, skip the tests or declare itself finished.
 
-On paper that sounds principled. In practice it means looking at a branch that is nearly done and leaving it alone. I could finish it myself. Instead I go and work out why the factory couldn't, which is usually the longer job. The first run is the simplest example. It died in 45 seconds, and the job I had given it was not the interesting part any more. The 45 seconds were.
+I want surprises in the solution. I do not want any in the process.
 
-The second says that no clock ever stops a run. I wrote it because a slow agent and a dead one look the same from outside, and I didn't want to kill four hours of good work on a hunch.
+## Newer models should mean less work for me
 
-Then one day an agent sat for more than two hours without a single open connection. It held the lock on its machine, and other jobs queued up behind it. The process was alive. By my own rule that meant leave it, so I left it, and the queue didn't move because of something I had written down myself.
+This is the part I had backwards for most of the year.
 
-I still think it is the right rule. It is just not a free one.
+I used to put my effort into agents and skills: long instructions that taught a model how to do things it was not quite good enough to do alone. Then a better model would arrive, and many of those instructions became unnecessary, while some of the rest got in its way. I was rewriting my setup every time somebody else shipped an improvement.
 
-## The loop that vanished
+Models keep getting more capable. So I stopped automating the thinking and started automating the flow. A fresh clone, a branch, a test run, a limit on attempts, a record of what happened: none of that goes out of date when a new model comes out.
 
-Not everything ended in a tidy lesson.
+Yesterday I had a good test of this. Six codebases moved from an open model on my own hardware to Claude Sonnet. It took one line in a settings file for each, and nothing in the factory was rewritten. When the next model is better, I change the line again and the whole factory gets better with it.
 
-One roadmap had 24 changes in it, to be built in order. At change 22 it stopped. The loop that was supposed to wake up and carry on was simply gone.
+If a new release makes you rewrite your factory, you have probably built a very elaborate prompt.
 
-I got it moving again by deleting four of the factory's own bookkeeping comments by hand. It picked up from there and went on. I never found out where the loop went. I could give you a theory that sounds reasonable, but I have been wrong with a reasonable theory before. [My write-up of last week](https://sharmaprakash.com.np/ai/a-week-of-sindri-factory-work/) is largely about one of those.
+## Agents still have a place, just not in the core
 
-What bothered me more was how I found out. Nothing told me. I happened to look. When I went back through the failures I had written down, most of them had that in common: the factory had stopped, or was running old code, and the first to notice was me.
+None of this means that you should not build agents. I have plenty, and I will build more. I keep them somewhere else.
 
-There is a patrol now that does the noticing. It has been on the job for three days, so I am not declaring victory.
+Mine live in Hermes. I have written about [running several of them on one model](https://sharmaprakash.com.np/homelab/four-hermes-instances-one-model/), each with its own job, from product work to a personal assistant. The line-up changes, and that is the point. They have names, habits, tools and opinions. They read messages, notice things, prepare plans and decide what is worth doing. That is work where personality and context help, and I change them all the time.
 
-## This morning
+Sindri knows nothing about any of them. When one of them has a job for the factory, it files an issue, the same way a person would. When the factory has something to say, it leaves a note, and an agent carries it to me. That is the whole connection.
 
-Which brings me to 23 December, when the factory gave me two more for the collection before lunch.
+| | Hermes agents | Sindri |
+|---|---|---|
+| Good at | Deciding what is worth doing | Getting it done the same way every time |
+| Made of | Prompts, skills and tools | Ordinary software and thirteen rules |
+| Changes | Whenever I have a better idea | When a measured failure demands it |
+| If it surprises me | Often useful | A bug |
 
-The first one started in the night. Sindri asked our git server to create a pull request, and the server timed out. It had created the pull request anyway, but the event that starts CI got lost on the way. So there was a pull request with no tests running and none on their way.
+Keeping them apart is what lets me experiment. I can break an agent on a Tuesday night and the factory does not notice.
 
-Sindri didn't know that. At 04:21 it sat down to wait for the results. At 08:21 it was still waiting.
+## A factory that is not stuck on you
 
-I have some sympathy. "Nothing yet" and "nothing ever" look identical if nobody has told you how long is too long, and I hadn't told it. One empty commit was enough to wake CI up. An empty commit is exactly what it sounds like: no files, only a nudge.
+What I have now is fairly quiet. I decide what should be built and write it down properly, usually with the strongest model I can get helping me think. Then the factory takes it. For Aegis, our code quality product, it built, tested and merged 15 planned features between the evening of 20 December and 11 in the morning on the 23rd. On 9 December it fixed five live errors in Leave Balance in one day, and nobody stepped in.
 
-Then the first rule did its work. The factory wrote its own lasting fix, so that a missing test run gets noticed and nudged. I reviewed it and merged it before noon. I haven't yet seen it meet the real thing.
+There is still one place where it waits for me. Last night a production error sat for about ten hours, because the setup needs a person to assign it and nobody had. Once I had assigned it, the answer took 13 minutes. So that step is the next one to go, and it is being built as I write this.
 
-The second one was mine alone. Leave Balance, one of our products, had hit a sign-in error in production during the night. The error was caught and filed, and then it waited about ten hours, because the setup needed a person to assign it and no person had. The person was me. I had put that step in.
+That is how the whole thing has moved. Find the place where it is stuck on you. Write the rule that stops you from covering for it. Put the rule in software. Then go and find the next one.
 
-Once I assigned it, the answer took 13 minutes. Sindri ran 76 tests and reported that the error was already fixed, so it had changed nothing. An agent that can say "there is nothing to do here" and show its working is worth more to me than one that always finds something to edit.
+If you want to see what it does for a business, that is on the Tokdio site: [how Sindri works](https://www.tokdio.com/blog/how-sindri-works/), and what it does about [the bugs your customers find first](https://www.tokdio.com/blog/your-customers-find-the-bugs-first/), [security updates that wait for a quiet week](https://www.tokdio.com/blog/security-updates-that-do-not-wait/) and [a roadmap that is short of hands](https://www.tokdio.com/blog/your-roadmap-is-stuck-behind-your-team/).
 
-But ten hours and 13 minutes is a silly pair of numbers. The slow part of my factory was the bit with me in it. The more polished version of that story, about [why customers find bugs first](https://www.tokdio.com/blog/your-customers-find-the-bugs-first/), is one I wrote for work. This is the version where the slow part has my name on it.
-
-## What the rules gave back
-
-I have complained about the rules, so here is the other column.
-
-Because I may not patch a run by hand, the time I would have spent finishing jobs has gone into the thing that does the jobs. On any single day that looks inefficient. Over 23 of them it adds up.
-
-Because CI is the only judge, I have stopped reading the agent's account of how well it did. Agents are cheerful about their own work. I look at whether the checks passed.
-
-Because every run writes a record, I can look things up instead of remembering them. I can tell you it was 04:21 and 45 seconds because it was written down at the time, by something with no interest in looking good.
-
-And the results have become a bit boring, which was the aim. This month I asked for security updates and had two finished ones back, after 16 and 20 minutes. I wrote about [why that work usually waits](https://www.tokdio.com/blog/security-updates-that-do-not-wait/) separately. For Aegis, our code quality product, the factory built, tested and merged 15 planned features between the evening of 20 December and 11 in the morning on the 23rd. That one is in [the post about roadmaps](https://www.tokdio.com/blog/your-roadmap-is-stuck-behind-your-team/).
-
-Those 15 features were planned before the factory saw them. A run has nobody to ask, so the questions have to be answered first. I get the strongest model I have to draft the plan and suggest an answer to each open question, and then I go through and agree or overrule. After that a cheaper model can do the typing.
-
-## What it is like now
-
-The work has a different shape. It used to happen inside a session, with me steering. Now more of it is deciding things and writing them down beforehand, and reading what came back afterwards. In between I mostly work on the factory.
-
-It hasn't made me unnecessary, and I am suspicious of anyone who says theirs has. I still notice problems before the factory does. I still get things like this morning. All of it runs on a few ordinary Macs in one estate, mine, so I can't tell you how it behaves in anybody else's.
-
-What has changed is the kind of problem I get. In the beginning a failure meant that a job didn't get done. Now it usually means the factory has learned to do one more thing, and the next surprise is a little further along. Forty-five seconds, then change 22 of 24, then four hours of polite waiting.
-
-I started all this because I was tired of carrying things between tools. I don't carry much now. I do seem to have become the person who assigns the issues, and after last night I know what to look at next.
+You do not need my factory to start. Take the next job your agent fails, and do not finish it yourself.

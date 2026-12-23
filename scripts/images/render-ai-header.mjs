@@ -64,9 +64,9 @@ const palette = {
  */
 const HEADERS = {
   "2026-12-23-how-i-ended-up-with-a-software-factory": {
-    chip: "AI · THE JOURNEY", chipWidth: 260,
-    headline: ["The First Run", "Lasted 45 Seconds"], headlineSize: 57,
-    subline: ["How I stopped carrying work between", "tools and ended up with a factory."],
+    chip: "AI · SOFTWARE FACTORY", chipWidth: 310,
+    headline: ["Discipline Makes", "the Factory Finish"], headlineSize: 57,
+    subline: ["Thirteen rules, ordinary software,", "and a model that is only a setting."],
     sublineSize: 25, pill: "45 seconds → 260+ merged changes", pillWidth: 700,
     diagram: "sindri-journey",
   },
@@ -525,9 +525,9 @@ function harnessLoop() {
 
 function sindriJourney() {
   return diagramLine(1320, 210, 1320, 530)
-    + diagramBox(1030, 120, 600, "me, holding the terminal")
-    + diagramBox(1030, 285, 600, "Hermes, and a lot of glue")
-    + diagramBox(1030, 450, 600, "a factory that runs itself", true);
+    + diagramBox(1030, 120, 600, "agents · decide what to do")
+    + diagramBox(1030, 285, 600, "factory · same steps, every time")
+    + diagramBox(1030, 450, 600, "model · one line in a setting", true);
 }
 
 function inferenceFlow() {
