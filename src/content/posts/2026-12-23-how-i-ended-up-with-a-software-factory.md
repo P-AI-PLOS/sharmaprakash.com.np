@@ -38,6 +38,8 @@ It feels slow for a week. Then it starts to pay. This morning is an example. Sin
 
 A rescue helps one job. A fix to the factory helps all of them.
 
+[![Two paths. Rescue the job: a job fails, I finish it by hand, the next job fails at the same place, and round again. Fix the factory: a job fails, the factory gets fixed, the same job runs again, and the hole is closed for every job after.](/images/blog/ai/factory-rescue-or-fix.svg)](/images/blog/ai/factory-rescue-or-fix.svg)
+
 ## The thirteen rules
 
 Here they are, in plain words. None of them is clever. The value is in having no exceptions on a bad day.
@@ -70,6 +72,8 @@ So Sindri is ordinary software, written in Rust. It decides what happens next. I
 
 The model works inside one step of that. It reads the code, finds the cause and writes the change, which is the part that needs judgement. It commits. It cannot push, skip the tests or declare itself finished.
 
+[![Six steps of a job in order: request, fresh copy, the model writes the change, your tests, approve or merge, record. Ordinary software runs five of them the same way every time. The model works inside one.](/images/blog/ai/factory-one-model-step.svg)](/images/blog/ai/factory-one-model-step.svg)
+
 I want surprises in the solution. I do not want any in the process.
 
 ## Newer models should mean less work for me
@@ -81,6 +85,8 @@ I used to put my effort into agents and skills: long instructions that taught a 
 Models keep getting more capable. So I stopped automating the thinking and started automating the flow. A fresh clone, a branch, a test run, a limit on attempts, a record of what happened: none of that goes out of date when a new model comes out.
 
 Yesterday I had a good test of this. Six codebases moved from an open model on my own hardware to Claude Sonnet. It took one line in a settings file for each, and nothing in the factory was rewritten. When the next model is better, I change the line again and the whole factory gets better with it.
+
+[![What a better model means. Built on prompts, the agents, skills, prompts, workarounds and hooks all need another look. Built on flow, one line changes from qwen4 to claude-sonnet and the factory does not.](/images/blog/ai/factory-new-model.svg)](/images/blog/ai/factory-new-model.svg)
 
 If a new release makes you rewrite your factory, you have probably built a very elaborate prompt.
 
@@ -106,6 +112,8 @@ Keeping them apart is what lets me experiment. I can break an agent on a Tuesday
 What I have now is fairly quiet. I decide what should be built and write it down properly, usually with the strongest model I can get helping me think. Then the factory takes it. For Aegis, our code quality product, it built, tested and merged 15 planned features between the evening of 20 December and 11 in the morning on the 23rd. On 9 December it fixed five live errors in Leave Balance in one day, and nobody stepped in.
 
 There is still one place where it waits for me. Last night a production error sat for about ten hours, because the setup needs a person to assign it and nobody had. Once I had assigned it, the answer took 13 minutes. So that step is the next one to go, and it is being built as I write this.
+
+[![One production error drawn to scale: about 10 hours waiting for me to assign it, then 13 minutes for the factory to answer it.](/images/blog/ai/factory-where-time-went.svg)](/images/blog/ai/factory-where-time-went.svg)
 
 That is how the whole thing has moved. Find the place where it is stuck on you. Write the rule that stops you from covering for it. Put the rule in software. Then go and find the next one.
 
