@@ -32,14 +32,14 @@ Vectara asks each model to summarize the same documents, then scores how often a
 
 | Model | Rate | Words |
 | --- | ---: | ---: |
-| finix_s1_32b | 1.8 % | 172.4 |
-| gpt-5.4-nano | 3.1 % | 144.4 |
-| gemini-2.5-flash-lite | 3.3 % | 95.7 |
-| DeepSeek-V4.1-Flash | 4.2 % | 108.2 |
-| gemini-3.1-flash-lite-preview | 8.2 % | 62.6 |
-| GLM-5.3-Flash | 8.5 % | 140.6 |
-| claude-haiku-4-5 | 9.8 % | 115.1 |
-| claude-opus-5-5 | 9.9 % | 192.1 |
+| finix_s1_32b | 1.8&nbsp;% | 172.4 |
+| gpt-5.4-nano | 3.1&nbsp;% | 144.4 |
+| gemini-2.5-flash-lite | 3.3&nbsp;% | 95.7 |
+| DeepSeek-V4.1-Flash | 4.2&nbsp;% | 108.2 |
+| gemini-3.1-flash-lite-preview | 8.2&nbsp;% | 62.6 |
+| GLM-5.3-Flash | 8.5&nbsp;% | 140.6 |
+| claude-haiku-4-5 | 9.8&nbsp;% | 115.1 |
+| claude-opus-5-5 | 9.9&nbsp;% | 192.1 |
 
 These are selected rows. DeepSeek V4.1 Flash is sixth on the full board. Smaller or older models, such as the first three here, lead it.
 
