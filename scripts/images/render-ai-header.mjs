@@ -239,9 +239,22 @@ const HEADERS = {
     pillTextSize: 24,
     diagram: "calendar-lookup",
   },
+  "2026-12-25-what-benchmarks-tell-you-about-a-model-for-your-crm": {
+    chip: "AI · EVALUATION",
+    chipWidth: 250,
+    headline: ["Shortlist, Then", "Test It Yourself"],
+    headlineSize: 57,
+    subline: ["What public benchmarks can tell you", "about a model for your CRM."],
+    sublineSize: 25,
+    pill: "benchmarks ≠ your meetings",
+    pillWidth: 560,
+    pillTextSize: 24,
+    diagram: "benchmark-shortlist",
+  },
 };
 
 const diagrams = {
+  "benchmark-shortlist": benchmarkShortlist,
   "model-families": modelFamilies,
   "local-runtime-layers": localRuntimeLayers,
   "gpu-backend-options": gpuBackendOptions,
@@ -791,6 +804,27 @@ function calendarLookup() {
     <path d="M812 ${arrowY} H${arrowEnd - 14}" fill="none" stroke="${palette.amber500}" stroke-width="8" stroke-linecap="round"/>
     <path d="M${arrowEnd - 24} ${arrowY - 16} L${arrowEnd - 4} ${arrowY} L${arrowEnd - 24} ${arrowY + 16}" fill="none" stroke="${palette.amber500}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
     <circle cx="812" cy="${arrowY}" r="11" fill="${palette.surface}" stroke="${palette.amber500}" stroke-width="6"/>
+  </g>`;
+}
+
+function benchmarkShortlist() {
+  const stages = [
+    { label: "Hundreds of models", width: 720 },
+    { label: "Public benchmarks", width: 570 },
+    { label: "3 or 4 candidates", width: 430 },
+    { label: "Your own test", width: 300, accent: true },
+  ];
+  const centre = 1325;
+
+  return `
+  <g>${stages
+    .map(({ label, width, accent }, index) => {
+      const y = 130 + index * 135;
+      const arrow = index ? diagramLine(centre, y - 40, centre, y - 6) : "";
+
+      return `${arrow}${diagramBox(centre - width / 2, y, width, label, accent)}`;
+    })
+    .join("")}
   </g>`;
 }
 
