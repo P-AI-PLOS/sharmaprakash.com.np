@@ -122,6 +122,42 @@ export const CHARTS = {
       { label: "Nemotron 3.5 Super VL", value: 13, note: "120B" },
     ],
   },
+  "aa-intelligence-index-2026-12-25": {
+    title: "Artificial Analysis Intelligence Index v5.1.1",
+    source: "Source: artificialanalysis.ai, read 25 December 2026. Hosted endpoints, at the reasoning settings shown.",
+    out: "public/images/blog/ai/aa-intelligence-index-2026-12-25.svg",
+    rows: [
+      { label: "Claude Opus 5.6 Max", value: 65 },
+      { label: "Claude Fable 5.2 Max", value: 62 },
+      { label: "GPT-6.3 Astra Max", value: 61 },
+      { label: "Gemini 4 Neon Xhigh", value: 59 },
+      { label: "Claude Sonnet 5.6 Max", value: 59 },
+      { label: "GPT-6.2 Sol Max", value: 54 },
+      { label: "DeepSeek V4.1 Flash 1214 Max", value: 40, note: "open weights" },
+      { label: "Claude Haiku 5.5 Max", value: 34 },
+      { label: "DeepSeek V4.1 Flash 1017 Max", value: 31, note: "open weights" },
+      { label: "GLM-5.3-Flash Max", value: 26, note: "open weights" },
+    ],
+  },
+  "aa-open-weights-index-2026-12-25": {
+    title: "Open-weights models · Intelligence Index v5.1.1",
+    source: "Source: artificialanalysis.ai, read 25 December 2026. Total / active parameters. GLM-5.3-Flash is from its own model page.",
+    out: "public/images/blog/ai/aa-open-weights-index-2026-12-25.svg",
+    rows: [
+      { label: "Kimi K3.1 Pro Max", value: 43, note: "2.8T / 104B" },
+      { label: "DeepSeek V4.1 Flash 1214 Max", value: 40, note: "552B / 16B" },
+      { label: "GLM-5.4 Max", value: 37, note: "754B / 40B" },
+      { label: "Mistral 5 Flash Max", value: 37, note: "422B / 24B" },
+      { label: "Amazon Ergo", value: 35, note: "1.1T / 55B" },
+      { label: "Tencent Hy4", value: 32, note: "774B / 50.2B" },
+      { label: "Muse Glimmer 1.5 Xhigh", value: 31, note: "30B" },
+      { label: "Inkling 2 Small", value: 28, note: "594B / 17B" },
+      { label: "GLM-5.3-Flash Max", value: 26, note: "320B / 18B" },
+      { label: "Qwen4-35B-A3B Xhigh", value: 24, note: "35B / 3B" },
+      { label: "Beam 1.0", value: 15, note: "501B / 23B" },
+      { label: "Nemotron 3.5 Super VL", value: 13, note: "120B / 12B" },
+    ],
+  },
 };
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

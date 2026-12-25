@@ -32,6 +32,12 @@ export interface SeriesFeature {
 }
 
 export const seriesRegistry: Record<string, SeriesMeta> = {
+  "choosing-a-crm-model": {
+    title: "Choosing a Model for a CRM",
+    description:
+      "Two parts on picking an AI model for a CRM: the recent benchmarks worth using for each job, then how we built a small eval of our own and what it gave us.",
+    cover: "/images/blog/ai/small-eval-for-ai-meeting-notes.png",
+  },
   "home-robots": {
     title: "Robots at Home: Open Source, Data and What Comes Next",
     description:

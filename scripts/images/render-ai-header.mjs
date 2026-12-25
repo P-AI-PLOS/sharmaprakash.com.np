@@ -239,9 +239,35 @@ const HEADERS = {
     pillTextSize: 24,
     diagram: "calendar-lookup",
   },
+  "2026-12-25-ai-benchmarks-for-choosing-a-crm-model": {
+    chip: "AI · EVALUATION",
+    chipWidth: 250,
+    headline: ["Pick the Job,", "Then the Model"],
+    headlineSize: 57,
+    subline: ["The AI benchmarks worth using", "when you choose for a CRM."],
+    sublineSize: 25,
+    pill: "quality ÷ cost per task",
+    pillWidth: 560,
+    pillTextSize: 24,
+    diagram: "benchmark-shortlist",
+  },
+  "2026-12-25-small-eval-for-ai-meeting-notes": {
+    chip: "AI · EVALUATION",
+    chipWidth: 250,
+    headline: ["18 Meetings,", "43 Known Answers"],
+    headlineSize: 55,
+    subline: ["A small eval for AI meeting", "notes, and what it gave us."],
+    sublineSize: 25,
+    pill: "write, run, compare",
+    pillWidth: 420,
+    pillTextSize: 24,
+    diagram: "eval-steps",
+  },
 };
 
 const diagrams = {
+  "eval-steps": evalSteps,
+  "benchmark-shortlist": benchmarkShortlist,
   "model-families": modelFamilies,
   "local-runtime-layers": localRuntimeLayers,
   "gpu-backend-options": gpuBackendOptions,
@@ -791,6 +817,47 @@ function calendarLookup() {
     <path d="M812 ${arrowY} H${arrowEnd - 14}" fill="none" stroke="${palette.amber500}" stroke-width="8" stroke-linecap="round"/>
     <path d="M${arrowEnd - 24} ${arrowY - 16} L${arrowEnd - 4} ${arrowY} L${arrowEnd - 24} ${arrowY + 16}" fill="none" stroke="${palette.amber500}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
     <circle cx="812" cy="${arrowY}" r="11" fill="${palette.surface}" stroke="${palette.amber500}" stroke-width="6"/>
+  </g>`;
+}
+
+function evalSteps() {
+  const centre = 1325;
+  const steps = [
+    { label: "Write a meeting", width: 640 },
+    { label: "Write the answers first", width: 640 },
+    { label: "Let code compare", width: 640, accent: true },
+  ];
+
+  return `
+  <g>${steps
+    .map(({ label, width, accent }, index) => {
+      const y = 170 + index * 155;
+      const arrow = index ? diagramLine(centre, y - 60, centre, y - 6) : "";
+
+      return `${arrow}${diagramBox(centre - width / 2, y, width, label, accent)}`;
+    })
+    .join("")}
+  </g>`;
+}
+
+function benchmarkShortlist() {
+  const stages = [
+    { label: "One CRM job", width: 720 },
+    { label: "Its benchmark", width: 570 },
+    { label: "Two or three models", width: 480 },
+    { label: "Your meetings", width: 380, accent: true },
+  ];
+  const centre = 1325;
+
+  return `
+  <g>${stages
+    .map(({ label, width, accent }, index) => {
+      const y = 130 + index * 135;
+      const arrow = index ? diagramLine(centre, y - 40, centre, y - 6) : "";
+
+      return `${arrow}${diagramBox(centre - width / 2, y, width, label, accent)}`;
+    })
+    .join("")}
   </g>`;
 }
 

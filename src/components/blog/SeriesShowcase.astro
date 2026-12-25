@@ -18,8 +18,6 @@ interface TrackEntry {
 }
 
 const allSlugs = Object.keys(seriesRegistry);
-const totalCount = allSlugs.length;
-
 const entriesAll: TrackEntry[] = (
   await Promise.all(
     allSlugs.map(async (slug) => {
@@ -38,6 +36,8 @@ const entriesAll: TrackEntry[] = (
     }),
   )
 ).filter((e): e is TrackEntry => e !== null);
+
+const totalCount = entriesAll.length;
 
 const tracks = entriesAll
   .sort((a, b) => b.newest - a.newest)

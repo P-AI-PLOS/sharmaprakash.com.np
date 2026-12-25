@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 790" width="1200" height="790" font-family="Inter, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Open-weights models · Intelligence Index v5.1.1: Kimi K3.1 Pro Max 43, DeepSeek V4.1 Flash 1214 Max 40, GLM-5.4 Max 37, Mistral 5 Flash Max 37, Amazon Ergo 35, Tencent Hy4 32, Muse Glimmer 1.5 Xhigh 31, Inkling 2 Small 28, GLM-5.3-Flash Max 26, Qwen4-35B-A3B Xhigh 24, Beam 1.0 15, Nemotron 3.5 Super VL 13</title>
+  <rect width="1200" height="790" rx="24" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="40" y="56" font-size="28" font-weight="700" fill="#1E293B">Open-weights models · Intelligence Index v5.1.1</text>
+  <text x="330" y="123" text-anchor="end" font-size="21" fill="#1E293B">Kimi K3.1 Pro Max</text>
+  <rect x="354" y="104" width="636" height="26" rx="13" fill="#E2E8F0"/>
+  <rect x="354" y="104" width="390.7" height="26" rx="13" fill="#64748B"/>
+  <text x="756.6857142857143" y="124" font-size="21" font-weight="700" fill="#1E293B">43</text>
+  <text x="800.6857142857143" y="123" font-size="18" fill="#475569">2.8T / 104B</text>
+  <text x="330" y="175" text-anchor="end" font-size="21" fill="#1E293B">DeepSeek V4.1 Flash 1214 Max</text>
+  <rect x="354" y="156" width="636" height="26" rx="13" fill="#E2E8F0"/>
+  <rect x="354" y="156" width="363.4" height="26" rx="13" fill="#64748B"/>
+  <text x="729.4285714285713" y="176" font-size="21" font-weight="700" fill="#1E293B">40</text>
+  <text x="773.4285714285713" y="175" font-size="18" fill="#475569">552B / 16B</text>
+  <text x="330" y="227" text-anchor="end" font-size="21" fill="#1E293B">GLM-5.4 Max</text>
+  <rect x="354" y="208" width="636" height="26" rx="13" fill="#E2E8F0"/>
+  <rect x="354" y="208" width="336.2" height="26" rx="13" fill="#64748B"/>
+  <text x="702.1714285714286" y="228" font-size="21" font-weight="700" fill="#1E293B">37</text>
+  <text x="746.1714285714286" y="227" font-size="18" fill="#475569">754B / 40B</text>
+  <text x="330" y="279" text-anchor="end" font-size="21" fill="#1E293B">Mistral 5 Flash Max</text>
+  <rect x="354" y="260" width="636" height="26" rx="13" fill="#E2E8F0"/>
+  <rect x="354" y="260" width="336.2" height="26" rx="13" fill="#64748B"/>
+  <text x="702.1714285714286" y="280" font-size="21" font-weight="700" fill="#1E293B">37</text>
+  <text x="746.1714285714286" y="279" font-size="18" fill="#475569">422B / 24B</text>
+  <text x="330" y="331" text-anchor="end" font-size="21" fill="#1E293B">Amazon Ergo</text>
+  <rect x="354" y="312" width="636" height="26" rx="13" fill="#E2E8F0"/>
+  <rect x="354" y="312" width="318.0" height="26" rx="13" fill="#64748B"/>
+  <text x="684" y="332" font-size="21" font-weight="700" fill="#1E293B">35</text>
+  <text x="728" y="331" font-size="18" fill="#475569">1.1T / 55B</text>
+  <text x="330" y="383" text-anchor="end" font-size="21" fill="#1E293B">Tencent Hy4</text>
+  <rect x="354" y="364" width="636" height="26" rx="13" fill="#E2E8F0"/>
+  <rect x="354" y="364" width="290.7" height="26" rx="13" fill="#64748B"/>
+  <text x="656.7428571428571" y="384" font-size="21" font-weight="700" fill="#1E293B">32</text>
+  <text x="700.7428571428571" y="383" font-size="18" fill="#475569">774B / 50.2B</text>
+  <text x="330" y="435" text-anchor="end" font-size="21" fill="#1E293B">Muse Glimmer 1.5 Xhigh</text>
+  <rect x="354" y="416" width="636" height="26" rx="13" fill="#E2E8F0"/>
+  <rect x="354" y="416" width="281.7" height="26" rx="13" fill="#64748B"/>
+  <text x="647.6571428571428" y="436" font-size="21" font-weight="700" fill="#1E293B">31</text>
+  <text x="691.6571428571428" y="435" font-size="18" fill="#475569">30B</text>
+  <text x="330" y="487" text-anchor="end" font-size="21" fill="#1E293B">Inkling 2 Small</text>
+  <rect x="354" y="468" width="636" height="26" rx="13" fill="#E2E8F0"/>
+  <rect x="354" y="468" width="254.4" height="26" rx="13" fill="#64748B"/>
+  <text x="620.4" y="488" font-size="21" font-weight="700" fill="#1E293B">28</text>
+  <text x="664.4" y="487" font-size="18" fill="#475569">594B / 17B</text>
+  <text x="330" y="539" text-anchor="end" font-size="21" fill="#1E293B">GLM-5.3-Flash Max</text>
+  <rect x="354" y="520" width="636" height="26" rx="13" fill="#E2E8F0"/>
+  <rect x="354" y="520" width="236.2" height="26" rx="13" fill="#64748B"/>
+  <text x="602.2285714285714" y="540" font-size="21" font-weight="700" fill="#1E293B">26</text>
+  <text x="646.2285714285714" y="539" font-size="18" fill="#475569">320B / 18B</text>
+  <text x="330" y="591" text-anchor="end" font-size="21" fill="#1E293B">Qwen4-35B-A3B Xhigh</text>
+  <rect x="354" y="572" width="636" height="26" rx="13" fill="#E2E8F0"/>
+  <rect x="354" y="572" width="218.1" height="26" rx="13" fill="#64748B"/>
+  <text x="584.0571428571428" y="592" font-size="21" font-weight="700" fill="#1E293B">24</text>
+  <text x="628.0571428571428" y="591" font-size="18" fill="#475569">35B / 3B</text>
+  <text x="330" y="643" text-anchor="end" font-size="21" fill="#1E293B">Beam 1.0</text>
+  <rect x="354" y="624" width="636" height="26" rx="13" fill="#E2E8F0"/>
+  <rect x="354" y="624" width="136.3" height="26" rx="13" fill="#64748B"/>
+  <text x="502.2857142857143" y="644" font-size="21" font-weight="700" fill="#1E293B">15</text>
+  <text x="546.2857142857142" y="643" font-size="18" fill="#475569">501B / 23B</text>
+  <text x="330" y="695" text-anchor="end" font-size="21" fill="#1E293B">Nemotron 3.5 Super VL</text>
+  <rect x="354" y="676" width="636" height="26" rx="13" fill="#E2E8F0"/>
+  <rect x="354" y="676" width="118.1" height="26" rx="13" fill="#64748B"/>
+  <text x="484.1142857142857" y="696" font-size="21" font-weight="700" fill="#1E293B">13</text>
+  <text x="528.1142857142856" y="695" font-size="18" fill="#475569">120B / 12B</text>
+  <text x="40" y="762" font-size="17" fill="#475569">Source: artificialanalysis.ai, read 25 December 2026. Total / active parameters. GLM-5.3-Flash is from its own model page.</text>
+</svg>
