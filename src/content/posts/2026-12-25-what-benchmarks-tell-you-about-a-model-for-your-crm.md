@@ -10,6 +10,8 @@ tags: ["LLM evaluation", "benchmarks", "CRM", "summarization", "hallucination"]
 cover: "/images/blog/ai/what-benchmarks-tell-you-about-a-model-for-your-crm.png"
 thumb: "/images/blog/ai/what-benchmarks-tell-you-about-a-model-for-your-crm.png"
 use_featured_image: true
+series: choosing-a-crm-model
+seriesOrder: 1
 draft: true
 ---
 

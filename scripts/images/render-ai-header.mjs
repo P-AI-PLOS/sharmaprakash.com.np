@@ -251,9 +251,22 @@ const HEADERS = {
     pillTextSize: 24,
     diagram: "benchmark-shortlist",
   },
+  "2026-12-25-four-models-18-invented-meetings": {
+    chip: "AI · EVALUATION",
+    chipWidth: 250,
+    headline: ["The Wrong Name,", "the Wrong Owner"],
+    headlineSize: 55,
+    subline: ["Four models on 18 invented", "meetings with action items."],
+    sublineSize: 25,
+    pill: "label → owner",
+    pillWidth: 420,
+    pillTextSize: 24,
+    diagram: "speaker-label",
+  },
 };
 
 const diagrams = {
+  "speaker-label": speakerLabel,
   "benchmark-shortlist": benchmarkShortlist,
   "model-families": modelFamilies,
   "local-runtime-layers": localRuntimeLayers,
@@ -804,6 +817,26 @@ function calendarLookup() {
     <path d="M812 ${arrowY} H${arrowEnd - 14}" fill="none" stroke="${palette.amber500}" stroke-width="8" stroke-linecap="round"/>
     <path d="M${arrowEnd - 24} ${arrowY - 16} L${arrowEnd - 4} ${arrowY} L${arrowEnd - 24} ${arrowY + 16}" fill="none" stroke="${palette.amber500}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
     <circle cx="812" cy="${arrowY}" r="11" fill="${palette.surface}" stroke="${palette.amber500}" stroke-width="6"/>
+  </g>`;
+}
+
+function speakerLabel() {
+  const centre = 1325;
+  const steps = [
+    { label: "Arlo says: I will send the list", width: 640 },
+    { label: "Transcript says: Rosalind", width: 640 },
+    { label: "Task owner: Rosalind", width: 640, accent: true },
+  ];
+
+  return `
+  <g>${steps
+    .map(({ label, width, accent }, index) => {
+      const y = 170 + index * 155;
+      const arrow = index ? diagramLine(centre, y - 60, centre, y - 6) : "";
+
+      return `${arrow}${diagramBox(centre - width / 2, y, width, label, accent)}`;
+    })
+    .join("")}
   </g>`;
 }
 
