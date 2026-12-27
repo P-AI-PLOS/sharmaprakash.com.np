@@ -319,6 +319,16 @@ function getDirectoryLabel(data) {
 }
 
 function getVisualLines(slug) {
+  if (slug.includes("product-hunt-launch-checklist")) {
+    return [
+      { text: "write the first comment", color: "#f8fafc" },
+      { text: "let a stranger try it", color: "#38bdf8" },
+      { text: "check every claim", color: "#fbbf24" },
+      { text: "then book the day", color: "#86efac" },
+      { text: "answer people yourself", color: "#f97316" },
+    ];
+  }
+
   if (slug.includes("rails-6-precompile-error-yarn")) {
     return [
       { text: "bundle exec rake assets:precompile", color: "#f8fafc" },
