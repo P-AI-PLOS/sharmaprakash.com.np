@@ -105,7 +105,7 @@ mise settings add idiomatic_version_file_enable_tools node
 mise use -g npm:typescript
 ```
 
-I ran these steps in an empty home folder on a Mac on 30 December 2026, with a small package in place of TypeScript. Node went from 24.24.0 to 26.15.1, the project folder kept 24, and the package survived.
+In an empty home folder on a Mac on 30 December 2026, with a small package in place of TypeScript, Node went from 24.24.0 to 26.15.1, the project folder kept 24, and the package survived.
 
 ## Upgrade with nvm (macOS and Linux)
 
@@ -125,7 +125,7 @@ nvm alias default 'lts/*'
 node -v
 ```
 
-I ran these on a Mac on 30 December 2026, going from 24.24.0 to 26.15.1. The global package I had installed on 24 was there on 26.
+On a Mac on 30 December 2026 this went from 24.24.0 to 26.15.1, and a global package installed on 24 was there on 26.
 
 In each project, write down the version it needs. `nvm use` reads the file:
 

@@ -2,108 +2,67 @@
 title: Installing Nokogiri Gem Less Painfully
 categories:
 directory:
-excerpt: Installing Nokogiri gem less painfully
+excerpt: "Nokogiri now installs precompiled on most systems. What to do when it still compiles"
 tags:
   - ruby
 comments: true
 share: true
 date: "2015-12-06T22:24:07+05:45"
+last_modified_at: "2026-12-30T10:00:00+05:45"
 category: ['code-quality']
 cover: "/images/blog/generated/covers/2015-12-06-installing-nokogiri-less-painfully.png"
 thumb: "/images/blog/generated/thumbs/2015-12-06-installing-nokogiri-less-painfully.png"
 use_featured_image: true
 ---
 
-<BlogDetailsNoticeWrapper class="notice block">
-If you don't care about my story and just want that damn easy solutions you should skip to TLDR; section at the end of this post. Leave a comment if that doesn't work for you.
-<BlogDetailsNoticeWrapper>
+> **Rewritten on 30 December 2026.** Nokogiri now ships precompiled for common systems, so most of the 2015 pain is gone.
 
-## Story-telling
-
-I think I have already faced this pain of installing nokogiri multiple times in my journey as rails developer. This time let me document whatever I do for successful installation so that my future self will have a good place of reference.
-
-<BlogDetailsNoticeWrapper class="notice block">
-While writing this post, latest nokogiri version is 1.6.7
-<BlogDetailsNoticeWrapper>
-
-## Let's install nokogiri together
-
-So here I begin with installing nokogiri skipping documentations.
+Run `bundle add nokogiri`, or `gem install nokogiri`. On a supported system you get a ready-built gem, and you need no compiler and no `libxml2` packages.
 
 ```bash
-gem install nokogiri -q --no-rdoc --no-ri
+gem install nokogiri
 ```
 
-Yeeaaah! got the error!
+On an Apple Silicon Mac on 30 December 2026, with Ruby 4.1.0, this ended with `Successfully installed nokogiri-1.20.0-arm64-darwin`. The [installation page](https://nokogiri.org/tutorials/installing_nokogiri.html) lists the supported systems: Linux (glibc and musl), macOS, Windows and JRuby.
+
+## If it still compiles
+
+- **You develop on a Mac and deploy to Linux.** Tell Bundler about the server's platform, then commit `Gemfile.lock`:
+
+  ```bash
+  bundle lock --add-platform x86_64-linux
+  ```
+
+- **Your platform has no precompiled gem.** Install the compiler tools. On Ubuntu or Debian the page also asks for these:
+
+  ```bash
+  sudo apt-get install zlib1g-dev liblzma-dev patch
+  gem install nokogiri --platform=ruby
+  ```
+
+- **`invalid option: --no-rdoc`.** The old flags are gone. Use `--no-document`.
+
+## Let your coding agent do it
+
+```text
+Nokogiri will not install here. Fix it.
+
+First, change nothing. Show me the full error and the mkmf.log it points to, ruby -v, bundle -v, the output of ruby -e 'puts Gem::Platform.local', and the PLATFORMS section of Gemfile.lock.
+
+Read https://nokogiri.org/tutorials/installing_nokogiri.html. Do not rely on memory.
+
+Tell me why a precompiled gem was not used, show me the plan and wait for my yes. Prefer the precompiled gem over compiling. Ask before any system package install. Do not use sudo gem, do not delete Gemfile.lock, and do not upgrade other gems.
+
+After my yes, show me bundle exec ruby -e 'require "nokogiri"; puts Nokogiri::VERSION'.
+```
+
+## What this post said in 2015
+
+Nokogiri 1.6.7 failed with `You have to install development tools first`, and after some story-telling the answer was:
 
 ```bash
-Building native extensions.  This could take a while...
-ERROR:  Error installing nokogiri:
-	ERROR: Failed to build gem native extension.
-
-    /home/prakash/.rvm/rubies/ruby-2.2.3/bin/ruby -r ./siteconf20151206-24990-5h73vv.rb extconf.rb
-checking if the C compiler accepts ... *** extconf.rb failed ***
-Could not create Makefile due to some reason, probably lack of necessary
-libraries and/or headers.  Check the mkmf.log file for more details.  You may
-need configuration options.
-
-Provided configuration options:
-	--with-opt-dir
-	--without-opt-dir
-	--with-opt-include
-	--without-opt-include=${opt-dir}/include
-	--with-opt-lib
-	--without-opt-lib=${opt-dir}/lib
-	--with-make-prog
-	--without-make-prog
-	--srcdir=.
-	--curdir
-	--ruby=/home/prakash/.rvm/rubies/ruby-2.2.3/bin/$(RUBY_BASE_NAME)
-	--help
-	--clean
-/home/prakash/.rvm/rubies/ruby-2.2.3/lib/ruby/2.2.0/mkmf.rb:456:in `try_do': The compiler failed to generate an executable file. (RuntimeError)
-You have to install development tools first.
-	from /home/prakash/.rvm/rubies/ruby-2.2.3/lib/ruby/2.2.0/mkmf.rb:571:in `block in try_compile'
-	from /home/prakash/.rvm/rubies/ruby-2.2.3/lib/ruby/2.2.0/mkmf.rb:522:in `with_werror'
-	from /home/prakash/.rvm/rubies/ruby-2.2.3/lib/ruby/2.2.0/mkmf.rb:571:in `try_compile'
-	from extconf.rb:80:in `nokogiri_try_compile'
-	from extconf.rb:87:in `block in add_cflags'
-	from /home/prakash/.rvm/rubies/ruby-2.2.3/lib/ruby/2.2.0/mkmf.rb:619:in `with_cflags'
-	from extconf.rb:86:in `add_cflags'
-	from extconf.rb:336:in `<main>'
-
-extconf failed, exit code 1
-
-Gem files will remain installed in /home/prakash/.rvm/gems/ruby-2.2.3/gems/nokogiri-1.6.7 for inspection.
-Results logged to /home/prakash/.rvm/gems/ruby-2.2.3/extensions/x86_64-linux/2.2.0/nokogiri-1.6.7/gem_make.out
-```
-
-I don't actually care about that really long error! I have figured out, it's about missing dependency. So here I try something from suggestions @ stack overflow.
-
-```bash
-sudo apt-get install libxslt-dev libxml2-dev
-```
-
-But some errors persist. So now I follow [nokogiri instructions for ubuntu](http://www.nokogiri.org/tutorials/installing_nokogiri.html#ubuntu___debian)
-
-```ruby
-# make sure you have all the tooling necessary to compile C extensions
-sudo apt-get install build-essential patch
-
-# this is final try to fix dependencies
-sudo apt-get install ruby-dev zlib1g-dev
-```
-
-After that I again tried installing nokogiri:
-`gem install nokogiri -q --no-rdoc --no-ri`
-And this time it installs without any problem.
-
-## TLDR;
-
-```bash
-# install all dependencies
 sudo apt-get install libxslt-dev libxml2-dev ruby-dev zlib1g-dev
-
-# install the nokogiri
 gem install nokogiri -q --no-rdoc --no-ri
 ```
+
+I wrote it down so that "my future self will have a good place of reference". Future self: you no longer need it.

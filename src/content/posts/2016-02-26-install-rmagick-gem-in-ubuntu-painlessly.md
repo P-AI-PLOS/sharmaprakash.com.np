@@ -5,12 +5,13 @@ categories:
   - technical
 minute: 6
 directory: linux
-excerpt: Install Rmagick gem in Ubuntu Painlessly
+excerpt: "Install the RMagick gem on Ubuntu or Debian with one system package"
 tags:
   - rmagick
 comments: true
 share: true
 date: "2016-02-26T13:13:23+05:45"
+last_modified_at: "2026-12-30T10:00:00+05:45"
 toc: true
 category: ['code-quality', 'technical']
 cover: "/images/blog/generated/covers/2016-02-26-install-rmagick-gem-in-ubuntu-painlessly.png"
@@ -18,129 +19,35 @@ thumb: "/images/blog/generated/thumbs/2016-02-26-install-rmagick-gem-in-ubuntu-p
 use_featured_image: true
 ---
 
-## tl;dr for busy ones
+> **Rewritten on 30 December 2026.** One package is enough now. The first line of the old list did nothing useful.
+
+On Ubuntu or Debian, install the ImageMagick headers and a compiler, then the gem:
 
 ```bash
-sudo apt-get install graphicsmagick-libmagick-dev-compat
-sudo apt-get install imagemagick
-sudo apt-get install libmagickcore-dev
-sudo apt-get install libmagickwand-dev
-gem install rmagick
+sudo apt install build-essential libmagickwand-dev
+gem install rmagick      # or: bundle add rmagick
 ```
 
-## Let me guess why you are here!
+The package comes from the [RMagick README](https://github.com/rmagick/rmagick). RMagick 7 needs Ruby 3.2 or newer. For an older Ruby, use `rmagick ~> 6.0`.
 
-You are about to install `imagemagick` gem in freshly setup laptop, and you try simple `gem install imagemagick` and currently your screen looks like this:
+On macOS the README says `brew install imagemagick`. On a Mac that already had it, `gem install rmagick` worked on 30 December 2026 (RMagick 7.4.0, ImageMagick 7.1.2, Ruby 4.1.0).
 
-~~~ bash
-$ gem install imagemagick
-Building native extensions. This could take a while...
-ERROR: Error installing rmagick:
-ERROR: Failed to build gem native extension.
+If you update ImageMagick later, install the gem again.
 
-/home/untoldstory/.rvm/rubies/ruby-2.1.1/bin/ruby -r ./siteconf20160226-5081-j6qfa7.rb extconf.rb
-checking for gcc... yes
-checking for Magick-config... no
-checking for pkg-config... yes
-Package MagickCore was not found in the pkg-config search path.
-Perhaps you should add the directory containing `MagickCore.pc'
-to the PKG_CONFIG_PATH environment variable
-No package 'MagickCore' found
-checking for outdated ImageMagick version (<= 6.4.9)... *** extconf.rb failed ***
-Could not create Makefile due to some reason, probably lack of necessary
-libraries
-and/or headers.  Check the mkmf.log file for more details.  You may
-need configuration options.
+## Let your coding agent do it
 
-Provided configuration options:
-	--with-opt-dir
-	--without-opt-dir
-	--with-opt-include
-	--without-opt-include=${opt-dir}/include
-	--with-opt-lib
-	--without-opt-lib=${opt-dir}/lib
-	--with-make-prog
-	--without-make-prog
-	--srcdir=.
-	--curdir
-	--ruby=/home/untoldstory/.rvm/rubies/ruby-2.1.1/bin/ruby
+```text
+Get the rmagick gem installed on this machine.
 
-extconf failed, exit code 1
+First, change nothing. Show me the OS and version, ruby -v and its manager, whether ImageMagick or GraphicsMagick is installed and which dev packages, and the full error with mkmf.log if it failed already.
 
-Gem files will remain installed in /home/untoldstory/.rvm/gems/ruby-2.1.1/gems/rmagick-2.15.4 for inspection.
-Results logged to /home/untoldstory/.rvm/gems/ruby-2.1.1/extensions/x86_64-linux/2.1.0/rmagick-2.15.4/gem_make.out
-~~~
+Read the Prerequisites section of https://github.com/rmagick/rmagick. Do not rely on memory.
 
-## what is the solution?
+Show me the plan and wait for my yes. List every system package you would add or remove. Do not remove ImageMagick or GraphicsMagick without asking, do not use sudo for gem, and do not add a second Ruby.
 
-You need to install some dependencies before you can proceed with installation of this gem.
+After my yes, show me ruby -e 'require "rmagick"; puts Magick::Magick_version'.
+```
 
-### Install imagemagick library
-~~~ bash
-sudo apt-get install graphicsmagick-libmagick-dev-compat
-sudo apt-get install imagemagick
-~~~
+## What this post said in 2016
 
-### Install some more dependencies
-
-After installing imagemagick if you try installing imagemagick gem you will see error, that looks like this:
-
-~~~bash
-$ gem install rmagick
-Building native extensions.  This could take a while...
-ERROR:  Error installing rmagick:
-	ERROR: Failed to build gem native extension.
-
-    /home/untoldstory/.rvm/rubies/ruby-2.1.1/bin/ruby -r ./siteconf20160226-22127-tgz3iy.rb extconf.rb
-checking for gcc... yes
-checking for Magick-config... yes
-checking for outdated ImageMagick version (<= 6.4.9)... no
-checking for Ruby version >= 1.8.5... yes
-checking for stdint.h... yes
-checking for sys/types.h... yes
-checking for wand/MagickWand.h... no
-
-Can't install RMagick 2.15.4. Can't find MagickWand.h.
-*** extconf.rb failed ***
-Could not create Makefile due to some reason, probably lack of necessary
-libraries and/or headers.  Check the mkmf.log file for more de
-tails.  You may
-need configuration options.
-
-Provided configuration options:
-	--with-opt-dir
-	--without-opt-dir
-	--with-opt-include
-	--without-opt-include=${opt-dir}/include
-	--with-opt-lib
-	--without-opt-lib=${opt-dir}/lib
-	--with-make-prog
-	--without-make-prog
-	--srcdir=.
-	--curdir
-	--ruby=/home/untoldstory/.rvm/rubies/ruby-2.1.1/bin/ruby
-
-extconf failed, exit code 1
-
-Gem files will remain installed in /home/untoldstory/.rvm/gems/ruby-2.1.1/gems/rmagick-2.15.4 for inspection.
-Results logged to /home/untoldstory/.rvm/gems/ruby-2.1.1/extensions/x86_64-linux/2.1.0/rmagick-2.15.4/gem_make.out
-~~~
-
-To solve this, you will need to install some more libraries.
-
-~~~bash
-sudo apt-get install libmagickcore-dev
-sudo apt-get install libmagickwand-dev
-~~~
-
-### Install rmagick gem
-
-Finally you can try to install rmagick gem and you will be successful!
-
-~~~bash
-gem install rmagick
-~~~
-
-Did this help? please feel free to comment.
-
-Happy learning!
+You typed `gem install imagemagick` (the gem is called `rmagick`), got `No package 'MagickCore' found`, then `Can't find MagickWand.h`, and installed four packages one after another. The first was `graphicsmagick-libmagick-dev-compat`. That package conflicts with `libmagickcore-dev`, which the list installed two lines later.

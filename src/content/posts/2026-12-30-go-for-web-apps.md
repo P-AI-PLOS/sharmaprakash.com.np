@@ -80,7 +80,7 @@ func main() {
 }
 ```
 
-I built it with Go 1.27.5 and copied only the program to an empty folder. It served the page. A name with HTML in it came out escaped, and a `POST` got a 405, without a line of code for either.
+Built with Go 1.27.5 and copied alone to an empty folder, the program serves the page. A name with HTML in it comes out escaped, and a `POST` gets a 405, without a line of code for either.
 
 ## Set it up with mise
 

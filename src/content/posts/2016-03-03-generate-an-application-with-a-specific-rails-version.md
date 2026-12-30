@@ -2,7 +2,7 @@
 title: Generate an application with a specific Rails version
 categories: rails
 directory: rails
-excerpt: Generate an application with a specific Rails version
+excerpt: "Create a new Rails app on a chosen Rails version"
 tags:
   - rbenv
 comments: true
@@ -10,106 +10,57 @@ classes: wide
 share: true
 toc: true
 date: "2016-03-03T22:13:42+05:45"
-last_modified_at: "2020-04-25"
+last_modified_at: "2026-12-30T10:00:00+05:45"
 category: ['code-quality']
 cover: "/images/blog/generated/covers/2016-03-03-generate-an-application-with-a-specific-rails-version.png"
 thumb: "/images/blog/generated/thumbs/2016-03-03-generate-an-application-with-a-specific-rails-version.png"
 use_featured_image: true
 ---
 
-There are few ways we can create an application with specific rails version.
+> **Rewritten on 30 December 2026.** Both methods still work. The versions are new: Rails 6.0 is long out of support.
 
-In this article, we will create a new rails app of version `6.0.1` while our system may have multiple rails versions installed in our system.
+To create an app with a Rails version you choose, install that version and name it between underscores:
 
-Here is the list of rails versions that were already installed in my system while writing this article.
-
-~~~ruby
-rails (6.0.2.2, 6.0.2.1, 6.0.1)
-~~~
-
-## Method 1: Common method
-
-Let's start with most common and widely documented method:
-
-```sh
- rails version new app_name
+```bash
+gem install rails -v 8.0.5.2
+rails _8.0.5.2_ new my_app
 ```
 
-**Code example:**
-Let's create an app named `my_app` with rails version `6.0.1`.
+Check the [maintenance policy](https://rubyonrails.org/maintenance) before you pick. On 30 December 2026, Rails 8.1 gets security fixes until 10 October 2027, and 8.0 until 31 January 2027. Start a new app on 8.1 unless something forces 8.0.
 
-```sh
-gem install rails -v 6.0.1 #only when the gem has not been installed in the desired ruby version you are using
-rails _6.0.1_ new my_app
-```
+The `_8.0.5.2_` form is a RubyGems feature. It works only if that version is installed for the Ruby you are using now. Thank you [Shiva Bhusal for pointing this out in the comments](http://disq.us/p/1lmdt8x).
 
-> The `_6.0.1_` feature is provided by `RubyGems`. It checks if the first argument(`ARGV` Array) is a version. It then modifies the $LOAD_PATH accordingly. Ruby seeks help from `RubyGems` because it knows where the gems are stored.
+## Let Bundler hold the version
 
-<BlogDetailsNoticeWrapper class="notice--danger block">
-Hence this code will fail if you are currently using a different version of Ruby and in that particular version of Ruby that particular version of the gem might has not been installed. Thank you <a hef=http://disq.us/p/1lmdt8x>Shiva Bhusal for pointing out the problem and solution in the comments</a>.
-</BlogDetailsNoticeWrapper>
+This keeps the version in a `Gemfile` from the start:
 
-## Method 2: Let bundler handle the rails version
-
-In this method we will let `bundler` handle rails version.
-
-Our workflow if we wanted to setup new project with rails version `6.0.1` would be:
-
-### 2.1: Make new folder and initialize bundler
-
-~~~bash
-# make directory for new rails app
+```bash
 mkdir my_app
 cd my_app
+bundle init
+echo 'gem "rails", "~> 8.0.0"' >> Gemfile
+bundle install
+bundle exec rails new . --force    # --force overwrites the Gemfile
+bundle install
+bin/rails --version
+```
 
-# specify ruby version we want to use
-echo 2.4.1 > .ruby-version
+Both were run on 30 December 2026 with Ruby 4.1.0, with Rails 8.1.4.1 installed as well. Both gave an app on 8.0.5.2.
 
-# initialise bundler (creates Gemfile)
-bundler init
-~~~
+## Let your coding agent do it
 
-### 2.2: Specify rails version
+```text
+Create a new Rails app on a Rails version I will name.
 
-At this stage, our `Gemfile` probably looks like this:
+First, change nothing. Show me ruby -v and its manager, gem list -e rails, and whether the target folder exists.
 
-~~~ruby
-# A sample Gemfile
-source "https://rubygems.org"
+Read https://rubyonrails.org/maintenance and tell me if that version is still supported. Check on rubygems.org for its newest patch release. Do not rely on memory.
 
-# gem "rails"
-~~~
+Show me the plan and the exact commands, then wait for my yes. Do not uninstall other Rails versions, do not use sudo gem, and use --force only inside a new, empty folder.
 
-We have to uncomment rails gem and specify version so that our `Gemfile` looks like this:
+After my yes, show me bin/rails --version inside the app.
+```
 
-~~~ruby
-# A sample Gemfile
-source "https://rubygems.org"
+## What this post said in 2016
 
-gem "rails", '6.0.1'
-~~~
-
-Now we need to run `bundle install`. (This would install `rails 6.0.1` if it had not been installed yet).
-
-### 2.3: Initialise new rails app with specified rails version
-
-At this point we already have minimal project with rails version `6.0.1`.
-
-Now, we can use the rails command line tool with bundle exec to force the version:
-
-~~~bash
-bundle exec rails new . --force # --force to overrite curent Gemfile
-~~~
-
-If you were unaware about rails runtime option `force`, it is used to overwrite files that already exist. Just type `rails` in your commandline and you will see explanation about this command.
-
-Now, we have new rails project with our desired rails version(`6.0.1`).
-
-What do you think about this flow of setting up version specific new rails project? Feel free to comment.
-
-Happy learning!
-
-References:
-
-1. <https://relativkreativ.at/articles/managing-multiple-rails-versions>
-2. <https://coderwall.com/p/wrukbg/generate-an-application-with-a-specific-rails-version>
+The same two methods, with Rails 6.0.1 and a `.ruby-version` of 2.4.1. References: [managing multiple Rails versions](https://relativkreativ.at/articles/how-to-manage-multiple-rails-versions) and [a coderwall tip](https://coderwall.com/p/wrukbg/generate-an-application-with-a-specific-rails-version).

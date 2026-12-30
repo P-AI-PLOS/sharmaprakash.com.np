@@ -2,118 +2,76 @@
 title: Best way to share your code locally to non-core member
 categories:
 directory:
-excerpt: Best way to share your code locally with non-core member using git, ruby/node/python.
+excerpt: "Share a git repository with a colleague using a bundle file or a temporary local server"
 tags:
 comments: true
 share: true
 toc: true
 date: "2017-05-05T23:24:12+05:45"
-last_modified_at: "2017-05-25T23:24:12+05:45"
+last_modified_at: "2026-12-30T10:00:00+05:45"
 category: ['code-quality']
 cover: "/images/blog/generated/covers/2017-05-05-best-way-to-share-project-locally-using-ruby.png"
 thumb: "/images/blog/generated/thumbs/2017-05-05-best-way-to-share-project-locally-using-ruby.png"
 use_featured_image: true
 ---
 
-<BlogDetailsNoticeWrapper class="notice--info block">
-This blog post assumes that you are using git as your version control tool.
-</BlogDetailsNoticeWrapper>
+> **Rewritten on 30 December 2026.** Two commands in the old post no longer work as written: Ruby 3.0 and later do not include the web server it used, and `SimpleHTTPServer` belongs to Python 2.
 
-**TOO BUSY JUST SHOW ME THE CODE**
+This assumes you use git. To share a project with someone once, send a bundle: one file that holds the whole history, without `node_modules`.
 
-For Sharer
-```
-cd your-awesome-project #move to the project you want to share
-ruby -run -e httpd .git -p 8080 # serve you projects git folder over http on port 8080
-git update-server-info
-```
-For Receiver
-```
-git clone http://<local-ip>:<port> ./<project-name(can be anything)>
+```bash
+# you
+git bundle create ../project.bundle --all
+
+# them
+git clone project.bundle my-project
 ```
 
-**This looks interesting, tell me more**
+No server, and nothing left open on your network. See [git bundle](https://git-scm.com/docs/git-bundle).
 
-If you have been working at service company, then you probably have faced this problem on; **how to effectively share code with non-core/short-term team members?**
+## If they should pull from your machine
 
-Let's find out how this process can be simplified:
+This serves your `.git` folder, so they can clone over the local network:
 
-## Compress and share
-
-It was pretty easy in the past to compress and share project's folder with your peer, but with advent of Single Page Applications, our apps' folder is usually cluttered with `node_modules` and `bower_components`. Compressing these folders could take more than 10-15 minutes depending on the size of app.
-
-In several occasions, we have removed those folders before compressing. Running `npm install` and `bower install` after sharing your code is another pain.
-
-Wouldn't it be awesome if you could share your project without removing these folders from your project.
-
-That's when I thought of utilising git to share code.
-
-## Sharing code locally with git
-
-So, this is my current favourite way of sharing code with non-core team members. I can share my `.git` folder and they can clone the repo over local network.
-
-Let me share ruby snippet on how I do this:
-
-### Code for sharer
-```sh
-cd your-awesome-project #move to the project you want to share
-ruby -run -e httpd .git -p 8080 # serve you projects git folder over http on port 8080
-git update-server-info
+```bash
+cd your-awesome-project
+git update-server-info        # before serving, and again after each commit
+python3 -m http.server 8080 --directory .git
 ```
 
-**What's happening here?**
+The other person runs:
 
-After moving into the project which is to be shared, I am using ruby command to share it's `.git` folder (`.git` is the folder that contains all the information that is necessary for project in version control). You can also use python or node to serve `.git` folder, snippets below:
-
-#### Node
-
-You can use <a href=https://www.npmjs.com/package/serve rel="nofollow" target="_blank">Serve</a> package to serve folder.
-
-```sh
-npm i -g serve #install serve
-serve .git #serve .git folder with serve library
+```bash
+git clone http://<your-local-ip>:8080 your-awesome-project
 ```
 
-#### Python
+Prefer Ruby? Install the server gem first:
 
-You can also use your favourite python code to serve folder.
-
-```sh
-cd .git && python -m SimpleHTTPServer
+```bash
+gem install webrick
+ruby -run -e httpd .git -p 8080
 ```
 
-<BlogDetailsNoticeWrapper class="notice--info block">
-Last command, `git update-server-info` may be new command to even seasoned git users. It adds little extra information to our Git repository that a more complete Git server would handle for us. More technical details can be found in the <a href=https://git-scm.com/docs/git-update-server-info rel="nofollow" target="_blank">official documentation</a>
-</BlogDetailsNoticeWrapper>
+**Read this before you run it.** Anyone who can reach that port can download the whole repository and its history. They can also fetch `.git/config`, including any password written into a remote URL. Use it only on a network you trust, and stop it with `Ctrl-C` when they are done. The Python docs also say `http.server` is [not for production](https://docs.python.org/3/library/http.server.html).
 
-Since we are done serving our code with one of our favourite language and added that little extra info to be able to serve as git server, let's move to steps required on receiver side.
+All three ways were run on 30 December 2026, with the servers listening on `127.0.0.1` only, using git 2.98.0, Python 3.14.5 and Ruby 4.1.0. Each clone came through.
 
-### Code for receiver
+## Let your coding agent do it
 
-Receiver can now clone your repo:
+```text
+I want to give a colleague a copy of this repository.
 
+First, change nothing. Show me the current branch, uncommitted and untracked files, the size of .git, whether any remote URL contains a password or token (say yes or no, do not print it), and whether files that look like secrets were ever committed (names only).
+
+Read https://git-scm.com/docs/git-bundle. Do not rely on memory.
+
+Recommend a bundle or a temporary server, show me the commands and wait for my yes. Do not commit, rewrite history, push anywhere or upload to any service. Do not start a server without telling me who can reach it.
+
+After my yes, do it, clone the result into a temporary folder and show me git log -1 from the clone.
 ```
-git clone http://10.10.11.17:8080 ./your-awesome-project-cloned
-```
 
-<BlogDetailsNoticeWrapper class="notice--warning block">
-I have been using internal ip(10.10.11.17) in example which you need to replace with sharer's ip.
-This ip can be obtained with `ifconfig` command on mac,linux. (Try `ip a` if `ifconfig` doesn't work on your linux since net-tools has been deprecated in favor of iproute2).
-</BlogDetailsNoticeWrapper>
+## What this post said in 2017
 
-## Sharing Code with people on different network
+At a service company you often have to share code with short-term team members. Zipping a project full of `node_modules` and `bower_components` could take 10 to 15 minutes, so the trick was to serve `.git` with `ruby -run -e httpd`, the `serve` package from npm, or Python. That idea still works. One thing was in the wrong order: run `git update-server-info` before you start the server, not after.
 
-<a href=https://www.sitepoint.com/use-ngrok-test-local-site/ rel="nofollow" target="_blank">You can use `ngrok` to share with people who are not inside same network as you.</a>
-
-## **Limitations**
-
-1. At this point, anyone with the URL from Step above can pull code from your local repository. Without a complete Git daemon, they cannot push to your local repository, and you will need to run git update-server-info every time you make a change on your machine (e.g. after each new commit).
-2. Your team member has to serve and you have to clone to get changes back to your machine.
-
-You may want to look at this article for complete access including push:
-<a href="http://railsware.com/blog/2013/09/19/taming-the-git-daemon-to-quickly-share-git-repository/" rel="nofollow" target="_blank">Git daemon to quickly share git repo</a>
-
-Have you tried this before? How do you share your code with non-core project member. Please feel free to comment below:
-
-References:
-1. <a href=http://blog.testdouble.com/posts/2017-02-01-local-clone-over-http.html rel="nofollow" target="_blank">local clone over http</a>
+Reference: [local clone over http](http://blog.testdouble.com/posts/2017-02-01-local-clone-over-http.html)

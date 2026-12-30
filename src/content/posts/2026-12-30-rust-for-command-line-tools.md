@@ -82,7 +82,7 @@ $ echo $?
 2
 ```
 
-The help text comes from the comments. I ran this with Rust 1.100.1, and the finished program is under 1 MB.
+The help text comes from the comments. Built with Rust 1.100.1, the finished program is under 1 MB.
 
 ## Set it up with mise
 
