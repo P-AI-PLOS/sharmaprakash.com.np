@@ -169,7 +169,7 @@ Treat the channel as lossy. Design the system to be honest about it. End users s
 
 ## References
 
-- [Twilio: SMS Delivery Best Practices](https://www.twilio.com/docs/messaging/guides/best-practices-getting-started)
+- [Twilio: Track the status of outbound messages](https://www.twilio.com/docs/messaging/guides/track-outbound-message-status)
 - [Twilio Verify documentation](https://www.twilio.com/docs/verify)
 - [The Campaign Registry (TCR) — 10DLC in the US](https://www.thecampaignregistry.com/)
 - [TRAI DLT registration — India](https://trai.gov.in/)

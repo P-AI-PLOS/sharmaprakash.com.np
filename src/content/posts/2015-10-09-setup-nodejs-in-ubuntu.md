@@ -1,9 +1,9 @@
 ---
 layout: single
-title: Setup Nodejs in Ubuntu
+title: "How to Set Up Node.js on Ubuntu"
 categories: nodejs
 directory:  nodejs
-excerpt: setup nodejs in ubuntu, avoid running npm as root
+excerpt: "Install Node.js on Ubuntu with nvm or NodeSource, and install global packages without sudo."
 tags:
 author:
 comments: true
@@ -14,69 +14,67 @@ category: ['code-quality']
 cover: "/images/blog/generated/covers/2015-10-09-setup-nodejs-in-ubuntu.png"
 thumb: "/images/blog/generated/thumbs/2015-10-09-setup-nodejs-in-ubuntu.png"
 use_featured_image: true
+last_modified_at: "2026-12-30T10:00:00+05:45"
 ---
 
-This tutorial has been updated with installation instruction for nodejs6.
+> **Rewritten on 30 December 2026.** The 2015 version added the NodeSource repository for Node.js 6, which is long past its end of life.
 
-## Installation
+Do not rely on `apt install nodejs` if you want the current release. Ubuntu 26.04 ships Node 22, and 24.04 ships Node 18, which is past its end of life. For development, use a version manager such as nvm. For a server that needs one Node for the whole machine, use the NodeSource repository. Today the LTS is **Node 26**.
 
-To setup nodejs in ubuntu run following command
+## For development: nvm
+
+Follow [How to upgrade Node.js](/nodejs/upgrade-nodejs-using-npm/#upgrade-with-nvm-macos-and-linux). The same commands install it for the first time. Leave out `--reinstall-packages-from=current`, as there is nothing to bring along yet. You need no `sudo`.
+
+## For the whole machine: NodeSource
+
+[NodeSource](https://github.com/nodesource/distributions) is not part of Ubuntu or the Node.js project. Download the script, read it, then run it.
 
 ```bash
-sudo curl -sL https://deb.nodesource.com/setup_6.x | sudo -E bash -
-sudo apt-get install -y nodejs
+sudo apt install -y curl
+curl -fsSL https://deb.nodesource.com/setup_26.x -o nodesource_setup.sh
+less nodesource_setup.sh
+sudo -E bash nodesource_setup.sh
+sudo apt install -y nodejs
+node -v
 ```
 
-First command adds nodejs repo to software sources. This might be helpful in getting update automatically whenever you run `sudo apt-get-update`. Second command is simply software installation command in ubuntu.
+## Global packages without sudo
 
-This will also install install npm. Now to install other node packages you can run command like `sudo npm install <package name>`.
-
-### Locating node modules
-
-Location of `node_modules` may be hard to find. Here is how I found out:
-
-I listed all global node modules with this command: `npm list -g --depth=0'. Output was like:
+With nvm, `npm install -g` already works as your own user. With a system Node, give npm a folder in your home. This is the manual method in the [npm documentation](https://docs.npmjs.com/resolving-eacces-permissions-errors-when-installing-packages-globally):
 
 ```bash
-/usr/lib
-├── bower@1.5.3
-├── express@4.13.3
-├── gulp@3.9.0
-├── npm@3.3.12
-└── socket.io@1.3.7
-```
-
-First line tells the location of node modules, which was `/usr/lib`.
-
-## Avoid running npm as root
-
-Recently I ran into problem where running npm with sudo command would do nothing and npm command without sudo would not install packages either. Thus I thought of changing owner of node modules to myself so that I need not use npm as root user. Turned out that; not running npm as root user is actually a good practice. So here is what can be done, second method is my preferred one as I don't format my `/home` folder when I format or fresh install newer ubuntu versions and I wont need to reinstall global node packages later.
-
-### option1: Change the permission to npm's default directory
-
-```bash
-sudo chown -R `whoami` /usr/lib/node_modules/
-```
-
-### option 2: Change npm's default directory to another directory
-```bash
-# make a directory for global installations:
-mkdir ~/.npm-global
-# configure npm to use the new directory path:
-npm config set prefix '~/.npm-global'
-# Open or create a ~/.profile file and add this line:
-export PATH=~/.npm-global/bin:$PATH
-# Back on the command line, update your system variables:
+npm config set prefix ~/.local
+echo 'PATH=~/.local/bin:$PATH' >> ~/.profile
 source ~/.profile
 ```
 
-Now we no longer need to run npm with sudo command. This can be tested with following command:
+To see where global packages live, and which ones you have:
 
 ```bash
-npm install -g jshint
+npm root -g
+npm ls -g
 ```
 
-References:
+The `prefix` setting, `npm root -g` and `npm ls -g` were run on macOS with Node 26.15.1 and npm 11.21.3, in a temporary home folder.
 
-- <a href="https://nodejs.org/en/download/package-manager/#debian-and-ubuntu-based-linux-distributions" rel="nofollow" target="_blank">nodejs installation instructions</a>
-- <a href=https://docs.npmjs.com/getting-started/fixing-npm-permissions rel="nofollow" target="_blank">fixing npm permissions</a>
+## Let your coding agent do it
+
+```text
+Set up Node.js on this Ubuntu machine.
+
+First, change nothing. Tell me:
+- the Ubuntu version and architecture
+- every node and npm on my PATH (which -a node npm), their versions, and what installed them: apt, NodeSource, nvm, snap or something else
+- my global npm packages, and what npm config get prefix says
+- whether this is a development machine or a server, if you can tell. If not, ask me
+
+Read https://nodejs.org/en/about/previous-releases for the current LTS, and the install page of nvm or NodeSource for the commands. Do not rely on memory.
+
+Then show me a plan and wait for my yes. Do not add a second way of installing Node beside one that works. Do not use sudo with npm, and do not chown system folders. Ask before you run any script with sudo, and show me the script first.
+
+After my yes, do it, open a new shell, and show me which -a node, node -v and npm -v.
+```
+
+## What this post said in 2015
+
+It ran the NodeSource script for Node 6 through `sudo`, then dealt with `npm` needing `sudo`. It offered two fixes: take ownership of `/usr/lib/node_modules` with `sudo chown -R`, or move npm's global folder into your home. The second was the preferred one then and is still sound. The first is left out, because it hands files that `apt` manages to your user.

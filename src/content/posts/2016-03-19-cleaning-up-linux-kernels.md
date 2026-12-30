@@ -2,7 +2,7 @@
 title: cleaning up kernels from your ubuntu
 categories: linux 
 directory: linux
-excerpt: My experience of removing a kernel version and how to
+excerpt: "Remove old Ubuntu kernels without removing the one you are running."
 tags:
 comments: true
 share: true
@@ -11,102 +11,79 @@ category: ['code-quality']
 cover: "/images/blog/generated/covers/2016-03-19-cleaning-up-linux-kernels.png"
 thumb: "/images/blog/generated/thumbs/2016-03-19-cleaning-up-linux-kernels.png"
 use_featured_image: true
+last_modified_at: "2026-12-30T10:00:00+05:45"
 ---
 
-Why would anyone want to do that?
+> **Rewritten on 30 December 2026.** The 2016 version purged a kernel package by name, and the output shows that this also removed the package that brings new kernels. The safe steps are below.
 
-Well I now have a reason, My laptop running Ubuntu 14.04 suddenly started crashing. On 15th March it crashed more than 10 times.
+To free space from old kernels, let `apt` choose. It protects the kernel you are running and the newest ones:
 
-I tried to figure out what had happened to my normally functioning machine all of a sudden. I had installed regular update early in the morning that day. Turns out that, I had updated my kernel to 3.13.0-83. That was only software installed that day, and if my laptop was crashing for software reasons there was only one possible culprit!
+```bash
+uname -r                              # the kernel you are running now
+dpkg --list 'linux-image*' | grep '^ii'
+apt-get -s autoremove --purge         # -s only shows what would happen
+```
 
-Thus I rebooted my machine, and selected older kernel version from my grub menu to start ubuntu. It worked normally.
+Read the list. It can include other packages that are no longer needed. The kernel shown by `uname -r` must not be in it. Then:
 
-Now I was sure my new linux kernel was giving all the problems, I had to uninstall it.
-Here is how I did that:
+```bash
+sudo apt-get autoremove --purge
+```
 
-**Step 1: List all the kernels installed in the system**
+The rule `apt` follows is in [its source code](https://salsa.debian.org/apt-team/apt/-/blob/main/apt-pkg/algorithms.cc): keep the booted kernel, then the newest others, at least two versions in all.
 
-~~~sh
-$ dpkg --list | grep linux-image
+## A new kernel is crashing the machine
 
-ii  linux-image-3.13.0-24-generic                         3.13.0-24.47                                        amd64        Linux kernel image for version 3.13.0 on 64 bit x86 SMP
-ii  linux-image-3.13.0-83-generic                         3.13.0-83.127                                       amd64        Linux kernel image for version 3.13.0 on 64 bit x86 SMP
-rc  linux-image-4.4.0-13-generic                          4.4.0-13.29~14.04.1                                 amd64        Linux kernel image for version 4.4.0 on 64 bit x86 SMP
-ii  linux-image-extra-3.13.0-24-generic                   3.13.0-24.47                                        amd64        Linux kernel extra modules for version 3.13.0 on 64 bit x86 SMP
-ii  linux-image-extra-3.13.0-83-generic                   3.13.0-83.127                                       amd64        Linux kernel extra modules for version 3.13.0 on 64 bit x86 SMP
-ii  linux-image-generic                                   3.13.0.83.89                                        amd64        Generic Linux kernel image
+1. Reboot and pick the older kernel under **Advanced options** in the GRUB menu.
+2. Run `uname -r`. Carry on only if it shows the older version.
+3. Preview the removal of the bad one, with its exact version:
 
-~~~
-**Step 2: Remove kernel you don't want anymore**
+```bash
+apt-get -s purge linux-image-<bad-version>-generic
+```
 
-<BlogDetailsNoticeWrapper class="notice block">
-Okay, before moving further! If you are trying to do something like this please make sure you don't remove all your kernels. Leave atleast one: probably the one that works for you. In my case I wanted to keep 3.13.0-24.
-</BlogDetailsNoticeWrapper>
+**Never purge the version that `uname -r` shows**, and keep at least one other kernel installed.
 
-I removed buggy kernel version 3.13.0-83.
+If the preview also removes `linux-generic` or `linux-image-generic`, you will get no more kernel updates, including security fixes. Install it again once a fixed kernel is out:
 
-~~~sh
-$ sudo apt-get purge linux-image-3.13.0-83-generic
-~~~
-Here is the output I could see in my screen when I removed my kernel:
+```bash
+sudo apt install linux-generic
+```
 
-~~~sh
-Reading package lists... Done
-Building dependency tree       
-Reading state information... Done
-The following packages were automatically installed and are no longer required:
-  kde-l10n-engb libechonest2.1 libqtweetlib1.0
-Use 'apt-get autoremove' to remove them.
-The following packages will be REMOVED:
-  linux-generic* linux-image-3.13.0-83-generic*
-  linux-image-extra-3.13.0-83-generic* linux-image-generic*
-0 upgraded, 0 newly installed, 4 to remove and 0 not upgraded.
-After this operation, 195 MB disk space will be freed.
-Do you want to continue? [Y/n] Y
-(Reading database ... 207828 files and directories currently installed.)
-Removing linux-generic (3.13.0.83.89) ...
-Removing linux-image-generic (3.13.0.83.89) ...
-Removing linux-image-extra-3.13.0-83-generic (3.13.0-83.127) ...
-run-parts: executing /etc/kernel/postinst.d/apt-auto-removal 3.13.0-83-generic /boot/vmlinuz-3.13.0-83-generic
-run-parts: executing /etc/kernel/postinst.d/initramfs-tools 3.13.0-83-generic /boot/vmlinuz-3.13.0-83-generic
-update-initramfs: Generating /boot/initrd.img-3.13.0-83-generic
-run-parts: executing /etc/kernel/postinst.d/pm-utils 3.13.0-83-generic /boot/vmlinuz-3.13.0-83-generic
-run-parts: executing /etc/kernel/postinst.d/update-notifier 3.13.0-83-generic /boot/vmlinuz-3.13.0-83-generic
-run-parts: executing /etc/kernel/postinst.d/zz-update-grub 3.13.0-83-generic /boot/vmlinuz-3.13.0-83-generic
-Generating grub configuration file ...
-Found linux image: /boot/vmlinuz-3.13.0-83-generic
-Found initrd image: /boot/initrd.img-3.13.0-83-generic
-Found linux image: /boot/vmlinuz-3.13.0-24-generic
-Found initrd image: /boot/initrd.img-3.13.0-24-generic
-Found memtest86+ image: /boot/memtest86+.elf
-Found memtest86+ image: /boot/memtest86+.bin
-done
-Purging configuration files for linux-image-extra-3.13.0-83-generic (3.13.0-83.127) ...
-Removing linux-image-3.13.0-83-generic (3.13.0-83.127) ...
-Examining /etc/kernel/postrm.d .
-run-parts: executing /etc/kernel/postrm.d/initramfs-tools 3.13.0-83-generic /boot/vmlinuz-3.13.0-83-generic
-update-initramfs: Deleting /boot/initrd.img-3.13.0-83-generic
-run-parts: executing /etc/kernel/postrm.d/zz-update-grub 3.13.0-83-generic /boot/vmlinuz-3.13.0-83-generic
-Generating grub configuration file ...
-Found linux image: /boot/vmlinuz-3.13.0-24-generic
-Found initrd image: /boot/initrd.img-3.13.0-24-generic
-Found memtest86+ image: /boot/memtest86+.elf
-Found memtest86+ image: /boot/memtest86+.bin
-done
-The link /vmlinuz is a damaged link
-Removing symbolic link vmlinuz 
- you may need to re-run your boot loader[grub]
-The link /initrd.img is a damaged link
-Removing symbolic link initrd.img 
- you may need to re-run your boot loader[grub]
-Purging configuration files for linux-image-3.13.0-83-generic (3.13.0-83.127) ...
-Examining /etc/kernel/postrm.d .
-run-parts: executing /etc/kernel/postrm.d/initramfs-tools 3.13.0-83-generic /boot/vmlinuz-3.13.0-83-generic
-run-parts: executing /etc/kernel/postrm.d/zz-update-grub 3.13.0-83-generic /boot/vmlinuz-3.13.0-83-generic
-~~~
+Your system may use a different meta package, such as `linux-generic-hwe-24.04`. Note the name shown in the preview.
 
-**Step 3: restart your system**
+## Let your coding agent do it
 
-~~~sh
+```text
+Clean up old kernels on this Ubuntu machine.
+
+First, change nothing. Show me:
+- uname -r
+- the installed linux-image, linux-modules and linux-headers packages
+- which linux meta packages are installed
+- free space on / and /boot (df -h / /boot)
+- the output of apt-get -s autoremove --purge
+
+Read https://manpages.ubuntu.com/manpages/noble/man8/apt-get.8.html. Do not rely on memory.
+
+Then show me a plan and wait for my yes.
+Rules:
+- never remove the running kernel, the one uname -r shows
+- keep at least one other working kernel
+- do not delete files in /boot by hand, and do not use dpkg with force options
+- if anything would remove a linux-generic, linux-image-generic or HWE meta package, stop and tell me
+- do not reboot without asking
+
+After my yes, do it, then show me uname -r, the installed kernel packages and df -h /boot again.
+```
+
+## What this post said in 2016
+
+The laptop, on Ubuntu 14.04, crashed more than ten times on 15 March after an update to kernel 3.13.0-83. Booting the older kernel from the GRUB menu worked. The fix was:
+
+```sh
+sudo apt-get purge linux-image-3.13.0-83-generic
 sudo reboot
-~~~
+```
+
+The diagnosis was sound. The warning in the old post still stands: do not remove all your kernels. What it did not mention is that `apt` listed `linux-generic` and `linux-image-generic` under packages to be removed, so new kernels stopped arriving.

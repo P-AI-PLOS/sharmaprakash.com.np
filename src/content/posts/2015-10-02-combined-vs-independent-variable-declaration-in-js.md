@@ -31,7 +31,7 @@ var someItem = 'some string',
 ```
 
 <BlogDetailsNoticeWrapper class="notice block">
-<strong>update: </strong> This practice is preferred by jshint. <strong>ref: </strong> <a href='https://jslinterrors.com/combine-this-with-the-previous-var-statement' target="_blank" rel="nofollow">combine this with the previous 'var' statement</a>
+<strong>update: </strong> This practice is preferred by jshint. <strong>ref: </strong> <a href='https://web.archive.org/web/20161027093700/http://jslinterrors.com:80/combine-this-with-the-previous-var-statement' target="_blank" rel="nofollow">combine this with the previous 'var' statement</a>
 </BlogDetailsNoticeWrapper>
 
 But there is a huge debate regarding this. Let's look at a sample code below:

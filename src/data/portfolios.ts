@@ -28,7 +28,7 @@ export const portfolios = [
     title: "Artlords",
     subtitle: "Full-stack developer / team lead — marketplace for digital art with web and iOS clients.",
     coverimage: "/images/portfolios/truemark/artlords.png",
-    url: "https://artlords.com/",
+    url: "https://www.truemark.com.np/portfolio/artlords/",
     filters: ["saas", "mobile"],
   },
   {
@@ -36,7 +36,7 @@ export const portfolios = [
     title: "Invoice Work",
     subtitle: "Time-tracking, invoicing and payment processing platform for service teams.",
     coverimage: "/images/portfolios/truemark/invoice-work.png",
-    url: "https://www.invoicework.com/",
+    url: "https://www.truemark.com.np/portfolio/invoice-work/",
     filters: ["saas"],
   },
   {
@@ -44,7 +44,7 @@ export const portfolios = [
     title: "Price Insight",
     subtitle: "AI-powered trading advisor with flexible pricing for traders and brokers.",
     coverimage: "/images/portfolios/truemark/price-insight.png",
-    url: "https://priceinsight.trade/",
+    url: "https://www.truemark.com.np/portfolio/price-insight/",
     filters: ["saas", "ai"],
   },
   {

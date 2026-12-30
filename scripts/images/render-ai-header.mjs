@@ -263,10 +263,36 @@ const HEADERS = {
     pillTextSize: 24,
     diagram: "eval-steps",
   },
+  "2026-12-30-go-for-web-apps": {
+    chip: "AI ERA · GO",
+    chipWidth: 220,
+    headline: ["Go for", "the Web App"],
+    headlineSize: 60,
+    subline: ["One file, few packages, and code", "an agent can finish."],
+    sublineSize: 25,
+    pill: "one program + Postgres",
+    pillWidth: 480,
+    pillTextSize: 24,
+    diagram: "one-program",
+  },
+  "2026-12-30-rust-for-command-line-tools": {
+    chip: "AI ERA · RUST",
+    chipWidth: 240,
+    headline: ["Rust for the", "Command Line"],
+    headlineSize: 58,
+    subline: ["The compiler reads every change", "your agent makes."],
+    sublineSize: 25,
+    pill: "agent → compiler → tests",
+    pillWidth: 500,
+    pillTextSize: 24,
+    diagram: "compiler-gate",
+  },
 };
 
 const diagrams = {
   "eval-steps": evalSteps,
+  "one-program": oneProgram,
+  "compiler-gate": compilerGate,
   "benchmark-shortlist": benchmarkShortlist,
   "model-families": modelFamilies,
   "local-runtime-layers": localRuntimeLayers,
@@ -817,6 +843,38 @@ function calendarLookup() {
     <path d="M812 ${arrowY} H${arrowEnd - 14}" fill="none" stroke="${palette.amber500}" stroke-width="8" stroke-linecap="round"/>
     <path d="M${arrowEnd - 24} ${arrowY - 16} L${arrowEnd - 4} ${arrowY} L${arrowEnd - 24} ${arrowY + 16}" fill="none" stroke="${palette.amber500}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
     <circle cx="812" cy="${arrowY}" r="11" fill="${palette.surface}" stroke="${palette.amber500}" stroke-width="6"/>
+  </g>`;
+}
+
+function oneProgram() {
+  const parts = ["Pages", "Server", "Jobs", "Migrations"];
+  return `
+  <g>${parts
+    .map((label, index) => {
+      const x = 935 + (index % 2) * 400;
+      const y = 120 + Math.floor(index / 2) * 125;
+      const bottom = index > 1 ? diagramLine(x + 190, y + 95, 1325, 438) : "";
+      return `${bottom}${diagramBox(x, y, 380, label)}`;
+    })
+    .join("")}${diagramBox(1005, 445, 640, "One Go program", true)}
+  </g>`;
+}
+
+function compilerGate() {
+  const centre = 1325;
+  const steps = [
+    { label: "The agent writes", width: 640 },
+    { label: "The compiler refuses", width: 640, accent: true },
+    { label: "The tests judge", width: 640 },
+  ];
+  return `
+  <g>${steps
+    .map(({ label, width, accent }, index) => {
+      const y = 170 + index * 155;
+      const arrow = index ? diagramLine(centre, y - 60, centre, y - 6) : "";
+      return `${arrow}${diagramBox(centre - width / 2, y, width, label, accent)}`;
+    })
+    .join("")}
   </g>`;
 }
 

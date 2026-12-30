@@ -45,5 +45,5 @@ Continuous deployment is closely related to Continuous Integration and refers to
 References:
 
 - <a href="https://blog.risingstack.com/continuous-deployment-of-node-js-applications/" rel="nofollow" target="_blank">https://blog.risingstack.com/continuous-deployment-of-node-js-applications/ </a>>
-- <a href="https://codeship.com/continuous-integration-essentials" rel="nofollow" target="_blank">https://codeship.com/continuous-integration-essentials </a>>
+- <a href="https://martinfowler.com/articles/continuousIntegration.html" rel="nofollow" target="_blank">https://martinfowler.com/articles/continuousIntegration.html </a>>
 - photo-credit: <a href='http://blog.crisp.se/2013/02/05/yassalsundman/continuous-delivery-vs-continuous-deployment' rel="nofollow" target="_blank">http://blog.crisp.se/2013/02/05/yassalsundman/continuous-delivery-vs-continuous-deployment </a>

@@ -2,7 +2,7 @@
 title: Personal Wiki
 categories: 
 directory:
-excerpt: Personal wiki using gollum
+excerpt: "A private personal wiki with Gollum and Git."
 tags:
 comments: true
 share: true
@@ -11,97 +11,68 @@ category: ['code-quality']
 cover: "/images/blog/generated/covers/2016-08-17-personal-wiki.png"
 thumb: "/images/blog/generated/thumbs/2016-08-17-personal-wiki.png"
 use_featured_image: true
+last_modified_at: "2026-12-30T10:00:00+05:45"
 ---
 
-For some time I have been trying to have my personal wiki,where I could add programming notes for my own reference.
-I didn't want them to exist in blogs. I think blogs need to be more carefully thought and polished. Also I could not write any secret informations there.
+> **Rewritten on 30 December 2026** for Gollum 6.1.1. The web interface can now delete pages, and the ICU build error below is from an old dependency.
 
-My search for personal wiki led me to gollum. It is a simple wiki system built on top of Git. Setting it up is quite easy for any rubyist.
-Basic workflow to create new gollum wiki would be something like this:
+For some time I have been trying to have my personal wiki, where I could add programming notes for my own reference. I didn't want them to exist in blogs, and I could not write any secret informations there. [Gollum](https://github.com/gollum/gollum) is still a simple way to do that: a wiki whose pages are files in a Git repository.
 
-## Installation
+## Install
 
-```sh
-# install gollum
-$ gem install gollum
-# make new directory and cd into it
-$ mkdir new_wiki && cd &_
-# initialise git
-$ git init
-# start gollum there
-$ gollum .
+You need Ruby. On Ubuntu, the `rugged` gem that Gollum uses also needs build tools:
+
+```bash
+sudo apt install ruby ruby-dev build-essential cmake pkg-config zlib1g-dev
 ```
 
-You need to visit <http://localhost:4567> to access this wiki. And you can now start adding new pages. If you want to create new pages inside folder you had to name as folder_name/file_name.
+On macOS, `brew install cmake pkg-config` covers the build tools. Then, with a Ruby you manage yourself (rbenv, mise and the like):
 
-However I ran into problem while trying to install gollum gem. Here is that output:
-
-```
-$ gem install gollum
-Fetching: charlock_holmes-0.7.3.gem (100%)
-Building native extensions.  This could take a while...
-ERROR:  Error installing gollum:
-	ERROR: Failed to build gem native extension.
-
-    current directory: /home/user/.rbenv/versions/2.3.1/lib/ruby/gems/2.3.0/gems/charlock_holmes-0.7.3/ext/charlock_holmes
-/home/user/.rbenv/versions/2.3.1/bin/ruby -r ./siteconf20160817-26716-1a0rqd4.rb extconf.rb
-checking for main() in -licui18n... no
-checking for main() in -licui18n... no
-
-
-***************************************************************************************
-*********** icu required (brew install icu4c or apt-get install libicu-dev) ***********
-***************************************************************************************
-*** extconf.rb failed ***
-Could not create Makefile due to some reason, probably lack of necessary
-libraries and/or headers.  Check the mkmf.log file for more details.  You may
-need configuration options.
-
-Provided configuration options:
-	--with-opt-dir
-	--without-opt-dir
-	--with-opt-include
-	--without-opt-include=${opt-dir}/include
-	--with-opt-lib
-	--without-opt-lib=${opt-dir}/lib
-	--with-make-prog
-	--without-make-prog
-	--srcdir=.
-	--curdir
-	--ruby=/home/user/.rbenv/versions/2.3.1/bin/$(RUBY_BASE_NAME)
-	--with-icu-dir
-	--without-icu-dir
-	--with-icu-include
-	--without-icu-include=${icu-dir}/include
-	--with-icu-lib
-	--without-icu-lib=${icu-dir}/lib
-	--with-icui18nlib
-	--without-icui18nlib
-	--with-icui18nlib
-	--without-icui18nlib
-
-To see why this extension failed to compile, please check the mkmf.log which can be found here:
-
-  /home/user/.rbenv/versions/2.3.1/lib/ruby/gems/2.3.0/extensions/x86_64-linux/2.3.0-static/charlock_holmes-0.7.3/mkmf.log
-
-extconf failed, exit code 1
-
-Gem files will remain installed in /home/user/.rbenv/versions/2.3.1/lib/ruby/gems/2.3.0/gems/charlock_holmes-0.7.3 for inspection.
-Results logged to /home/user/.rbenv/versions/2.3.1/lib/ruby/gems/2.3.0/extensions/x86_64-linux/2.3.0-static/charlock_holmes-0.7.3/gem_make.out
+```bash
+gem install gollum
 ```
 
-The error log clearly mentioned that gem depends on icu and I need to install it before being able to install gem.
-Thus I installed dependencies as follows:
+With Ubuntu's Ruby, that command needs `sudo`. A version manager avoids it.
 
-```sh
-$ sudo apt-get install libicu-dev
+## Run it
+
+```bash
+mkdir wiki && cd wiki
+git init
+git commit --allow-empty -m "Start wiki"
+gollum --host 127.0.0.1
 ```
 
-## Removing files
+Then open <http://localhost:4567>.
 
-I could not find any option to remove files in web interface, I had to remove files manually if I wanted to delete from my wiki.
-However it wouldn't reflect until I made a git commit after deleting files. 
+`--host 127.0.0.1` matters. By default Gollum listens on `0.0.0.0`, so others on your network could read and edit your wiki. It has no login of its own.
 
-Adding/Updating files from web interface automatically make relevent git commit though.
+Make the first commit before you start it. In the test for this rewrite, saving the first page in an empty repository on branch `main` failed with `reference 'refs/heads/main' not found`.
+
+## On Ruby 4
+
+In the same test, Gollum 6.1.1 on Ruby 4.1.0 stopped at start with `cannot load such file -- ostruct`. This fixed it:
+
+```bash
+gem install ostruct
+```
+
+## Let your coding agent do it
+
+```text
+Set up a private Gollum wiki on this machine.
+
+First, change nothing. Tell me the OS, which Ruby and gem are on my PATH and what manages them, whether gollum is installed, whether cmake and pkg-config are present, and whether port 4567 is free. Ask me which folder the wiki should live in.
+
+Read the README at https://github.com/gollum/gollum. Do not rely on memory.
+
+Show me a plan and wait for my yes. Do not use sudo with gem and do not add a second Ruby manager. Run it with --host 127.0.0.1. If the folder already has files or a repository, do not reinitialise or delete anything. Do not add a remote or push, and do not start it as a service unless I ask.
+
+At the end, create a test page, show me git log, and show me that the server listens on 127.0.0.1 only.
+```
+
+## What this post said in 2016
+
+The search for a personal wiki led to Gollum. Installing it failed on the `charlock_holmes` gem, with the message `icu required`, and `sudo apt-get install libicu-dev` fixed it. The web interface had no way to remove files, so they had to be deleted by hand and committed. Adding and updating pages from the web made the commit by itself, and still does.
 
 Would you use gollum for personal wiki? what other solutions do you know? Don't forget to comment below.

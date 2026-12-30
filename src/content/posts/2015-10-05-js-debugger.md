@@ -27,4 +27,4 @@ Previously, probably influenced by my past habit with php of printing everything
 
 As mentioned above, your code will stop at `debugger` if your console is open in browser. Then you can use console for debugging purposes. But can you guess what will happen if you push your code containing debugger? It is probably the worst way you can show your carelessness.
 
-Jshint to the rescue shows <a href=https://jslinterrors.com/all-debugger-statements-should-be-removed rel="nofollow" target="_blank">Unexpected 'debugger'</a>. It is regarded as best practice to remove all `console.log();` and `debugger;` from the code before sending pull request to ensure they never reach production environment.
+Jshint to the rescue shows <a href=https://eslint.org/docs/latest/rules/no-debugger rel="nofollow" target="_blank">Unexpected 'debugger'</a>. It is regarded as best practice to remove all `console.log();` and `debugger;` from the code before sending pull request to ensure they never reach production environment.

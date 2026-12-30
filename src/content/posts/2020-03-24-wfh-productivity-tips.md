@@ -72,7 +72,7 @@ One can easily get distracted and affect productivity. So, stay off from social 
 
 Even if you are working remotely, you still need to report everything to your client, to your superior regularly. You still need to communicate with your team members. You still need updates about the projects. So, what can you do here?
 
-You need to use <a href="/zero_investment_startup/tools/" target="\_blank">project management tools and communication tools</a> to communicate and collaborate with your team members easily and track the project progress. With the help of these tools, you will know what your team members are working on and vice versa. This reduces confusion and misunderstandings and reduces rework. Thus saving your time and effort and increases yours as well as your teams’ productivity.
+You need to use project management tools and communication tools to communicate and collaborate with your team members easily and track the project progress. With the help of these tools, you will know what your team members are working on and vice versa. This reduces confusion and misunderstandings and reduces rework. Thus saving your time and effort and increases yours as well as your teams’ productivity.
 
 ## Track Your Time and Tasks
 

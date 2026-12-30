@@ -29,4 +29,4 @@ eval('apple()') // => apple
 Reference:
 
 1. <https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/eval>
-2. <http://www.2ality.com/2014/01/eval.html>
+2. [2ality: eval, archived copy](https://web.archive.org/web/20171222231213/http://2ality.com:80/2014/01/eval.html)

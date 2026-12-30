@@ -2,7 +2,7 @@
 title: Running Docker as SSH Daemon
 categories: devops
 directory: devops
-excerpt: Setup and run docker as ssh daemon
+excerpt: "Run an SSH server in a Docker container with key login, and when docker exec is enough."
 tags:
   - docker
 comments: true
@@ -12,96 +12,77 @@ category: ['code-quality']
 cover: "/images/blog/generated/covers/2016-02-06-running-docker-as-ssh-daemon.png"
 thumb: "/images/blog/generated/thumbs/2016-02-06-running-docker-as-ssh-daemon.png"
 date: "2016-02-06T00:07:54+05:45"
-last_modified_at: "2016-04-10"
+last_modified_at: "2026-12-30T10:00:00+05:45"
 use_featured_image: true
 ---
 
-Please follow [this tutorial][install-docker-in-ubuntu] to install docker.
+> **Rewritten on 30 December 2026.** The 2016 version used Ubuntu 14.04, which is out of support, and logged in as `root` with a password printed in the post. This one uses a key, an ordinary user and a port that only your own machine can reach.
 
-## Step-by-step guide for running docker as ssh daemon
-Dockerizing a SSH daemon service is two step process:
+You usually do not need SSH in a container. To get a shell in a running one:
 
-1. Build a docker image
-2. Run the docker image in a container
+```bash
+docker exec -it <container-name> bash
+```
 
-### Step1 (Build)
-First we need to build a docker image. For this copy the code below and paste it to your Dockerfile.
+See [`docker container exec`](https://docs.docker.com/reference/cli/docker/container/exec/). Run an SSH server in a container only when a tool can connect in no other way. To install Docker, follow [Docker's Ubuntu guide](https://docs.docker.com/engine/install/ubuntu/).
 
-```ruby
-# sshd
-#
-# VERSION               0.0.2
+## The Dockerfile
 
-FROM ubuntu:14.04
-MAINTAINER Sven Dowideit <SvenDowideit@docker.com>
+```dockerfile
+FROM ubuntu:26.04
 
-RUN apt-get update && apt-get install -y openssh-server
-RUN mkdir /var/run/sshd
-RUN echo 'root:screencast' | chpasswd
-RUN sed -i 's/PermitRootLogin without-password/PermitRootLogin yes/' /etc/ssh/sshd_config
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends openssh-server \
+ && rm -rf /var/lib/apt/lists/* \
+ && mkdir -p /run/sshd
 
-# SSH login fix. Otherwise user is kicked off after login
-RUN sed 's@session\s*required\s*pam_loginuid.so@session optional pam_loginuid.so@g' -i /etc/pam.d/sshd
+RUN useradd --create-home --shell /bin/bash dev \
+ && install -d -m 700 -o dev -g dev /home/dev/.ssh
 
-ENV NOTVISIBLE "in users profile"
-RUN echo "export VISIBLE=now" >> /etc/profile
+RUN printf 'PasswordAuthentication no\nKbdInteractiveAuthentication no\nPermitRootLogin no\n' \
+    > /etc/ssh/sshd_config.d/10-local.conf
 
 EXPOSE 22
-CMD ["/usr/sbin/sshd", "-D"]
-
+CMD ["/usr/sbin/sshd", "-D", "-e"]
 ```
 
-Now enter the following command to build the image:
+## Build, run and connect
 
 ```bash
-$ sudo service docker restart
-$ sudo docker build -t eg_sshd . #please don't forget the dot in this command
+docker build -t sshd-local .
+docker run -d --name sshd-test -p 127.0.0.1:2222:22 sshd-local
 ```
 
-### Step2 (Run)
-
-Now all we need to run this image in a container. Let’s run our image eg_sshd in a container test_sshd.
+Add your **public** key to the running container:
 
 ```bash
-$ sudo docker run -d -P --name test_sshd eg_sshd
-# -d runs container in background and print container ID
-# -P Publish all exposed ports to random ports
-# --name Assign a name to the container
+docker exec -i sshd-test sh -c 'cat > /home/dev/.ssh/authorized_keys && chown dev:dev /home/dev/.ssh/authorized_keys && chmod 600 /home/dev/.ssh/authorized_keys' < ~/.ssh/id_ed25519.pub
+ssh -p 2222 dev@127.0.0.1
 ```
 
-Please note that eg_sshd here is name for your image and test_sshd is name for your container, you can name them anything you like. We all know that default port for ssh service is 22 so let’s find out what host port the container’s port 22 is mapped to:
+`127.0.0.1:` in `-p` keeps the port off your network. The image holds the SSH host keys made when it was built, so do not share or publish it.
+
+When you have finished:
 
 ```bash
-$ sudo docker port test_sshd 22
-0.0.0.0:49154
+docker rm -f sshd-test
+docker rmi sshd-local
 ```
 
-Now we have port number we want to ssh to but still don’t know the ip. Enter the following command in your terminal to reveal ip of your docker daemon.
+## Let your coding agent do it
 
-```bash
-$ ifconfig
-docker0   Link encap:Ethernet  HWaddr 00:00:00:00:00:00
-          inet addr:172.17.42.1  Bcast:0.0.0.0  Mask:255.255.0.0
+```text
+I want to reach a Docker container over SSH.
+
+First, change nothing. Tell me whether Docker is running, which containers and images are involved, and which ports are in use. Then ask what needs SSH, and say if docker exec would do instead.
+
+If SSH is needed, read https://docs.docker.com/reference/cli/docker/container/run/ and the current Ubuntu image tags before writing anything. Do not rely on memory.
+
+Show me the Dockerfile and the commands and wait for my yes. Use key login only, no root login, no password in the Dockerfile, and publish the port on 127.0.0.1 only. Copy only my .pub key. Never read or copy a private key. Do not stop or remove any container or image that you did not create.
+
+At the end, show me docker ps and the output of one command run over SSH.
 ```
 
-For me the ip address was 172.17.42.1. Enter the following code to ssh into your docker container.
+## What this post said in 2016
 
-```bash
-$ ssh root@172.17.42.1 -p 49154
-# The password is `screencast`.
-```
-
-Congrats! you have now sshed into your docker image. Finally you can clean up after your test by stopping and removing the container, and then removing the image.
-
-```bash
-$ sudo docker stop test_sshd
-$ sudo docker rm test_sshd
-$ sudo docker rmi eg_sshd
-```
-
-This tutorial was made with reference of [docker ssh example][docker-ssh-example].
-You can also visit [flux7’s docker tutorial][flux-docker-tutorial] for more knowledge. Please feel free to comment for suggestions.
-
-[install-docker-in-ubuntu]: https://docs.docker.com/engine/installation/linux/ubuntulinux/
-[docker-ssh-example]: https://docs.docker.com/engine/examples/running_ssh_service/
-[flux-docker-tutorial]: http://blog.flux7.com/blogs/docker/docker-tutorial-series-part-1-an-introduction
+It built an image from Docker's own SSH example: set the root password with `chpasswd`, allowed root login, published port 22 on a random host port with `-P`, then found the port with `docker port` and connected. The shape is the same today. The password and root login are the parts to drop. Docker's example page has since been removed.

@@ -1,8 +1,8 @@
 ---
-title: Setup golang in ubuntu 16.04
+title: "Set up Go on Ubuntu"
 categories: linux
 directory: linux
-excerpt: Setup golang in ubuntu 16.04
+excerpt: "Install the current Go on Ubuntu and start a module."
 tags: go, ubuntu
 comments: true
 share: true
@@ -11,54 +11,73 @@ category: ['code-quality']
 cover: "/images/blog/generated/covers/2017-06-07-setup-golang-in-ubuntu-16.04.png"
 thumb: "/images/blog/generated/thumbs/2017-06-07-setup-golang-in-ubuntu-16.04.png"
 use_featured_image: true
+last_modified_at: "2026-12-30T10:00:00+05:45"
 ---
 
-## Install Go 1.8
+> **Rewritten on 30 December 2026.** The 2017 version installed Go 1.8, set `GOPATH` by hand and used Glide. Today you need none of those three.
 
-Installing 1.8 in newer versions of ubuntu is as simple as `sudo apt-get install golang-1.8-go` unless you are running older versions of ubuntu like 16.04. In ubuntu 16.04 you need to use longsleep/golang-backports ppa. You can run following commands to install golang 1.8:
+For the current release, install Go from [go.dev](https://go.dev/doc/install). Ubuntu's own `golang-go` package is older: 1.26 on 26.04 and 1.22 on 24.04. The current release is **Go 1.27.5**. Go [supports a major release](https://go.dev/doc/devel/release) until there are two newer ones.
 
-```sh
-sudo add-apt-repository ppa:longsleep/golang-backports
-sudo apt-get update
-sudo apt-get install golang-go
+## Install
+
+Download the Linux archive for your machine from [go.dev/dl](https://go.dev/dl/). For 64-bit Intel or AMD:
+
+```bash
+curl -LO https://go.dev/dl/go1.27.5.linux-amd64.tar.gz
+sha256sum go1.27.5.linux-amd64.tar.gz   # compare with the download page
+sudo rm -rf /usr/local/go               # removes an earlier install from this method
+sudo tar -C /usr/local -xzf go1.27.5.linux-amd64.tar.gz
 ```
 
-In case you are thinking why I won't use some version manager, I tried using gvm but some bugs made it totally unusable for me. I have not tried it recently if they have fixed those nasty bugs. So for now, I am going to continue without version manager. Besides that I have not been in dire need to manage multiple versions of golang.
-
-## Setting up workspace
-
-Golang developers like to keep all their go code in single workspace. Please refer this [doc](https://golang.org/doc/code.html) to know more about workspace practice of golang devs. You can create workspace as described there with following command:
+Add this to `~/.profile`, then log in again:
 
 ```sh
-mkdir go && cd go && mkdir bin pkg src
+export PATH=$PATH:/usr/local/go/bin:$HOME/go/bin
 ```
 
-## Setting up gopath
+`$HOME/go/bin` is where `go install` puts programs. Check:
 
-Add following to your .zshrc or .bashrc.
-
-```sh
-export PATH=$PATH:$(go env GOPATH)/bin
-export GOPATH=$(go env GOPATH)
+```bash
+go version
 ```
 
-You may need to restart your terminal to see this config in action. Please refer [doc](https://golang.org/doc/code.html) to know more about gopath.
+## Start a project
 
-## Setting up glide
+No special workspace folder is needed. Make a folder anywhere:
 
-Are you used to tools such as Cargo, npm, Composer, Nuget, Pip, Maven, Bundler, or other modern package managers? If so, Glide is the comparable Go tool.
-
-If you have been following this doc throroughly you can easily setup glide with following command:
-
-```sh
-sudo add-apt-repository ppa:masterminds/glide && sudo apt-get update
-sudo apt-get install glide
+```bash
+mkdir hello && cd hello
+go mod init example/hello
 ```
 
-On Ubuntu Zesty (17.04) the package is called `golang-glide`.
+Save this as `main.go`, then run `go run .`:
 
-References:
+```go
+package main
 
-1. <https://github.com/golang/go/wiki/Ubuntu>
-2. <https://golang.org/doc/code.html>
-3. <https://github.com/Masterminds/glide>
+import "fmt"
+
+func main() { fmt.Println("hello") }
+```
+
+Dependencies go in `go.mod` and are handled by the `go` command. See [managing dependencies](https://go.dev/doc/modules/managing-dependencies). Glide's own README now calls it mostly unmaintained.
+
+The project steps were run with Go 1.27.5 on macOS.
+
+## Let your coding agent do it
+
+```text
+Install or upgrade Go on this Ubuntu machine.
+
+First, change nothing. Tell me the Ubuntu version and architecture, every go on my PATH (which -a go) with its version and what installed it (apt, snap, /usr/local/go, mise, asdf or other), go env GOPATH GOBIN GOTOOLCHAIN, and the go and toolchain lines in this project's go.mod.
+
+Read https://go.dev/doc/install and https://go.dev/dl/ for the current release and checksum. Do not rely on memory.
+
+Show me a plan and wait for my yes. If a version manager already manages Go, use it and do not add a second install. Check the checksum before unpacking. Remove only /usr/local/go and only if you are replacing it. Never delete $HOME/go or my source folders. Say which steps need sudo.
+
+At the end, open a new shell and show me which -a go, go version, and the result of go build ./... and go test ./... in this project.
+```
+
+## What this post said in 2017
+
+It used the `longsleep/golang-backports` PPA to get Go 1.8 on Ubuntu 16.04, made a `~/go` workspace with `bin`, `pkg` and `src`, exported `GOPATH`, and installed Glide from another PPA. It skipped version managers because gvm had bugs that made it unusable, and there was no dire need for more than one Go version. Modules replaced the workspace layout and Glide. For more than one version, see [managing Go installations](https://go.dev/doc/manage-install).

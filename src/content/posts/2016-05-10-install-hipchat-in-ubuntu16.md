@@ -11,7 +11,10 @@ category: ['code-quality']
 cover: "/images/blog/generated/covers/2016-05-10-install-hipchat-in-ubuntu16.png"
 thumb: "/images/blog/generated/thumbs/2016-05-10-install-hipchat-in-ubuntu16.png"
 use_featured_image: true
+last_modified_at: "2026-12-30T10:00:00+05:45"
 ---
+
+> **Note, 30 December 2026.** HipChat no longer exists. Atlassian [announced in July 2018](https://www.atlassian.com/blog/developers/new-atlassian-slack-partnership) that it would discontinue it and sold its intellectual property to Slack. For team chat, [Slack has a Linux app](https://slack.com/downloads/linux). Do not run the commands below. They are kept only as a record of 2016.
 
 Upgraded to ubuntu 16.04? chances are high that you have already faced problem while trying to install `hipchat` as steps listed in official site is of no help.
 

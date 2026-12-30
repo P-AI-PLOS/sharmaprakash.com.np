@@ -110,4 +110,4 @@ References:
 [idc-mobile-share]: http://www.idc.com/prodserv/smartphone-os-market-share.jsp
 [wiki-ktm-v-popn]: https://en.wikipedia.org/wiki/Kathmandu
 [coc-nepal]: https://www.facebook.com/clashclannepal/
-[loadshedding-android-app]: https://play.google.com/store/apps/details?id=com.cms.xml&hl=en
+[loadshedding-android-app]: https://web.archive.org/web/20161207164800/https://play.google.com/store/apps/details?id=com.cms.xml

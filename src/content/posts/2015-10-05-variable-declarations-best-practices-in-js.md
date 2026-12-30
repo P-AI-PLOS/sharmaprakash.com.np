@@ -36,7 +36,7 @@ function test() {
 }
 ```
 
-Read more about it: <a href="https://jslinterrors.com/a-is-already-defined" rel="nofollow" target="_blank">already defined variable(jshint)</a>
+Read more about it: <a href="https://eslint.org/docs/latest/rules/no-redeclare" rel="nofollow" target="_blank">already defined variable (ESLint no-redeclare)</a>
 
 ## References
 
