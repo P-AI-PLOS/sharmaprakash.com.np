@@ -12,7 +12,7 @@ export const portfolios = [
     title: "Travelbook",
     subtitle: "Full-stack Rails/React developer — travel experience sharing platform with destination and hotel discovery.",
     coverimage: "/images/portfolios/truemark/travelbook.png",
-    url: "https://travelbook.com/",
+    url: "https://www.truemark.com.np/portfolio/travelbook/",
     filters: ["saas", "mobile"],
   },
   {
@@ -68,7 +68,7 @@ export const portfolios = [
     title: "Love with Food",
     subtitle: "Monthly snack subscription delivering curated, clean-ingredient snacks to subscribers.",
     coverimage: "/images/portfolios/truemark/love-with-food.png",
-    url: "https://lovewithfood.com/",
+    url: "https://www.truemark.com.np/portfolio/love-with-food/",
     filters: ["ecommerce", "saas"],
   },
   {
