@@ -46,19 +46,19 @@ Always-on changes what you can automate. When the agent runs only when your lapt
 
 ### Self-improving
 
-Same pattern as [OpenClaw](/ai/2026-04-23-openclaw-personal-ai-with-system-access/): the agent can create its own skills, which are saved and reused when similar tasks arise. The difference is the deployment context — OpenClaw's skills run on your local machine, Hermes's skills run on the server.
+Same pattern as [OpenClaw](/ai/openclaw-personal-ai-with-system-access/): the agent can create its own skills, which are saved and reused when similar tasks arise. The difference is the deployment context — OpenClaw's skills run on your local machine, Hermes's skills run on the server.
 
 Memory is agent-curated and persistent. Periodic nudges — small scheduled prompts that ask the agent to review and update its memory — keep the memory accurate over time rather than accumulating stale context.
 
 ### MCP-compatible
 
-Hermes implements the Model Context Protocol. Your existing MCP server configurations — the Jira server from [Post 2](/ai/2026-04-19-jira-mcp-server-setup/), the Notion server from [Post 3](/ai/2026-04-20-notion-mcp-server-setup/) — work with Hermes without modification. The MCP layer is the same; you're just connecting a different agent to it.
+Hermes implements the Model Context Protocol. Your existing MCP server configurations — the Jira server from [Post 2](/ai/jira-mcp-server-setup/), the Notion server from [Post 3](/ai/notion-mcp-server-setup/) — work with Hermes without modification. The MCP layer is the same; you're just connecting a different agent to it.
 
 This matters because MCP configurations are the part of your setup that takes real effort to build and test. If Hermes can reuse them, the migration from a Claude Code workflow to a Hermes background workflow is substantially less work.
 
 ### Multi-platform messaging
 
-Hermes connects to Telegram, Discord, and Slack through the same gateway process as [OpenClaw](/ai/2026-04-23-openclaw-personal-ai-with-system-access/). You send instructions from your phone; Hermes executes them on the server and responds in the same chat thread.
+Hermes connects to Telegram, Discord, and Slack through the same gateway process as [OpenClaw](/ai/openclaw-personal-ai-with-system-access/). You send instructions from your phone; Hermes executes them on the server and responds in the same chat thread.
 
 The practical difference: OpenClaw connects to apps on your local machine. Hermes's gateway runs on the server — it's reachable from anywhere, doesn't require your laptop to be running, and can handle incoming requests whether you're awake or not.
 
@@ -96,11 +96,11 @@ Claude Code is your power tool for focused work. Hermes is the background proces
 
 Both self-improve, both use persistent memory, both support multi-platform messaging. The split is device-centric vs. server-centric.
 
-[OpenClaw](/ai/2026-04-23-openclaw-personal-ai-with-system-access/) runs on your machine. It has direct access to your local files, your desktop browser, your local app data. When you close your laptop, OpenClaw stops. It's the right tool when the task requires your machine's resources or your personal accounts.
+[OpenClaw](/ai/openclaw-personal-ai-with-system-access/) runs on your machine. It has direct access to your local files, your desktop browser, your local app data. When you close your laptop, OpenClaw stops. It's the right tool when the task requires your machine's resources or your personal accounts.
 
 Hermes runs on a server. It doesn't have access to your local machine (unless you give it SSH access, which is a separate decision). It runs whether your laptop is open or not. It's the right tool for tasks that need to happen continuously, on a schedule, without requiring your presence.
 
-In a full stack: OpenClaw handles the personal layer (your inbox, your chat, your calendar, your local knowledge). Hermes handles the background processing layer (scheduled data pulls, monitoring, server-side automations). [Paperclip](/ai/2026-04-22-paperclip-managing-ai-agents-like-a-team/) manages them both.
+In a full stack: OpenClaw handles the personal layer (your inbox, your chat, your calendar, your local knowledge). Hermes handles the background processing layer (scheduled data pulls, monitoring, server-side automations). [Paperclip](/ai/paperclip-managing-ai-agents-like-a-team/) manages them both.
 
 ---
 
@@ -137,8 +137,8 @@ This is the last post in the AI Tooling for Developers series. The series covere
 
 Two posts worth reading next:
 
-**[Choosing Your AI Stack](/ai/2026-04-25-token-vs-subscription-ai-pricing/)** — the model and pricing decisions that affect all of these tools. Which provider, which tier, when to use API credits vs. subscriptions, and how to estimate costs before you're surprised by the bill.
+**[Choosing Your AI Stack](/ai/token-vs-subscription-ai-pricing/)** — the model and pricing decisions that affect all of these tools. Which provider, which tier, when to use API credits vs. subscriptions, and how to estimate costs before you're surprised by the bill.
 
-**[The Parallel Developer](/ai/2026-04-13-why-agentic-coding/)** — the coding workflow that these tools plug into. The day-to-day practice of working with agents in the coding context, not just the infrastructure around them.
+**[The Parallel Developer](/ai/why-agentic-coding/)** — the coding workflow that these tools plug into. The day-to-day practice of working with agents in the coding context, not just the infrastructure around them.
 
 The tools in this series are all real, all open-source, and all actively developed. Pick the ones that match where you are in the stack and what you're trying to automate. Start with one, understand the costs, and add the next layer when the first one is working well.

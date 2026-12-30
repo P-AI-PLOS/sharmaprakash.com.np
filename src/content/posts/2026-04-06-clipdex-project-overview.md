@@ -24,7 +24,7 @@ tags:
   - postgres
 ---
 
-> **Prerequisites.** This series assumes you've read [*uv: the 2026 Python toolchain*](/uv-2026/why-uv-exists/) for the toolchain and [*Python Monorepos in 2026*](/python-monorepo-2026/) for the repo layout. Each post stands alone if you skim those — but the `uv sync` + workspace mental model is the floor we build on.
+> **Prerequisites.** This series assumes you've read [*uv: the 2026 Python toolchain*](/technical-notes/why-uv-exists/) for the toolchain and [*Python Monorepos in 2026*](/series/python-monorepo-2026/) for the repo layout. Each post stands alone if you skim those — but the `uv sync` + workspace mental model is the floor we build on.
 
 There's a podcast channel I keep going back to — [@TheDoersglobal](https://www.youtube.com/@TheDoersglobal) on YouTube — long-form conversations with founders and operators. (I'll call it *our reference channel* from here on; the tool is dataset-agnostic, swap your own in.)
 
@@ -83,7 +83,7 @@ I'll keep this honest. For each piece there's a why and a *why-not-X*. If you di
 
 ### `uv` workspaces (vs Poetry, vs raw venv)
 
-The whole repo is a single `uv` workspace. Three Python packages (`ingest`, `enrich`, `api`) plus a shared schema package, all in one tree, one lockfile, one `uv sync`. Poetry would work, but it's slower and the workspace ergonomics are weaker — I covered the head-to-head in [*uv vs the old stack*](/uv-2026/uv-vs-the-old-stack/). Raw venv per-package would mean four lockfiles drifting apart. With `uv` workspaces, when `shared-schema` changes its `BaseModel`, both `enrich` and `api` rebuild against the same version. That's the whole point.
+The whole repo is a single `uv` workspace. Three Python packages (`ingest`, `enrich`, `api`) plus a shared schema package, all in one tree, one lockfile, one `uv sync`. Poetry would work, but it's slower and the workspace ergonomics are weaker — I covered the head-to-head in [*uv vs the old stack*](/technical-notes/uv-vs-the-old-stack/). Raw venv per-package would mean four lockfiles drifting apart. With `uv` workspaces, when `shared-schema` changes its `BaseModel`, both `enrich` and `api` rebuild against the same version. That's the whole point.
 
 ### FastAPI (vs Flask, vs Django)
 

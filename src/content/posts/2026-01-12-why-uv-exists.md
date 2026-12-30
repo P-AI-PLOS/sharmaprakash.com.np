@@ -110,7 +110,7 @@ uv is one statically-linked Rust binary. Inside that binary:
 - A native lockfile (`uv.lock`) with hashes, source URLs, and resolution context. Reproducible across machines and Python versions.
 - A Python version manager — `uv python install 3.12` pulls a [python-build-standalone](https://github.com/astral-sh/python-build-standalone) build. No more "install pyenv to install Python to install uv to install your project."
 - `uv tool install` for global CLIs — same mental model as pipx, faster, with a shared cache.
-- A pip-compatible CLI (`uv pip install`, `uv pip compile`) so you can drop it into existing workflows without changing anything else. *More on this in [Migrating to uv from pip + venv + requirements.txt](/migrating-to-uv-from-pip/) — Post 4.*
+- A pip-compatible CLI (`uv pip install`, `uv pip compile`) so you can drop it into existing workflows without changing anything else. *More on this in [Migrating to uv from pip + venv + requirements.txt](/technical-notes/migrating-to-uv-from-pip/) — Post 4.*
 
 *From pip:* the things you reach for separately — pip, venv, pip-tools, pipx, pyenv — are all subcommands of one binary now. The verbs you know mostly still work; `uv pip install -r requirements.txt` does exactly what `pip install -r requirements.txt` did, only faster and with shared cache.
 

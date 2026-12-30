@@ -143,9 +143,9 @@ The structure was always the right call. Now it has a faster multiplier.
 
 ## Where to go from here
 
-If you haven't set up your `.claude` folder yet, [Configure Your AI Coding Environment](/ai/2026-04-08-two-configuration-layers-ai-developer/) is the prerequisite — global rules, project rules, hooks, and permissions in one place.
+If you haven't set up your `.claude` folder yet, [Configure Your AI Coding Environment](/ai/two-configuration-layers-ai-developer/) is the prerequisite — global rules, project rules, hooks, and permissions in one place.
 
-For the broader agent ecosystem beyond your coding IDE — MCP servers, CLI tradeoffs, token cost accounting, and more — [AI Tooling for Developers](/ai/2026-04-18-mcp-vs-cli-token-cost/) is the next stop.
+For the broader agent ecosystem beyond your coding IDE — MCP servers, CLI tradeoffs, token cost accounting, and more — [AI Tooling for Developers](/ai/mcp-vs-cli-token-cost/) is the next stop.
 
 The tools referenced in this series:
 - **Git worktrees** — `git worktree --help`

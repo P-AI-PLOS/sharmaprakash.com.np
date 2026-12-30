@@ -17,7 +17,7 @@ Parts 4 through 9 of this series showed you the **shape** of a useful `design.md
 
 The site you're reading right now is built with Astro, Tailwind v4 and a small set of React islands. The `design.md` at the repo root is 430 lines, in active use by every PR (and every agent session) since the rebuild. The full file is here:
 
-[github.com/poudelprakash/personal_blog_2026/blob/main/design.md][repo-design-md]
+[github.com/P-AI-PLOS/sharmaprakash.com.np/blob/main/design.md][repo-design-md]
 
 This post is a tour of that file. Section by section: what I wrote, why I wrote it, what stuck after six months of use, and the two or three lines I would change if I were starting over.
 
@@ -412,7 +412,7 @@ If you've read the series to here and still feel "but I don't know what mine sho
 
 The file is here, MIT-licensed, in active use: [design.md on GitHub][repo-design-md]. The `git log` is also instructive — every meaningful design decision in the last six months left a fingerprint there.
 
-[repo-design-md]: https://github.com/poudelprakash/personal_blog_2026/blob/main/design.md
+[repo-design-md]: https://github.com/P-AI-PLOS/sharmaprakash.com.np/blob/main/design.md
 
 The next time you open a fresh agent session in your own codebase, the question isn't "should I write a design.md." You should. The question is "which section should I write first." Pick the one your last bad PR would have prevented. Write fifty lines. Commit. Repeat.
 

@@ -14,7 +14,7 @@ use_featured_image: true
 last_modified_at: "2026-05-01T10:00:00+05:45"
 ---
 
-> Assumes you've read [`uv-2026`](/technical-notes/why-uv-exists/) (for the toolchain) and [`python-monorepo-2026`](/technical-notes/python-monorepo-why-now/) (for the layout) — though this post stands alone if you skim those concepts.
+> Assumes you've read [`uv-2026`](/technical-notes/why-uv-exists/) (for the toolchain) and [`python-monorepo-2026`](/technical-notes/python-monorepo-with-uv-workspaces/) (for the layout) — though this post stands alone if you skim those concepts.
 
 Last week in [*Building an AI Podcast Index: the project, the stack, and what you'll have at the end*](/technical-notes/clipdex-project-overview/) I walked through the demo and the stack. The pipeline starts in one place: getting transcripts onto disk, with timestamps, without violating anyone's terms of service.
 
@@ -273,7 +273,7 @@ def _parse_vtt(path: Path, video_id: str) -> Iterator[TranscriptSegment]:
 
 On a real 30-minute episode this took the segment count from 4,773 to 2,387 — roughly halved, and every remaining segment is one actual line of dialogue with a usable timestamp. That's the shape post 6's search needs.
 
-`TranscriptSegment` is a Pydantic model in `packages/shared-schema/` (per [`python-monorepo-2026` post 3](/technical-notes/pydantic-to-typescript-shared-schema/)). Defining it once and sharing across ingest, API, and frontend is the whole reason the monorepo exists.
+`TranscriptSegment` is a Pydantic model in `packages/shared-schema/` (per [`python-monorepo-2026` post 3](/technical-notes/pydantic-to-typescript-codegen/)). Defining it once and sharing across ingest, API, and frontend is the whole reason the monorepo exists.
 
 ```python title="packages/shared-schema/src/clipdex_schema/transcripts.py"
 from typing import Literal

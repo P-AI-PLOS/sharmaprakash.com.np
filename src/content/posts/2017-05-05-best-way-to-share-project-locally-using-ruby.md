@@ -111,8 +111,7 @@ This ip can be obtained with `ifconfig` command on mac,linux. (Try `ip a` if `if
 2. Your team member has to serve and you have to clone to get changes back to your machine.
 
 You may want to look at this article for complete access including push:
-<a href="http://railsware
-.com/blog/2013/09/19/taming-the-git-daemon-to-quickly-share-git-repository/" rel="nofollow" target="_blank">Git daemon to quickly share git repo</a>
+<a href="http://railsware.com/blog/2013/09/19/taming-the-git-daemon-to-quickly-share-git-repository/" rel="nofollow" target="_blank">Git daemon to quickly share git repo</a>
 
 Have you tried this before? How do you share your code with non-core project member. Please feel free to comment below:
 

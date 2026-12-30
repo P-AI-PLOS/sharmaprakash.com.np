@@ -225,4 +225,4 @@ Zero permission prompts for the routine work. One prompt for the action that des
 
 ## Coming next
 
-[Not on Claude? The Cross-Tool Configuration Guide](/ai/2026-04-12-cross-tool-configuration-guide/) — how the same concepts map to Cursor, GitHub Copilot, Windsurf, and Aider, with a table covering every major tool, plus the Windows and Linux paths that differ from macOS.
+[Not on Claude? The Cross-Tool Configuration Guide](/ai/cross-tool-configuration-guide/) — how the same concepts map to Cursor, GitHub Copilot, Windsurf, and Aider, with a table covering every major tool, plus the Windows and Linux paths that differ from macOS.

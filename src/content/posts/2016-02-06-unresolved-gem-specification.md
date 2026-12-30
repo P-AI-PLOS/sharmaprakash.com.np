@@ -95,7 +95,7 @@ Friend: But that is not permanent solution, why don't you run commands along wit
 
 Me: I don't like typing extra words! Hey, let's find out a way where we can leave this hassle to bundler but we won't need to type `bundle exec` everytime! 
 
-Friend: I have heard about a plugin for `rbenv` that saves us from having to enter `bundle exec` inside a folder having `Gemfile`. It's name is [rbenv-bundler](rbenv-bundler). Let's try out. Here I found the installation instructions:
+Friend: I have heard about a plugin for `rbenv` that saves us from having to enter `bundle exec` inside a folder having `Gemfile`. It's name is [rbenv-bundler](https://github.com/carsomyr/rbenv-bundler). Let's try out. Here I found the installation instructions:
 
 ```bash
 # install plugin
@@ -117,8 +117,8 @@ Happy Learning! :)
 
 References:
 
-1. [Jekyll issues: jekyll broke after upgrade](jekyll-broke-after-upgrade)
-2. [rbenv-bundler plugin](rbenv-bundler)
+1. [Jekyll issues: jekyll broke after upgrade](https://github.com/jekyll/jekyll/issues/3084)
+2. [rbenv-bundler plugin](https://github.com/carsomyr/rbenv-bundler)
 
 [jekyll-broke-after-upgrade]: https://github.com/jekyll/jekyll/issues/3084
 [rbenv-bundler]: https://github.com/carsomyr/rbenv-bundler.git 

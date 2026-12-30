@@ -48,7 +48,7 @@ If the same question is answered differently in `CLAUDE.md`, in `design.md`, and
 
 **One canonical answer per question.** Fewer answers, not more rules. If there are two valid patterns in your codebase, the rules file can't fix that. You have to fix the codebase first — make one pattern win — and then the rule that refers to it becomes enforceable.
 
-This is why the [Agent-Ready React series](/ai/2026-05-07-why-legacy-react-confuses-ai-agents/) starts with shaping the codebase before touching the rules file. Rules work when there's one truth in the code they can point at.
+This is why the [Agent-Ready React series](/ai/why-legacy-react-confuses-ai-agents/) starts with shaping the codebase before touching the rules file. Rules work when there's one truth in the code they can point at.
 
 ---
 
@@ -217,4 +217,4 @@ The goal is a rules file you can read in two minutes that covers the decisions t
 
 ## Coming next
 
-[Hooks That Pay for Themselves](/ai/2026-04-10-hooks-that-pay-for-themselves/) — the `SessionStart`, `PreToolUse`, and `PostToolUse` hooks that give your agent instant orientation at zero cost. We'll look at the concrete hooks worth writing and the cost calculation that makes them worth the ten minutes to set up.
+[Hooks That Pay for Themselves](/ai/hooks-that-pay-for-themselves/) — the `SessionStart`, `PreToolUse`, and `PostToolUse` hooks that give your agent instant orientation at zero cost. We'll look at the concrete hooks worth writing and the cost calculation that makes them worth the ten minutes to set up.

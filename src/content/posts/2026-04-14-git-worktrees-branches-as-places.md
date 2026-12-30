@@ -193,4 +193,4 @@ Or just name it explicitly. The muscle memory builds fast. By the third worktree
 
 ## Coming next
 
-[Part 3: OpenSpec — Write the Contract Before the Code](/ai/2026-04-15-openspec-contract-before-code/) covers the three-command workflow that turns vague tasks into machine-readable specs before a single line of code is written. It's the layer between "here's a GitHub issue" and "here's working code" — and skipping it is where most agentic sessions go wrong.
+[Part 3: OpenSpec — Write the Contract Before the Code](/ai/openspec-contract-before-code/) covers the three-command workflow that turns vague tasks into machine-readable specs before a single line of code is written. It's the layer between "here's a GitHub issue" and "here's working code" — and skipping it is where most agentic sessions go wrong.

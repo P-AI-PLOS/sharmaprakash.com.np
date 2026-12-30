@@ -808,4 +808,4 @@ Write it once. Update it 4–6 times a year. Every primary CTA the agent writes 
 
 **A real working example.** This site is built on Tailwind v4; its [`design.md`][repo-design-md] is in active use and follows the same shape as the template above (without shadcn — the primitives are hand-rolled, but the rules and structure are identical). Part 12 of this series walks through it section by section with the decisions behind each choice.
 
-[repo-design-md]: https://github.com/poudelprakash/personal_blog_2026/blob/main/design.md
+[repo-design-md]: https://github.com/P-AI-PLOS/sharmaprakash.com.np/blob/main/design.md

@@ -51,7 +51,7 @@ b1c2d3e feat: add beads export command
 
 ### Closed tasks from beads
 
-If you're using [beads for local task tracking](/ai/2026-04-16-beads-local-first-task-graph/), closed tasks give you the human-readable work items that correspond to these commits. Beads stores issues as newline-delimited JSON:
+If you're using [beads for local task tracking](/ai/beads-local-first-task-graph/), closed tasks give you the human-readable work items that correspond to these commits. Beads stores issues as newline-delimited JSON:
 
 ```bash
 # All tasks closed since the last release date

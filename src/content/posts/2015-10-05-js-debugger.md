@@ -23,7 +23,7 @@ Previously, probably influenced by my past habit with php of printing everything
 
 ## Debugger
 
->The `debugger` statement is used to tell the JavaScript engine to open a debugger if one is available and treat the statement as a breakpoint. <a href=http://es5.github.com/#x12.15 rel="nofollow" target="_blank">ES5 12.15</a>
+>The `debugger` statement is used to tell the JavaScript engine to open a debugger if one is available and treat the statement as a breakpoint. <a href=https://es5.github.io/#x12.15 rel="nofollow" target="_blank">ES5 12.15</a>
 
 As mentioned above, your code will stop at `debugger` if your console is open in browser. Then you can use console for debugging purposes. But can you guess what will happen if you push your code containing debugger? It is probably the worst way you can show your carelessness.
 

@@ -117,7 +117,7 @@ uv sync --no-dev     # production install, no dev tools
 
 Delete `requirements*.txt` once the team is comfortable — or keep them as exported artifacts via the hybrid pattern above.
 
-For **new projects**, skip the migration step entirely and start at `uv init` — covered in [Starting a new Python project in 2026 with uv](/blog/new-python-project-2026/).
+For **new projects**, skip the migration step entirely and start at `uv init` — covered in [Starting a new Python project in 2026 with uv](/technical-notes/new-python-project-2026/).
 
 ## The pip-tools shop
 

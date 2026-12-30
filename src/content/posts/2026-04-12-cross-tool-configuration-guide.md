@@ -134,7 +134,7 @@ For rules-file behaviour, Aider reads `CONVENTIONS.md` (or any file you pass wit
 
 `AGENTS.md` at the repository root is a newer convention, initially popularised by OpenAI's Codex and increasingly recognised by Hermes and other agent runtimes. If your tool doesn't have a specifically named config file, `AGENTS.md` is the emerging neutral ground.
 
-The format is the same as `CLAUDE.md`. The five-section structure from [Writing CLAUDE.md That Agents Actually Follow](/ai/2026-04-09-writing-claude-md-agents-follow/) applies identically: stack overview, where things live, conventions, before-you-touch-read-this table, and what not to do.
+The format is the same as `CLAUDE.md`. The five-section structure from [Writing CLAUDE.md That Agents Actually Follow](/ai/writing-claude-md-agents-follow/) applies identically: stack overview, where things live, conventions, before-you-touch-read-this table, and what not to do.
 
 Some teams maintain both `CLAUDE.md` and `AGENTS.md` as symlinks to the same file. This is valid and avoids duplication when multiple tools are in use on the same codebase.
 
@@ -188,8 +188,8 @@ This series covered the foundation: the two configuration layers, writing rules 
 
 Two places to go next:
 
-**[The Parallel Developer series](/ai/2026-04-13-why-agentic-coding/)** — once your environment is configured, the next unlock is running multiple features in flight simultaneously using git worktrees, OpenSpec, and Beads. The configuration you've set up here is a prerequisite for that workflow.
+**[The Parallel Developer series](/ai/why-agentic-coding/)** — once your environment is configured, the next unlock is running multiple features in flight simultaneously using git worktrees, OpenSpec, and Beads. The configuration you've set up here is a prerequisite for that workflow.
 
-**[Agent-Ready React](/ai/2026-05-07-why-legacy-react-confuses-ai-agents/)** — if you're working in a React codebase, this series covers the codebase-shaping work that makes the configuration layer actually effective. Rules files are the last step; this series covers the first two.
+**[Agent-Ready React](/ai/why-legacy-react-confuses-ai-agents/)** — if you're working in a React codebase, this series covers the codebase-shaping work that makes the configuration layer actually effective. Rules files are the last step; this series covers the first two.
 
 The configuration you've built this week will outlast every model update and every tool version bump. The principles don't change. The files do.

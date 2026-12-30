@@ -14,7 +14,7 @@ series: ai-coding-setup
 seriesOrder: 1
 ---
 
-> **Series note:** This series is a prerequisite for [Agent-Ready React](/ai/2026-05-07-why-legacy-react-confuses-ai-agents/) and [The Parallel Developer](/ai/2026-04-13-why-agentic-coding/) series. If you're starting from scratch, you're in the right place.
+> **Series note:** This series is a prerequisite for [Agent-Ready React](/ai/why-legacy-react-confuses-ai-agents/) and [The Parallel Developer](/ai/why-agentic-coding/) series. If you're starting from scratch, you're in the right place.
 
 You spend a week configuring Claude Code on project A. Stack overview, conventions, the "never do X" list, pointers to your design system. The agent starts producing consistent, on-pattern code. You feel the difference.
 
@@ -85,7 +85,7 @@ The project layer is for **the codebase and the team** — things that are true 
 - A "before you touch X, read Y" reference table. This is the highest-value section in most rules files. Point at `design.md`, `MIGRATIONS.md`, `architecture.md` — the detailed documents that would bloat `CLAUDE.md` if included directly.
 - Things to NOT do. Short, opinionated. Enforced by tooling where possible.
 
-**`.claude/settings.json`** (committed) should contain permissions the whole team needs. `Bash(npm run *)`, `Bash(pnpm *)`, `Bash(git status)`. This is what stops your teammate from getting 40 permission prompts in their first session. More on this in [Post 4 of this series](/ai/2026-04-11-project-settings-permissions-team-sharing/).
+**`.claude/settings.json`** (committed) should contain permissions the whole team needs. `Bash(npm run *)`, `Bash(pnpm *)`, `Bash(git status)`. This is what stops your teammate from getting 40 permission prompts in their first session. More on this in [Post 4 of this series](/ai/project-settings-permissions-team-sharing/).
 
 **`.claude/settings.local.json`** (gitignored) is where personal overrides live. API keys, personal model preferences that differ from the team default, anything that shouldn't land in the repo.
 
@@ -152,10 +152,10 @@ Ask once, then proceed. I prefer a decision over a question.
 
 That's it. Twenty lines. The agent now knows who you are and how you like to work, on every project, from the first session.
 
-The rest — project-specific context, team permissions, topic-specific rules — goes into the project layer. Building that out well is what the rest of this series is about. See [The Agentic Developer's Field Guide](/ai/2026-04-07-agentic-developer-field-guide/) for the broader picture of how these configuration layers fit into a full agentic workflow.
+The rest — project-specific context, team permissions, topic-specific rules — goes into the project layer. Building that out well is what the rest of this series is about. See [The Agentic Developer's Field Guide](/ai/agentic-developer-field-guide/) for the broader picture of how these configuration layers fit into a full agentic workflow.
 
 ---
 
 ## Coming next
 
-[Writing CLAUDE.md That Agents Actually Follow](/ai/2026-04-09-writing-claude-md-agents-follow/) — why long rules files make agents less consistent, and the structure that actually works. We'll walk through a before/after on a bloated rules file and show how the `rules/*.md` layering keeps things sane.
+[Writing CLAUDE.md That Agents Actually Follow](/ai/writing-claude-md-agents-follow/) — why long rules files make agents less consistent, and the structure that actually works. We'll walk through a before/after on a bloated rules file and show how the `rules/*.md` layering keeps things sane.

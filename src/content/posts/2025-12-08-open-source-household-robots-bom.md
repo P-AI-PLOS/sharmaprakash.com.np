@@ -43,8 +43,8 @@ Prices are the projects' own figures, in US dollars, checked on 29 November 2026
 | [Valetudo](#valetudo) | Vacuum firmware add-on | Free + a supported vacuum | n/a | Apache-2.0 | Easy to hard | Active (2026.10.0) |
 | [Reachy Mini](#reachy-mini) | Desktop companion | $399 / $499 kit | n/a (sold as kit) | Apache-2.0 / CC BY-SA-NC | 2–3 h | Shipping |
 | [Berkeley Humanoid Lite](#berkeley-humanoid-lite) | Humanoid | Under $5,000 | Yes | MIT / CC BY-SA 4.0 | Advanced | Last push Mar 2026 |
-| [LeRobot](#lerobot) | Software | Free | n/a | Apache-2.0 | `pip install` | Active (v0.7.0) |
-| [HomeRobot](#homerobot) | Software | Free | n/a | MIT | Research stack | Dormant since Jun 2024 |
+| [LeRobot](https://github.com/huggingface/lerobot) | Software | Free | n/a | Apache-2.0 | `pip install` | Active (v0.7.0) |
+| [HomeRobot](https://github.com/facebookresearch/home-robot) | Software | Free | n/a | MIT | Research stack | Dormant since Jun 2024 |
 
 One project I looked at is not in the table. Arctos MX1 has only [a firmware repository](https://github.com/arctosrobotics/MX1-esp32-firmware) with four commits and no licence, price or BOM I could read, so it is too thin to recommend yet.
 

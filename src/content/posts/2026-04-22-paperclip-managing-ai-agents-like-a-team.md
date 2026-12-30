@@ -71,8 +71,8 @@ This is more reliable than a cron job calling a script, because Paperclip applie
 Paperclip isn't tied to any single AI provider or agent framework. It works with:
 
 - **Claude** (via Anthropic API — this is the obvious one for most readers)
-- **[OpenClaw](/ai/2026-04-23-openclaw-personal-ai-with-system-access/)** (covered in Post 6)
-- **[Hermes Agent](/ai/2026-04-24-hermes-self-improving-agents-cheap-infrastructure/)** (covered in Post 7)
+- **[OpenClaw](/ai/openclaw-personal-ai-with-system-access/)** (covered in Post 6)
+- **[Hermes Agent](/ai/hermes-self-improving-agents-cheap-infrastructure/)** (covered in Post 7)
 - **Cursor** (the editor, via its agent mode)
 - **HTTP webhooks** — any agent that can make or receive HTTP calls
 - **Bash scripts** — a cron-triggered script becomes a "Paperclip employee" with a budget and audit log

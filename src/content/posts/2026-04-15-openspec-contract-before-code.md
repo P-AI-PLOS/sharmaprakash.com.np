@@ -142,7 +142,7 @@ The cost of fixing a spec is minutes. The cost of fixing code that implements th
 
 ## Step 3: Apply
 
-`/opsx:apply` reads the approved spec and implements it. Each task in `tasks.md` becomes a bead (covered in [Part 4](/ai/2026-04-16-beads-local-first-task-graph/)) and each bead becomes a commit.
+`/opsx:apply` reads the approved spec and implements it. Each task in `tasks.md` becomes a bead (covered in [Part 4](/ai/beads-local-first-task-graph/)) and each bead becomes a commit.
 
 The agent now has:
 - The problem statement (from `proposal.md`)
@@ -171,4 +171,4 @@ OpenSpec is available at [openspec.dev](https://openspec.dev). The `/opsx:` comm
 
 ## Coming next
 
-[Part 4: Beads — A Local-First Task Graph for Developers and AI Agents](/ai/2026-04-16-beads-local-first-task-graph/) covers the tool that turns the `tasks.md` checklist into a queryable, dependency-aware task graph. `bd ready` returns exactly what's unblocked right now — for you and for the agent.
+[Part 4: Beads — A Local-First Task Graph for Developers and AI Agents](/ai/beads-local-first-task-graph/) covers the tool that turns the `tasks.md` checklist into a queryable, dependency-aware task graph. `bd ready` returns exactly what's unblocked right now — for you and for the agent.

@@ -14,9 +14,9 @@ series: clipdex
 seriesOrder: 3
 ---
 
-> Assumes you've read [`uv-2026`](/blog/why-uv-exists/) (for the toolchain) and [`python-monorepo-2026`](/blog/python-monorepo-2026-why/) (for the layout) — though each post stands alone if you skim those concepts.
+> Assumes you've read [`uv-2026`](/technical-notes/why-uv-exists/) (for the toolchain) and [`python-monorepo-2026`](/technical-notes/python-monorepo-with-uv-workspaces/) (for the layout) — though each post stands alone if you skim those concepts.
 
-[Post 2 — Ingesting YouTube transcripts honestly](/blog/ingesting-youtube-transcripts/) ended with rows in `transcript_segments`: `(video_id, seq, start_ms, end_ms, text, source)`. Useful, but inert. To search by guest, filter by topic, or generate questions grounded in what someone *actually said*, the transcripts need structure.
+[Post 2 — Ingesting YouTube transcripts honestly](/technical-notes/ingesting-youtube-transcripts/) ended with rows in `transcript_segments`: `(video_id, seq, start_ms, end_ms, text, source)`. Useful, but inert. To search by guest, filter by topic, or generate questions grounded in what someone *actually said*, the transcripts need structure.
 
 This post turns raw segments into three Pydantic models — `GuestMention`, `Topic`, `Quote` — using Claude with hand-rolled JSON-schema prompting, a Haiku triage pass that gates the more expensive Sonnet extraction, prompt caching on the system block, and a single retry that feeds the validation error back to the model. No `instructor`, no LangChain, no magic — every line you can read and reason about.
 
@@ -24,7 +24,7 @@ The package lives at `packages/enrich/src/clipdex_enrich/`. Run it with `task en
 
 ## The extraction targets
 
-Three categories, three models, one container. They live in `packages/shared-schema/` so the FastAPI side and the codegen'd TypeScript types on the React side both pull from the same source (the killer argument from [the monorepo series](/blog/python-monorepo-2026-shared-schema/)).
+Three categories, three models, one container. They live in `packages/shared-schema/` so the FastAPI side and the codegen'd TypeScript types on the React side both pull from the same source (the killer argument from [the monorepo series](/technical-notes/pydantic-to-typescript-codegen/)).
 
 ```python title="packages/shared-schema/src/clipdex_schema/enrich.py"
 from pydantic import BaseModel, Field
@@ -60,7 +60,7 @@ class Extraction(BaseModel):
 
 A few things worth pointing out:
 
-- **`confidence` everywhere.** The LLM is asked to self-grade. That number is what [post 4](/blog/guest-entity-resolution/) uses to decide whether a `GuestMention` is auto-merged or sent through fuzzy matching.
+- **`confidence` everywhere.** The LLM is asked to self-grade. That number is what [post 4](/technical-notes/guest-entity-resolution/) uses to decide whether a `GuestMention` is auto-merged or sent through fuzzy matching.
 - **`segment_ids` instead of free-form citations.** The model points at the transcript row, not a copy of the text. Cheaper, verifiable, and lets us reconstruct the source on demand.
 - **`speaker` is a free string, not an enum.** Early drafts had `Literal["host", "guest"]`, but real transcripts don't carry speaker labels — the model would just guess. Letting it return `None` when unsure (or a name when explicit) is more honest. Post 4 cleans this up.
 - **No `id` fields.** Postgres assigns those on insert. The model's job is to extract; the worker's job is to persist.
@@ -160,7 +160,7 @@ Two things worth flagging:
 - **The prompt biases toward `yes`.** Early drafts ("does this chunk introduce a guest?") were too narrow and dropped substantive topic chunks that happened not to have an intro. The current prompt only filters obvious garbage — and "obvious" is doing real work. A test clip of a 36-segment interview turned out to be mostly the words "winter special" repeating over corrupted captions; Haiku correctly said `no` and we saved a Sonnet call on noise.
 - **`max_tokens=8`.** We need one word. Capping output forces the model to commit instead of monologuing.
 
-The model IDs come from `settings.py` (`model_cheap = "claude-haiku-4-5"`, `model_smart = "claude-sonnet-4-6"`) so swapping providers is a one-line change. The proper provider-switching adapter lands in [post 5](/blog/provider-switching-llm-client/); for post 3, a thin direct SDK call is fine.
+The model IDs come from `settings.py` (`model_cheap = "claude-haiku-4-5"`, `model_smart = "claude-sonnet-4-6"`) so swapping providers is a one-line change. The proper provider-switching adapter lands in [post 5](/technical-notes/provider-switching-llm-client/); for post 3, a thin direct SDK call is fine.
 
 ## Schema-first extraction with `tool_use`
 
@@ -356,7 +356,7 @@ CREATE TABLE IF NOT EXISTS enriched_videos (
 );
 ```
 
-The `_raw` suffix is deliberate. These are raw mentions — same person, multiple spellings, occasional invented entities. [Post 4](/blog/guest-entity-resolution/) turns `guests_raw` into a canonical `guests` table with stable IDs and an alias index. Same idea will eventually apply to topics. Quotes mostly don't need resolution.
+The `_raw` suffix is deliberate. These are raw mentions — same person, multiple spellings, occasional invented entities. [Post 4](/technical-notes/guest-entity-resolution/) turns `guests_raw` into a canonical `guests` table with stable IDs and an alias index. Same idea will eventually apply to topics. Quotes mostly don't need resolution.
 
 ## Prompt caching: the numbers
 
@@ -367,7 +367,7 @@ For a 60-minute episode chunked into ~13 windows, that's:
 - **Without caching**: 13 × 1,200 = 15,600 system tokens at full input price.
 - **With caching**: 1,200 × 1.25 + 12 × 1,200 × 0.1 = 1,500 + 1,440 = 2,940 token-equivalents. Around 5× cheaper on the system block.
 
-The Anthropic response includes `usage.cache_creation_input_tokens` and `usage.cache_read_input_tokens` on every call. Log them; the savings show up immediately and they're how you justify the cache invalidation logic in [post 5](/blog/provider-switching-llm-client/).
+The Anthropic response includes `usage.cache_creation_input_tokens` and `usage.cache_read_input_tokens` on every call. Log them; the savings show up immediately and they're how you justify the cache invalidation logic in [post 5](/technical-notes/provider-switching-llm-client/).
 
 ## What's not here
 
@@ -382,7 +382,7 @@ A few things I deliberately didn't build into this pass:
 
 By the end of an enrich run, three tables are populated, plus an `enriched_videos` progress row per video. The next problem is that `guests_raw` is full of variant spellings of the same person — *Akit*, *Akit Adhikari*, *Aakkit A.* — and querying it directly is misleading. Resolving raw mentions into canonical entities with stable IDs is its own problem, and it doesn't belong inside the extraction loop.
 
-That's [post 4 — Entity resolution: who is this guest?](/blog/guest-entity-resolution/).
+That's [post 4 — Entity resolution: who is this guest?](/technical-notes/guest-entity-resolution/).
 
 *Full source: [github.com/poudelprakash/clipdex](https://github.com/poudelprakash/clipdex) (tag `series3-post3`).*
 

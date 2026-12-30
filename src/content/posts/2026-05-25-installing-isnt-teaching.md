@@ -93,7 +93,7 @@ I did not write a hook. I did not write a skill. I did not write a subagent. I p
 
 ## The cheapest layer, again
 
-Regular readers will recognize the shape. This is [the same rule as the subagent I deleted](/posts/the-subagent-i-deleted): *pick the lightest layer that catches the rule.*
+Regular readers will recognize the shape. This is [the same rule as the subagent I deleted](/ai/the-subagent-i-deleted/): *pick the lightest layer that catches the rule.*
 
 For my own brain, the layers go something like:
 

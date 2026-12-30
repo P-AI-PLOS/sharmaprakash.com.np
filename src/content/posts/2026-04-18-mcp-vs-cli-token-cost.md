@@ -18,7 +18,7 @@ You added four MCP servers to your Claude setup — Jira, Notion, GitHub, and a 
 
 The answer is invisible unless you know where to look: every single request now ships thousands of tokens of tool schema before your actual prompt even starts. You didn't add workload. You added overhead.
 
-This post is about understanding that overhead, when MCP is worth it, and when a plain CLI call is the right move. If you're building toward the kind of setup described in [The Agentic Developer's Field Guide](/ai/2026-04-07-agentic-developer-field-guide/), this decision matters from day one.
+This post is about understanding that overhead, when MCP is worth it, and when a plain CLI call is the right move. If you're building toward the kind of setup described in [The Agentic Developer's Field Guide](/ai/agentic-developer-field-guide/), this decision matters from day one.
 
 ---
 

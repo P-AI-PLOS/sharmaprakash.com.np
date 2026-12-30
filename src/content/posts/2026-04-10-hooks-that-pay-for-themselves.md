@@ -244,4 +244,4 @@ The highest-leverage ten lines you'll write this week are the SessionStart hook 
 
 ## Coming next
 
-[Project Settings, Permissions, and Team Sharing](/ai/2026-04-11-project-settings-permissions-team-sharing/) — the three files that control what Claude Code is allowed to do, what your team shares, and how to stop the permission prompts that break every session flow.
+[Project Settings, Permissions, and Team Sharing](/ai/project-settings-permissions-team-sharing/) — the three files that control what Claude Code is allowed to do, what your team shares, and how to stop the permission prompts that break every session flow.

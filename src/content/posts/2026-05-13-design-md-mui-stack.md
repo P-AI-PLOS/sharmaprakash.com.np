@@ -841,4 +841,4 @@ Once `design.md` is in this shape, the next time an agent opens your repo to add
 
 **A real working example.** This site's own [`design.md`][repo-design-md] is in active use (Tailwind v4, not MUI — but the *shape* matches the template above). Part 12 of this series walks through it section by section with the decisions behind each choice.
 
-[repo-design-md]: https://github.com/poudelprakash/personal_blog_2026/blob/main/design.md
+[repo-design-md]: https://github.com/P-AI-PLOS/sharmaprakash.com.np/blob/main/design.md

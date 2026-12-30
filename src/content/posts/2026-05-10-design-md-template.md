@@ -523,4 +523,4 @@ The next person to write a button in your codebase — human or model — will g
 
 **A real working example.** This site's own [`design.md`][repo-design-md] follows the template above (430 lines, in active use). Part 12 of this series is a section-by-section tour of it with the decisions behind each choice.
 
-[repo-design-md]: https://github.com/poudelprakash/personal_blog_2026/blob/main/design.md
+[repo-design-md]: https://github.com/P-AI-PLOS/sharmaprakash.com.np/blob/main/design.md

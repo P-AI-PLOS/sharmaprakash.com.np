@@ -942,4 +942,4 @@ Copy the document above. Replace the brand hexes, the product paragraph in Secti
 
 **A real working example.** This site's own [`design.md`][repo-design-md] is in active use (Tailwind v4 with a small custom design system, not Chakra — but the structural decisions translate directly). Part 12 of this series walks through it section by section with the rationale behind each choice.
 
-[repo-design-md]: https://github.com/poudelprakash/personal_blog_2026/blob/main/design.md
+[repo-design-md]: https://github.com/P-AI-PLOS/sharmaprakash.com.np/blob/main/design.md

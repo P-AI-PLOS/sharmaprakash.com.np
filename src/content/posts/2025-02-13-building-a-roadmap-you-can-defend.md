@@ -71,5 +71,5 @@ A roadmap is maintained, not published. Monthly, one hour, three questions in or
 
 - Bruce McCarthy et al., [*Product Roadmaps Relaunched*](https://www.amazon.com/s?k=product+roadmaps+relaunched+mccarthy) — the most complete treatment of roadmap-as-communication-artifact, including theme-based formats and stakeholder views.
 - Melissa Perri, [*Escaping the Build Trap*](https://www.amazon.com/s?k=escaping+the+build+trap+perri) — the book-length case against the feature-list roadmap and for outcome orientation.
-- [Janna Bastow's ProdPad writing on Now/Next/Later](https://www.prodpad.com/blog/the-birth-of-the-now-next-later-roadmap/) — from the person who popularized the format, including the argument for killing timeline roadmaps.
+- [Janna Bastow's ProdPad writing on Now/Next/Later](https://www.prodpad.com/blog/invented-now-next-later-roadmap/) — from the person who popularized the format, including the argument for killing timeline roadmaps.
 - Ryan Singer, [*Shape Up*](https://basecamp.com/shapeup) — appetite and betting, the mechanism that keeps roadmap items from silently doubling in size.

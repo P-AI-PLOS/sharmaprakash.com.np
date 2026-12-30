@@ -98,9 +98,9 @@ OpenClaw handles the **personal and communication layer**: your inbox, your chat
 
 Claude Code handles the **coding layer**: the interactive session, the code changes, the test runs, the agent that's looking at your repository while you work.
 
-[Hermes](/ai/2026-04-24-hermes-self-improving-agents-cheap-infrastructure/) (Post 7) handles the **background processing layer**: scheduled tasks on a server, tasks that should run while you sleep, tasks that need to run whether or not your laptop is open.
+[Hermes](/ai/hermes-self-improving-agents-cheap-infrastructure/) (Post 7) handles the **background processing layer**: scheduled tasks on a server, tasks that should run while you sleep, tasks that need to run whether or not your laptop is open.
 
-[Paperclip](/ai/2026-04-22-paperclip-managing-ai-agents-like-a-team/) (Post 5) manages all three when you need budget governance and consolidated visibility across them.
+[Paperclip](/ai/paperclip-managing-ai-agents-like-a-team/) (Post 5) manages all three when you need budget governance and consolidated visibility across them.
 
 The three agents don't overlap much in practice. They're genuinely different tools for different surfaces. The integration is in Paperclip's org chart and in the shared context they can pass to each other via shared files or webhooks.
 

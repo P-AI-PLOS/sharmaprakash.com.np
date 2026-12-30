@@ -106,7 +106,7 @@ That's a solid surface area. The agent can navigate your entire Jira instance wi
 
 ## Where It Burns Tokens Unnecessarily
 
-**Orientation queries at session start.** Asking "what's in the current sprint?" via MCP at the beginning of every session is expensive. That query goes through the MCP server, returns structured data, and costs tokens — not just for the data, but for the schema overhead discussed in [Post 1](/ai/2026-04-18-mcp-vs-cli-token-cost/).
+**Orientation queries at session start.** Asking "what's in the current sprint?" via MCP at the beginning of every session is expensive. That query goes through the MCP server, returns structured data, and costs tokens — not just for the data, but for the schema overhead discussed in [Post 1](/ai/mcp-vs-cli-token-cost/).
 
 If you're doing this once per day or per session, cache it locally instead.
 

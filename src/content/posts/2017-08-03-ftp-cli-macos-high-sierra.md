@@ -21,4 +21,4 @@ Are you missing `ftp`, `telnet` commands in mac os terminal? These utilities wer
 This will restore `telnet`, `ftp`, etc...
 
 References:
-- <a href=https://apple.stackexchange.com/a/301013 rel="nofollow" target="_blank">https://apple.stackexchange.com/a/301013></a>
+- <a href=https://apple.stackexchange.com/a/301013 rel="nofollow" target="_blank">https://apple.stackexchange.com/a/301013</a>

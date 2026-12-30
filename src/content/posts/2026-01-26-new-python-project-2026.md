@@ -14,9 +14,9 @@ series: uv-2026
 seriesOrder: 3
 ---
 
-[Post 2](/blog/uv-vs-the-old-stack/) made the case for `uv` over the old stack. This is the walkthrough: a new Python project from `uv init` to "ready to dockerize", in six commands and five files. No `source .venv/bin/activate`, no `pip install -r requirements.txt`, no `python -m venv` dance.
+[Post 2](/technical-notes/uv-vs-the-old-stack/) made the case for `uv` over the old stack. This is the walkthrough: a new Python project from `uv init` to "ready to dockerize", in six commands and five files. No `source .venv/bin/activate`, no `pip install -r requirements.txt`, no `python -m venv` dance.
 
-If you have an existing `pip + venv + requirements.txt` project you'd rather migrate than rewrite, skip ahead — [Post 4](/blog/migrating-to-uv-from-pip/) covers that path.
+If you have an existing `pip + venv + requirements.txt` project you'd rather migrate than rewrite, skip ahead — [Post 4](/technical-notes/migrating-to-uv-from-pip/) covers that path.
 
 ## The six commands
 
@@ -84,7 +84,7 @@ Three blocks worth knowing:
 2. `[project.dependencies]` — runtime deps. These ship.
 3. `[dependency-groups]` — PEP 735 groups. `dev` is conventional but you can have as many as you like (`docs`, `lint`, `test`). Sync a subset with `uv sync --group docs`.
 
-There's no `[tool.uv]` section by default, and you mostly won't need one. When you do, it's for things like private indexes (`[[tool.uv.index]]`) or Python preference overrides — covered in [Post 4](/blog/migrating-to-uv-from-pip/).
+There's no `[tool.uv]` section by default, and you mostly won't need one. When you do, it's for things like private indexes (`[[tool.uv.index]]`) or Python preference overrides — covered in [Post 4](/technical-notes/migrating-to-uv-from-pip/).
 
 ### `uv.lock`
 
@@ -171,14 +171,14 @@ uv tool install ruff
 ruff check .   # no `uv run` needed; this hits the global install
 ```
 
-Same binary, different installation modes. *Use the project version* when ruff's version needs to match what CI uses. *Use the global version* for ad-hoc invocations across many repos. [Post 5](/blog/uv-tool-and-scripts/) goes deep on `uv tool`, including why pre-commit, mypy, and httpie all belong there.
+Same binary, different installation modes. *Use the project version* when ruff's version needs to match what CI uses. *Use the global version* for ad-hoc invocations across many repos. [Post 5](/technical-notes/uv-tool-and-scripts/) goes deep on `uv tool`, including why pre-commit, mypy, and httpie all belong there.
 
 ## What's missing for production
 
 You have a project. You don't yet have:
 
 - **Secrets** — env vars, `.env` files, a secret manager. Out of scope for uv; use your platform's pattern.
-- **A Dockerfile** — `uv` is designed for this and the pattern is short. [Post 6](/blog/uv-in-docker-and-ci/) walks the multi-stage build.
+- **A Dockerfile** — `uv` is designed for this and the pattern is short. [Post 6](/technical-notes/uv-in-docker-and-ci/) walks the multi-stage build.
 - **CI** — `astral-sh/setup-uv@v6` + `uv sync --locked` + `uv run pytest` is roughly fifteen lines of YAML. Also Post 6.
 
 But the project structure itself? Done. Five files, six commands, fully reproducible on any machine with `uv` installed.

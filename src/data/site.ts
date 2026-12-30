@@ -25,9 +25,9 @@ export const siteConfig = {
    * import this constant directly, so post links use reference-style markdown
    * with the URL repeated once per file (search for `[repo-design-md]:`).
    */
-  repoUrl: "https://github.com/poudelprakash/personal_blog_2026",
+  repoUrl: "https://github.com/P-AI-PLOS/sharmaprakash.com.np",
   repoDesignMdUrl:
-    "https://github.com/poudelprakash/personal_blog_2026/blob/main/design.md",
+    "https://github.com/P-AI-PLOS/sharmaprakash.com.np/blob/main/design.md",
 } as const;
 
 export const information = {

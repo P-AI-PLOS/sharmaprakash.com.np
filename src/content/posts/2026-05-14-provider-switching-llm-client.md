@@ -14,7 +14,7 @@ use_featured_image: true
 last_modified_at: "2026-05-14T10:00:00+05:45"
 ---
 
-> **Prerequisites.** This series assumes you've read [uv: why it exists](/technical-notes/why-uv-exists/) (for the toolchain) and [Python Monorepos in 2026](/technical-notes/python-monorepo-2026-overview/) (for the workspace layout). Each post stands alone if you're comfortable skimming those concepts.
+> **Prerequisites.** This series assumes you've read [uv: why it exists](/technical-notes/why-uv-exists/) (for the toolchain) and [Python Monorepos in 2026](/technical-notes/python-monorepo-with-uv-workspaces/) (for the workspace layout). Each post stands alone if you're comfortable skimming those concepts.
 
 [The previous post](/technical-notes/guest-entity-resolution/) ended with a Claude call hidden behind one function. This post is about that function — and the package it lives in.
 

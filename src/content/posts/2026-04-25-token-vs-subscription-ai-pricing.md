@@ -16,7 +16,7 @@ seriesOrder: 1
 
 You're paying $20/month for Claude Pro and wondering if the API would be cheaper. Or you're on the API and your bill just hit $80 in a heavy sprint week and you're wondering if a subscription would cap the damage. The answer isn't "it depends" — it's a short calculation, and once you've done it once, you'll know immediately which model fits you.
 
-This is part 1 of [The Agentic Developer's Field Guide](/ai/2026-04-07-agentic-developer-field-guide/) series on choosing your AI stack.
+This is part 1 of [The Agentic Developer's Field Guide](/ai/agentic-developer-field-guide/) series on choosing your AI stack.
 
 ---
 

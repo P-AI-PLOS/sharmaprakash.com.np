@@ -38,7 +38,7 @@ The goal isn't to eliminate tool-specific things — you'll always have some. Th
 
 **Conventional Commits.** A git convention. Agnostic to every AI tool. Your commit message format doesn't care what model wrote the code.
 
-**Git worktrees.** Pure git. The [Parallel Developer](/ai/2026-04-13-why-agentic-coding/) pattern of running multiple agents in isolated branches works identically regardless of which model you're using. The workflow is in your git config, not in your AI tool config.
+**Git worktrees.** Pure git. The [Parallel Developer](/ai/why-agentic-coding/) pattern of running multiple agents in isolated branches works identically regardless of which model you're using. The workflow is in your git config, not in your AI tool config.
 
 **Spec files (OpenSpec).** Markdown in the repo. Any agent that can read files can read a spec. The spec format is plain English — no proprietary syntax.
 
@@ -82,7 +82,7 @@ The pattern: the higher up the abstraction stack (concepts, content, conventions
 
 ## Hermes as the reference implementation
 
-[Hermes](/ai/2026-04-24-hermes-self-improving-agents-cheap-infrastructure/) is designed around this problem from the start. Your agent configuration, skills, and memory are model-agnostic by design. Swapping the underlying model — Claude, GPT-4, a local Qwen model, whatever — is a configuration change. The agent's capabilities, the skill definitions, the memory structure all stay the same.
+[Hermes](/ai/hermes-self-improving-agents-cheap-infrastructure/) is designed around this problem from the start. Your agent configuration, skills, and memory are model-agnostic by design. Swapping the underlying model — Claude, GPT-4, a local Qwen model, whatever — is a configuration change. The agent's capabilities, the skill definitions, the memory structure all stay the same.
 
 This is the correct architectural direction for anyone building serious agentic workflows. The model is a backend, not a framework. Your workflow logic shouldn't be entangled with which backend you're using.
 
@@ -90,7 +90,7 @@ This is the correct architectural direction for anyone building serious agentic 
 
 ## OpenClaw's approach
 
-[OpenClaw](/ai/2026-04-23-openclaw-personal-ai-with-system-access/) takes the same position. The skills and memory are stored in a model-agnostic format; the LLM provider is a pluggable configuration option. If a better model ships next month, you update one line in your config. The skills you've built, the memory your agent has accumulated, the tools it has access to — unchanged.
+[OpenClaw](/ai/openclaw-personal-ai-with-system-access/) takes the same position. The skills and memory are stored in a model-agnostic format; the LLM provider is a pluggable configuration option. If a better model ships next month, you update one line in your config. The skills you've built, the memory your agent has accumulated, the tools it has access to — unchanged.
 
 The contrast with a purely Claude Code-centric workflow is instructive. A workflow built entirely in Claude Code skills and `.claude/` conventions requires rebuilding from scratch on a new tool. A workflow built in OpenClaw or Hermes with a Claude backend requires changing one config value.
 
@@ -131,6 +131,6 @@ Build the workflow. Make it model-agnostic. Then you can treat model selection a
 
 ## Where to go from here
 
-If you haven't set up your AI coding environment yet — the layered configuration, the context files, the hooks — start with [Configure Your AI Coding Environment](/ai/2026-04-08-two-configuration-layers-ai-developer/). That's the prerequisite for everything in this series.
+If you haven't set up your AI coding environment yet — the layered configuration, the context files, the hooks — start with [Configure Your AI Coding Environment](/ai/two-configuration-layers-ai-developer/). That's the prerequisite for everything in this series.
 
-For the workflow that ties these models and tools together into a parallel development practice — running multiple tasks simultaneously across agents — see [The Parallel Developer](/ai/2026-04-13-why-agentic-coding/).
+For the workflow that ties these models and tools together into a parallel development practice — running multiple tasks simultaneously across agents — see [The Parallel Developer](/ai/why-agentic-coding/).

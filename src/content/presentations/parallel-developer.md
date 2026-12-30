@@ -370,11 +370,11 @@ Each one stands alone. All three compound.
 
 **The Parallel Developer**, in five essays:
 
-- [Why Agentic Coding?](https://sharmaprakash.com.np/ai/2026-04-13-why-agentic-coding/)
-- [Git Worktrees: Branches as Places](https://sharmaprakash.com.np/ai/2026-04-14-git-worktrees-branches-as-places/)
-- [OpenSpec: Contract Before the Code](https://sharmaprakash.com.np/ai/2026-04-15-openspec-contract-before-code/)
-- [Beads: A Local-First Task Graph](https://sharmaprakash.com.np/ai/2026-04-16-beads-local-first-task-graph/)
-- [AI Agents That Work](https://sharmaprakash.com.np/ai/2026-04-17-ai-agents-structured-workflow/)
+- [Why Agentic Coding?](https://sharmaprakash.com.np/ai/why-agentic-coding/)
+- [Git Worktrees: Branches as Places](https://sharmaprakash.com.np/ai/git-worktrees-branches-as-places/)
+- [OpenSpec: Contract Before the Code](https://sharmaprakash.com.np/ai/openspec-contract-before-code/)
+- [Beads: A Local-First Task Graph](https://sharmaprakash.com.np/ai/beads-local-first-task-graph/)
+- [AI Agents That Work](https://sharmaprakash.com.np/ai/ai-agents-structured-workflow/)
 
 Index: [sharmaprakash.com.np/series/parallel-developer/](https://sharmaprakash.com.np/series/parallel-developer/)
 

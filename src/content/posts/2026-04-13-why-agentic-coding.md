@@ -14,7 +14,7 @@ series: parallel-developer
 seriesOrder: 1
 ---
 
-> **Before diving in,** make sure you've read [Configure Your AI Coding Environment](/ai/2026-04-08-two-configuration-layers-ai-developer/) — that series sets up the tooling this one depends on. If you want the broader ecosystem view first, [The Agentic Developer's Field Guide](/ai/2026-04-07-agentic-developer-field-guide/) has you covered.
+> **Before diving in,** make sure you've read [Configure Your AI Coding Environment](/ai/two-configuration-layers-ai-developer/) — that series sets up the tooling this one depends on. If you want the broader ecosystem view first, [The Agentic Developer's Field Guide](/ai/agentic-developer-field-guide/) has you covered.
 
 You gave Claude a prompt, it wrote something reasonable. You ran it again on a similar task — same model, same project, same kind of request — and it wrote something completely different. Different approach, different naming, different abstraction. You thought: this model is inconsistent.
 
@@ -93,13 +93,13 @@ The compounding effect matters too. The tenth session in a well-structured proje
 
 This series covers four things that make parallel development concrete:
 
-1. **Git worktrees** — branches as physical places, not checkout states. Each feature lives in its own directory with its own running server and its own database. Covered in [Part 2](/ai/2026-04-14-git-worktrees-branches-as-places/).
+1. **Git worktrees** — branches as physical places, not checkout states. Each feature lives in its own directory with its own running server and its own database. Covered in [Part 2](/ai/git-worktrees-branches-as-places/).
 
-2. **OpenSpec** — a three-command workflow (`/opsx:explore` → `/opsx:propose` → `/opsx:apply`) that produces a machine-readable spec before any code is written. Covered in [Part 3](/ai/2026-04-15-openspec-contract-before-code/).
+2. **OpenSpec** — a three-command workflow (`/opsx:explore` → `/opsx:propose` → `/opsx:apply`) that produces a machine-readable spec before any code is written. Covered in [Part 3](/ai/openspec-contract-before-code/).
 
-3. **Beads** — a local-first task graph that tells you (and your agent) exactly what's unblocked, in priority order, right now. Covered in [Part 4](/ai/2026-04-16-beads-local-first-task-graph/).
+3. **Beads** — a local-first task graph that tells you (and your agent) exactly what's unblocked, in priority order, right now. Covered in [Part 4](/ai/beads-local-first-task-graph/).
 
-4. **The agentic loop** — how all four tools wire together into a repeatable 10-step workflow where the human does design and review, and the agent does implementation. Covered in [Part 5](/ai/2026-04-17-ai-agents-structured-workflow/).
+4. **The agentic loop** — how all four tools wire together into a repeatable 10-step workflow where the human does design and review, and the agent does implementation. Covered in [Part 5](/ai/ai-agents-structured-workflow/).
 
 You don't need all four. Worktrees alone are a massive quality-of-life win even if you never touch an AI agent. OpenSpec alone catches misunderstandings before an hour of wrong code gets written. Beads alone removes the "what's next?" decision that kills momentum after every interruption. The AI makes the investment pay back faster — it doesn't create the value. The structure does.
 
@@ -107,4 +107,4 @@ You don't need all four. Worktrees alone are a massive quality-of-life win even 
 
 ## Coming next
 
-[Part 2: Git Worktrees — Branches as Places, Not States](/ai/2026-04-14-git-worktrees-branches-as-places/) covers the single most immediately useful tool in this series. One repo, three running apps, zero context switches. Git worktrees have existed since 2015. Almost nobody uses them. That's about to change.
+[Part 2: Git Worktrees — Branches as Places, Not States](/ai/git-worktrees-branches-as-places/) covers the single most immediately useful tool in this series. One repo, three running apps, zero context switches. Git worktrees have existed since 2015. Almost nobody uses them. That's about to change.

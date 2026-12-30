@@ -14,8 +14,8 @@
     },
     "parallel-developer": {
       "source": "src/content/presentations/parallel-developer.md",
-      "sha256": "994d049237895a4f9424c03c61e164a051ad703605ca2aa609bbb9e8edae613b",
-      "builtAt": "2026-07-22T22:00:41.651Z",
+      "sha256": "435965ce9a3d972bc0defb474581f87c7f1891ef34ce6c4a5cd5c5e23b258feb",
+      "builtAt": "2026-12-30T03:22:28.117Z",
       "qrUrl": "https://sharmaprakash.com.np/presentations/parallel-developer/",
       "artifacts": {
         "html": true,
