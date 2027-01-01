@@ -4,7 +4,7 @@ date: "2027-01-01T18:25:00+05:45"
 directory: ai
 category: ["AI"]
 categories: ["ai"]
-excerpt: "Sindri turns a described change into a finished pull request. Its help screen was a wall of grey text. Here it is before, halfway and after, and why I care about the difference."
+excerpt: "Sindri turns a described change into a finished pull request. Its help screen was a wall of grey text. Here are the three tries it took to fix, what shipped, and why I care about the difference."
 tags: ["sindri", "software factory", "CLI design", "developer experience", "AI agents"]
 cover: "/images/blog/ai/sindri-help-screen.png"
 thumb: "/images/blog/ai/sindri-help-screen.png"
@@ -14,7 +14,7 @@ draft: false
 
 I am building a software factory called Sindri. You tell it what needs to change in your software, it does the work on a fresh copy of the code, your tests check it, and you get a finished change to approve. Nobody sits beside it while it runs.
 
-It is for the jobs that sit in your backlog for months: the bug a customer reported, the security update nobody has a quiet week for, the feature stuck behind the rest of the roadmap. I had worked hard on whether it finishes those jobs, and hardly at all on whether a person can read it. Here is its help screen before, halfway and after.
+It is for the jobs that sit in your backlog for months: the bug a customer reported, the security update nobody has a quiet week for, the feature stuck behind the rest of the roadmap. I had worked hard on whether it finishes those jobs, and hardly at all on whether a person can read it. Here is its help screen through three attempts, and the one that shipped.
 
 ## Before: everything, all at once
 
@@ -38,15 +38,15 @@ This is much better. You can tell a command from its explanation at a glance, an
 
 It is still one long list, though. If you want to know how to check that your setup is healthy, you read until you trip over it.
 
-## After: grouped by what you came to do
+## Third try: grouped by what you came to do
 
-The last version sorts the commands into groups.
+The third version sorts the commands into groups.
 
 [![The third help screen: a heading Signals and Runs with a rocket and a count of 17. Command names are cyan, options green, the values you fill in purple, and descriptions grey, with a blank line between commands.](/images/blog/ai/sindri-help-3-grouped.png)](/images/blog/ai/sindri-help-3-grouped.png)
 
-The picture shows the first group. There are seven, each with its count. (A signal is a request for a change, and a run is the factory working on it.)
+The picture shows the first group. There are seven. The counts here are lines on the screen, since some commands have more than one. (A signal is a request for a change, and a run is the factory working on it.)
 
-| Group | Commands |
+| Group | Lines |
 |---|---|
 | 🚀 Signals and runs | 17 |
 | 🩺 Setup and health | 13 |
@@ -58,11 +58,21 @@ The picture shows the first group. There are seven, each with its count. (A sign
 
 Each colour means one thing: cyan for the command, green for an option, purple for the parts you fill in yourself. The explanations are grey, so you can skip them until you need one.
 
-The emoji are there because I like them, and I open this many times a day.
+It was cheerful, and it was still very long. Sorting 75 lines does not make them fewer.
 
-One thing did not change. The fancy version only appears when a person is looking at a terminal. If another program is reading the output, or you have set `NO_COLOR`, you get the plain table as before.
+## What shipped: a front page
 
-All three are from my own machine, on the same afternoon. The grouped one is what Sindri shows now.
+So `sindri help` no longer tries to show everything. It shows seven commands to get started, then the seven groups with their names, and tells you how to ask for more.
+
+[![The help screen that shipped: a quick start list of seven commands, then seven groups, each with its command count and command names, then a short list of ways to see more.](/images/blog/ai/sindri-help-4-overview.png)](/images/blog/ai/sindri-help-4-overview.png)
+
+Ask for `sindri help signal` and you get that one command with its options and an example. `sindri help --all` still lists every command, for the day you want the whole thing.
+
+The colour does less now, and the emoji did not survive. I liked them. The page reads better without them.
+
+One thing did not change through all of this. Colour only appears when a person is looking at a terminal. If another program is reading the output, or you have set `NO_COLOR`, it gets plain text.
+
+All of these are from my own machine, on the same afternoon.
 
 ## Why a factory needs to be readable
 
