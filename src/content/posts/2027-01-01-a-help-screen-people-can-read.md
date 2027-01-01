@@ -62,7 +62,7 @@ The emoji are there because I like them, and I open this many times a day.
 
 One thing did not change. The fancy version only appears when a person is looking at a terminal. If another program is reading the output, or you have set `NO_COLOR`, you get the plain table as before.
 
-All three are from my own machine, this afternoon. The two new layouts have not been released yet.
+All three are from my own machine, on the same afternoon. The grouped one is what Sindri shows now.
 
 ## Why a factory needs to be readable
 
